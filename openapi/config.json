@@ -38,5 +38,29 @@
       "groupPathsBy": "tag",
       "categoryLinkSource": "info"
     }
+  },
+  "accounting": {
+    "specPath": "openapi/accounting-spec.json",
+    "outputDir": "docs/api/accounting",
+    "sidebarOptions": {
+      "groupPathsBy": "tag",
+      "categoryLinkSource": "info"
+    }
+  },
+  "lending": {
+    "specPath": "openapi/lending-spec.json",
+    "outputDir": "docs/api/lending",
+    "sidebarOptions": {
+      "groupPathsBy": "tag",
+      "categoryLinkSource": "info"
+    }
+  },
+  "branch": {
+    "specPath": "openapi/branch-spec.json",
+    "outputDir": "docs/api/branch",
+    "sidebarOptions": {
+      "groupPathsBy": "tag",
+      "categoryLinkSource": "info"
+    }
   }
 }

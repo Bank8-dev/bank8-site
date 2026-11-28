@@ -95,6 +95,42 @@
         "bank8:compliance:alerts:write",
         "bank8:compliance:cases:read"
       ]
+    },
+    {
+      "slug": "accounting",
+      "kind": "service",
+      "name": "Bank8:Accounting",
+      "repo": "bank8-accounting",
+      "org": "Bank8-dev",
+      "summary": "The book of account: a governed chart of accounts, declarative product-to-GL mapping, a replayable double-entry journal projected from committed postings, trial balance and financial statements, period close with retained earnings, and an FX catalogue with period-end revaluation.",
+      "scopes": [
+        "bank8:accounting:statements:read",
+        "bank8:accounting:gl:write"
+      ]
+    },
+    {
+      "slug": "lending",
+      "kind": "service",
+      "name": "Bank8:Lending",
+      "repo": "bank8-lending",
+      "org": "Bank8-dev",
+      "summary": "Lending as a product line: loan products with versioned, simulatable amortization templates, origination, disbursement, repayment with rule-driven allocation, daily accrual, delinquency and collections, restructure and write-off - every movement posted through the ledger.",
+      "scopes": [
+        "bank8:lending:loans:write",
+        "bank8:lending:schedules:read"
+      ]
+    },
+    {
+      "slug": "branch",
+      "kind": "service",
+      "name": "Bank8:Branch",
+      "repo": "bank8-branch",
+      "org": "Bank8-dev",
+      "summary": "Branch operations as accountable positions: office hierarchy and staff, tellers with cash limits, cashier sessions with server-generated shift summaries and recorded variance, cash allocation and settlement, vault position and cash in transit.",
+      "scopes": [
+        "bank8:branch:cashiers:write",
+        "bank8:branch:cash:read"
+      ]
     }
   ],
   "apps": [
