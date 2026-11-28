@@ -1,7 +1,11 @@
 ---
-sidebar_position: 4
+sidebar_position: 1
+title: "Bank8:Accounting - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/Bank8-dev/bank8-accounting/edit/main/PRODUCT.md
 ---
-
 # Bank8:Accounting - the book of account
 
 A governed chart of accounts, declarative product-to-GL mapping, a
@@ -16,6 +20,7 @@ independently deployable and the journal can be rebuilt from genesis.
 ## Use cases
 
 ### Financial control
+
 - **Statutory statements** - trial balance, profit and loss, and balance
   sheet straight from the projection, with the invariant enforced per
   entry: `SUM(debits) == SUM(credits)`. A trial balance that does not
@@ -31,6 +36,7 @@ independently deployable and the journal can be rebuilt from genesis.
   instead of being guessed into an account.
 
 ### Period close
+
 - **Close and lock** - closing a period rolls profit and loss into
   retained earnings and locks the period against further posting. Close
   runs are idempotent per period, so a retried close converges.
@@ -38,6 +44,7 @@ independently deployable and the journal can be rebuilt from genesis.
   than a silent edit.
 
 ### Multi-currency
+
 - **Effective-dated FX rates** - append-only per currency pair. A
   duplicate rate for the same effective date is refused, not overwritten,
   so a historical revaluation can always be reproduced.
@@ -50,10 +57,6 @@ independently deployable and the journal can be rebuilt from genesis.
 |---|---|
 | Bank8:Ledger | the committed postings it projects from - read only, over the public API |
 | Bank8:Reporting | statutory returns are generated from these statements |
-
-| Depended on by | For |
-|---|---|
-| Bank8:Reporting | statement-derived regulatory returns |
 
 Accounting is the **book of account**, not the book of record. The ledger
 holds the money positions; accounting holds their financial-statement
@@ -71,11 +74,9 @@ operation and never a ledger migration.
 | Periods | close, reopen | `bank8:accounting:periods:*` |
 | FX | rates and revaluation | `bank8:accounting:fx:*`, `bank8:accounting:revaluation:*` |
 
-## Full documentation
+## Further reading
 
-The complete detail lives in this product's sub-pages:
+- `DESIGN.md` - architecture, schema and the projection pipeline.
+- `BUSINESS.md` - business requirements and the control narrative.
+- `SECURITY.md` - threat model and the isolation guarantees.
 
-- [Architecture (DDD)](design) - the full document, harvested from the unit's repository at build time.
-- [Business rules (BRD)](business) - the full document, harvested from the unit's repository at build time.
-- [Security](security) - the full document, harvested from the unit's repository at build time.
-- [Overview (repo README)](/docs/reference/accounting/) - the maintainer's README in the consolidated reference section.

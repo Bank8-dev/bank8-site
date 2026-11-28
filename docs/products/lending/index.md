@@ -1,7 +1,11 @@
 ---
-sidebar_position: 8
+sidebar_position: 1
+title: "Bank8:Lending - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/Bank8-dev/bank8-lending/edit/main/PRODUCT.md
 ---
-
 # Bank8:Lending - lending as a product line
 
 Loan products with versioned, simulatable amortization templates,
@@ -16,16 +20,19 @@ repayment can never bypass double-entry.
 ## Use cases
 
 ### Origination
+
 - **Loan products as data** - a product version carries the term bounds,
   rate, amortization method, interest method, day count and allocation
   order. Changing a product is a new version, not a deploy.
-- **Simulation before commitment** - `POST /v1/schedule-templates/{id}/simulate`
-  previews a schedule with no writes, so a product decision has evidence.
-- **Application state machine** - draft → submitted → approved/rejected,
+- **Simulation before commitment** -
+  `POST /v1/schedule-templates/{id}/simulate` previews a schedule with no
+  writes, so a product decision has evidence.
+- **Application state machine** - draft -> submitted -> approved/rejected,
   with the approval actor recorded. A decision is guarded on the current
   status, so a concurrent approve cannot double-apply.
 
 ### Servicing
+
 - **Schedules that close exactly** - the final period absorbs the rounding
   residual so `SUM(principal_due) == principal`. A schedule that does not
   close is refused rather than silently drifting by cents across a book.
@@ -37,6 +44,7 @@ repayment can never bypass double-entry.
   double-accrue interest and overstate income.
 
 ### Distress
+
 - **Delinquency ladder and collections queue** - ageing buckets and a
   worklist for the officer, with a grace period so a payment on its due
   date is never late.
@@ -46,18 +54,6 @@ repayment can never bypass double-entry.
 - **Floating-rate repricing** - a rate change with an effective date
   reprices the remaining schedule and posts any adjustment.
 
-## How it fits
-
-| Depends on | For |
-|---|---|
-| Bank8:Ledger | the loan account and every posting - lending never writes a balance |
-| Bank8:Accounting | interest income and fee income land in GL accounts via the projection |
-
-| Depended on by | For |
-|---|---|
-| Bank8:Risk | delinquency and exposure signals |
-| Bank8:Compliance | collections and monitoring events |
-
 ## Normative posting mapping
 
 The ledger classifies an instruction by **type**, not by arithmetic. On an
@@ -66,11 +62,18 @@ below is the only correct one and must not be inverted:
 
 | Business event | Batch legs | Effect |
 |---|---|---|
-| Disburse | `WITHDRAWAL`: customer DDA → loan account | DDA down, loan debt up |
-| Principal repayment | `WITHDRAWAL`: customer DDA → loan account | DDA down, loan debt down |
-| Interest repayment | `WITHDRAWAL`: customer DDA → *Interest Received* | DDA down, income up |
-| Fee at disbursal | `WITHDRAWAL`: loan account → *Upfront Fee Income* | loan down, fee income up |
-| Write-off | `WITHDRAWAL`: loan account → *Principal Write-off* | loan down, loss recognised |
+| Disburse | `WITHDRAWAL`: customer DDA -> loan account | DDA down, loan debt up |
+| Principal repayment | `WITHDRAWAL`: customer DDA -> loan account | DDA down, loan debt down |
+| Interest repayment | `WITHDRAWAL`: customer DDA -> *Interest Received* | DDA down, income up |
+| Fee at disbursal | `WITHDRAWAL`: loan account -> *Upfront Fee Income* | loan down, fee income up |
+| Write-off | `WITHDRAWAL`: loan account -> *Principal Write-off* | loan down, loss recognised |
+
+## How it fits
+
+| Depends on | For |
+|---|---|
+| Bank8:Ledger | the loan account and every posting - lending never writes a balance |
+| Bank8:Accounting | interest income and fee income land in GL accounts via the projection |
 
 ## Scope surface
 
@@ -83,11 +86,9 @@ below is the only correct one and must not be inverted:
 | Collections | delinquency, worklist | `bank8:lending:collections:*` |
 | Collateral | collateral and guarantors | `bank8:lending:collateral:*` |
 
-## Full documentation
+## Further reading
 
-The complete detail lives in this product's sub-pages:
+- `DESIGN.md` - architecture, schema and the amortization engine.
+- `BUSINESS.md` - business requirements and the product narrative.
+- `SECURITY.md` - threat model and the isolation guarantees.
 
-- [Architecture (DDD)](design) - the full document, harvested from the unit's repository at build time.
-- [Business rules (BRD)](business) - the full document, harvested from the unit's repository at build time.
-- [Security](security) - the full document, harvested from the unit's repository at build time.
-- [Overview (repo README)](/docs/reference/lending/) - the maintainer's README in the consolidated reference section.

@@ -1,7 +1,11 @@
 ---
-sidebar_position: 9
+sidebar_position: 1
+title: "Bank8:Branch - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/Bank8-dev/bank8-branch/edit/main/PRODUCT.md
 ---
-
 # Bank8:Branch - branch operations and cash control
 
 Office hierarchy and staff, tellers with cash limits, cashier sessions
@@ -16,6 +20,7 @@ against a number it made up.
 ## Use cases
 
 ### Cash operations
+
 - **One drawer, one shift** - at most one open cashier session per teller,
   enforced by a partial unique index. It is a database guarantee, not an
   application convention, so a second concurrent open cannot slip through.
@@ -30,12 +35,14 @@ against a number it made up.
   so authority is structural rather than discovered afterwards.
 
 ### Branch structure
+
 - **Office hierarchy as a path** - offices store a dot-path, so a subtree
   query is a prefix scan rather than a recursive walk.
 - **Deactivation guard** - an office cannot be deactivated while it has
   open sessions or active staff.
 
 ### Vault and transit
+
 - **Vault position and transfers** - vault-to-vault and vault-to-logistics,
   where funds land only on receipt. An unreceived transfer stays visible
   and aged rather than disappearing.
@@ -49,11 +56,6 @@ against a number it made up.
 | Bank8:Ledger | every cash movement is a posting against cash, clearing or suspense |
 | Bank8:Accounting | drawer and vault positions appear in the GL via the projection |
 
-| Depended on by | For |
-|---|---|
-| Bank8:Risk | cash exposure by office |
-| Bank8:Compliance | cash-transaction monitoring thresholds |
-
 ## Scope surface
 
 | Area | What it covers | Scope family |
@@ -64,11 +66,9 @@ against a number it made up.
 | Cash | movements and allocations | `bank8:branch:cash:*` |
 | Vault | position, transfers, cash in transit | `bank8:branch:vault:*` |
 
-## Full documentation
+## Further reading
 
-The complete detail lives in this product's sub-pages:
+- `DESIGN.md` - architecture, schema and the cash-control model.
+- `BUSINESS.md` - business requirements and the branch narrative.
+- `SECURITY.md` - threat model and the isolation guarantees.
 
-- [Architecture (DDD)](design) - the full document, harvested from the unit's repository at build time.
-- [Business rules (BRD)](business) - the full document, harvested from the unit's repository at build time.
-- [Security](security) - the full document, harvested from the unit's repository at build time.
-- [Overview (repo README)](/docs/reference/branch/) - the maintainer's README in the consolidated reference section.
