@@ -1,0 +1,71 @@
+---
+id: preview-schedule
+title: "`POST /v1/loans/schedule/preview`"
+description: "This is the product-decision surface (BUSINESS.md §3.1): the bank sees"
+sidebar_label: "`POST /v1/loans/schedule/preview`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVsFuGzcQ/RViLm0BrizLjpPsLSlyMNA2RuycFEOhlrNaplxyQw6dKIK+p//RLyuGu7LWUuzm0FsFSFhxZ8iZ997McAOkVhHKOVh02rgV3ErQGKtgOjLeQQk3jYnCREENii54nSoqNFYmGu9ETKFWFYqfX7+/vvzjzfX1pNXi77/OJqe/lNljqdyfIiLGD47/4ldVkejUukVHorPKiSXWPqBQIhq3sihUVfnkiI/0HTrUUiinhcrWvIsioT1G4TyJyvqIbBqwThG1CIoaDIIa5URASsGhnnxwH5xqfSDzDcUXQ41PJL4EQ8athHJraoxbTUCC7zAozvtSQwldwDuDXxaxalAniyAh4OeEkV57vYZyA5V3hI74UXWdNVV2PvkUGbkNsGOr+InWHUIJfvkJK4JDiK+HA8RwohiOEUWOss+VY5Tik0/BKXu/MhmCMgE10zgwtLjDwAQtjAYJXTCuMp2yIIEwtIvWO2oiSIikAi20ImTiu8AAkMHIMWt0vjVO9UHucphDpMBCkeCStXC7lVAjLjoM/DVeP227j2UPy2CV3x6Ff2QmofahVQQlpGQ0u43SeMo8G2wfYrC3N45whWHsYBydzWDLLoYsjqi66pl61xMFW7bZ80AhYV6InXexh3M2nfaojpkH+V9p6JWIByo6lsaA/II8ZS1wxgEj3S8wkbvnXFpxQX7xDYNnFWV247FQDiz3oS69t6gcbMc7f4/2g0C+q4zh9P07FYJacxaEbfx3gN66e2RQC+MiKWu5DR3hlE9aOM5ZJ+xlNRLuQiccg9f/5QT56biMdlv8iDJ3uzwJ0mMG+8B/RNSHGR3v+Ljsr/pC3z7Y5DHunqqevj64fLYSzqfnxxVy1XcEMXSE3PVrn1yu+/PZ7Njj0nWJBLd4X4+n1k9RLNkxSuFDfnFfMQ/nSQ45YpWCoTWU8w3wFHtRDiOy3LnFMndnKOe321sJLVLj89zwkeXXKWqghJO70xPrlYsnO7+TQYYggav83X6mvPmq2s7icfcdSeag1+7fjDrrePG4ocJZrV48qy/Oi2fPT58X588uZsXyrK6KWfXy4qy+uFC1ung4HEqYTWfnxfR5MXt5METKadZm3atuIDoDVuzuFEfzDh0Z90K8zrD+1luJQjBMO7ai3FGOWgzDO4MhCNvOKsLMo1kNGEmhTVymEJFrWoqAwy1D8o0iJGWl0GiN+5zQVWs2iBRSRYkvH073k7bwdc39wJoKWZjlBpxqOaPfL2/E23fiVaeqBovZZMotQHMitcHwXYOthCEFKOF0Mu2XWB2tcqOtP169vb4Rj+vk4yGAo4vH/+p6NjQWwq900lll8mRJITedvtrmcHfK9DGOrOD9zW1Xc7cSGq7Pcg6bzVJFfB/sdsvLnxMGLvdbCXcqGLW0fWlLaFBp5ni+gT9xDSX82sNf3HBAbG5TnkiH83srdx6vqgo7etJ23EJYESBhOdwzW6/ZJyjuGfybbw4+yyEPmby2AavcKqkV2/Z78ucfr/AqhA==
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/loans/schedule/preview`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/loans/schedule/preview"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+This is the product-decision surface (BUSINESS.md §3.1): the bank sees
+the exact payment plan before a single account is opened, and a plan
+that does not close is refused rather than returned.
+
+amortize without writing anything.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./preview-schedule.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./preview-schedule.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

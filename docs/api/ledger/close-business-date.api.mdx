@@ -1,0 +1,71 @@
+---
+id: close-business-date
+title: "`POST /v1/eod/close`"
+description: "Idempotent: closing the same date twice writes no new snapshots. The cursor"
+sidebar_label: "`POST /v1/eod/close`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVk1v2zgQ/SuDuWwLSI7jpE6rntptgS2wRRdp9uQE6VgcWWwoUiWpKIbh/74Yyk4cOymKXtcXy/RwPt68N6MVRloELGZoWC3Y41WGikPpdRu1s1jgJ8VN6yLbWEBpXNB2AbFmCNQwKIoMsdclQ+915ADWgeUegqU21C6GEVzUDGXng/OX1lmzBFK3ZEsO0NdsIdY6QEnGgA7JsbMMsaaYorFKZ2XnPduY4mUQHNCl9dwaWkJJFizfsodwo1sgULQcXdpLu00B5M8ltC5oKQnIqm0Kyfe8C9pyCMn5CDN0LXsS008KC0xZXG+NrsUIM/T8o+MQ3zu1xGKFpbOCkDxS2xpdpvtH34NAuMJQ1tyQPMVly1igm3/nMmKGrZdoUXNId4e0dgznzhkmi/tdefdcARuoR/CBK+pMDBAdRN/xWwgcoSITOB3RDQuK9yj1Otaui9C4222L52Rv/ggwd+7mhrmV4xTiRRe46gxUzg+NyH1nQX5AX1PMdTX07uUI1xk+hu6+tBmG6LVdYIa2M0aIVznfUMQCNyA/LvlPcTnQJXXqcYU7JNlr6DqhXHIQ6l4vvOvaa61+LZGu0+ogkS/pgQw8uIXkFvpaUiwfEtVhhOt1hlFHw9sa3m/y+0CRzwce4VqshFTas8JCGpYOQutsGMgxGY/l6ylQPIfOCJ1+m4ePvYpkB5/gKiALbFXuqlyJ3iTiCHezneG+PCzfxQPN3M+Ea5kVkYXVZDyTWl5v/4sseG90oKQXTypE/YJELnzH+yNme33Ll+D8240mkqWO0FMAgmG4JPI8leJDdG0jy9zcIY22cXp6kM6568Mw1zYOge90iKySjO5pDS8kuAjqpYDcaKubrsFi/LySHvj7cwFdHMyKlI4UPIzaVO4TrfutSJsAwxSR2W5dn0aJoO9SqENC/Aauf7keGrI7A94L0j17hp2W7YG5o8mPTiUVnW/EJlpcZ3g6PjmU22c9yF1qel0MK7MQVanOcCjSDoRQupYxuXhz6GLQVlI9qwGlBE58foalERK47LyOSyxmK/xZfCxmV+urDBuOtZMN1rqQVg3FGgs8uj0+YqeOUssxQ5kN5w/b7OMdNa3hR9tIptEB+3Aynpzm47N88gafmbB4UtHrV9X0NH91dnyWn76aTvL5SVXmk/LN9KSaTqmiqQClbeVS7zctSeXlmzeS/YZ/ZRu1fQ3vEwZ/JyPIoXSeYbiSCRei9IntQlvOZFKrroxg9NyTXwoZjC5Zul2s0FIjUT9/uoAv5/CupbLmfDIaY4ZaSbRKs3/SYJ3hLfswJHY8Gg9HEr0hu+P62z9fvl7AI+i/7Re28xbxP3zp2sg+8l08ag1pK0B23gguA3NneHuMGbKTDTGw9yrDWshdzHC1mlPgf71Zr+X4R8depHKV4S15TXMz6CLDmklJN2crvOGlrNAB9fxCMhBz00kmB/tznW1vvCtLbuNPbXf1J73HDOebd8XGKbnjqZclSj0WmF465XbacelshYbsoqOF2A4+5fMf374WLg==
+sidebar_class_name: "post api-method"
+info_path: docs/api/ledger/bank-8-ledger
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/eod/close`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/eod/close"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Idempotent: closing the same date twice writes no new snapshots. The cursor
+only advances when this call is the one that closed the current date, so a
+replay can never skip a day.
+
+snapshot every position and advance the business date.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./close-business-date.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./close-business-date.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

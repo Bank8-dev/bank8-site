@@ -1,0 +1,72 @@
+---
+id: get-admin-ui
+title: "`GET /v1/admin/ui/{page}`"
+description: "Get admin ui."
+sidebar_label: "`GET /v1/admin/ui/{page}`"
+hide_title: true
+hide_table_of_contents: true
+api: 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
+sidebar_class_name: "get api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/admin/ui/{page}`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/admin/ui/{page}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Get admin ui.
+
+return the RFW definition for the requested
+admin page.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./get-admin-ui.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./get-admin-ui.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./get-admin-ui.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

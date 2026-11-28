@@ -1,0 +1,1 @@
+{"parameters":[{"name":"period","in":"query","description":"Period label YYYY-MM","required":true,"schema":{"type":"string"}}]}

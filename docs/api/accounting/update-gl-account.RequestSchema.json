@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"type":"object","description":"Update a GL account (code and type are immutable once used).","properties":{"description":{"type":["string","null"]},"name":{"type":["string","null"]}},"title":"UpdateGlAccountRequest"}}},"required":true}}

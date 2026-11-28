@@ -1,0 +1,73 @@
+---
+id: create-rate-change
+title: "`POST /v1/loans/{id}/rate-changes`"
+description: "Recording is always additive. When `reprice_schedule` is set, the loan's"
+sidebar_label: "`POST /v1/loans/{id}/rate-changes`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVk2PGzcM/SsCL20B+WONBZrObbPIIUCaFM4WOXgNLz3i2EpmpFmJY8c15r8X1Ixjx164ORS91BcL1KNEPj5SswfGVYRsBiU5Y90K5hoMxTzYmq13kMGUch9kS9mosNziLio0xrLd0FB9WpNTT4HqYHNaxHxNpinpSbCRWCtekyo9up/iowtUoXVyElOoBBJoRY4CMhmFnMCOtkoMCqNC9f7NJ3U4VAXa2Gi9U4NHJ9BaDL6Jx43IEl0gNLgsSavo05ldeIcUGmNZtoePTmKS7BSqovTI1q0G6fJ8jW5FQ9Dga4nPevfWQAZ5IGRaCGbRYUBDjQErYgpC5B4cVgQZWAMarDBYI6/hnNZ3Hp1KmEDPjQ1kIOPQkAbJt0LI9sC7Wk6KHKQyGgofKmTIoGmsgbadd84U+bU3O/HIvWNyLEus69LmKfTR5yh37i+P9svPlPNFcNMDK2dkHEOdgaPtAp1rsEx0gAYqCspFFgsjhrmGOgh9bCnKnWf71xJMgFZfXHLh00pQ34vvBLT0viR0L+R30F2vj4Mwv2ntTI290AssY3J5dB0pnYiFLDKq8KFTl/Ku3A2hbTWwZYkI7pNwpsh0nxynXd2gbdtzBSRDrL2LHW2T8Vj+vs8A9L9V67tjAleqnZQqjbxIq/+k+Nb8QBMco/oR7D/r6aRmp9Xq6iHlajXcjm8vK5Ia2nlWhW9cuux2MrmEvacVCg2J7HRdpLwJlndpeCzRfXmV9cM4k9Ritg1WQp3NpeEr4rWXUVT7yGn48BoyGG1uRgk92lvTjuTwQVfJCBpEE9PjpHjzFau6a5TzssBkPLkdjH8dTH57ocwn1F52Xa9d6wqfeO1ZTBkNDs/Lufo+kmPrXqnXKe93HUoN0puh6uBNk3PUakNBBrw8E5UPbP9KWldMVV0iU9TKB7uyLpm1MjYumxCpIsdaxj/uuiXmeWiw1MpQad1zQy7fCSByaHJuAil0RiXCB74opAtKm5OUPvs22X9/+6A+TNVdjfmaBpPhWAa9kUQKS+FFQKuhTwEyuBmOO5OUsEJ3cvTTHx8+PqgrxXw6Z/Bk5v/fn+q+k5m+8qgu0TrhuAmlkNS1yQw2N/0ck7bIuvf3tFfmGtbSWNkM9vslRvozlG0r5ueGgvToXMMGg5WwUscaG2VtIEuvw5Xy/DztB+ov6vj6vxh0b0S3A7mtbKgb+V9o131ZtPNWw5rQiN5m+37jvrtq8CDuR8eL16HVB4+7PKear2JPZ46oEzQs+6+NyhvxCbhNNG67IH1KPQ39ZNtDiW7V4Eqw3Zny+xv8WKak
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/loans/{id}/rate-changes`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/loans/{id}/rate-changes"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Recording is always additive. When `reprice_schedule` is set, the loan's
+remaining term is regenerated at the new rate as a NEW schedule revision -
+the previous revision stays readable, so the repricing is auditable.
+
+record a floating-rate change.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./create-rate-change.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-rate-change.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-rate-change.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

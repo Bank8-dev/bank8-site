@@ -1,0 +1,70 @@
+---
+id: create-fx-rate
+title: "`POST /v1/fx-rates`"
+description: "Append-only by design: a duplicate (pair, effective date) is a `409`,"
+sidebar_label: "`POST /v1/fx-rates`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVVFv20YM/isEnzbglDhGgDV6S4t1KLCtQ5oCA5wgoU+UfYl0d7mjHBuG//tAyXGcOOtTH1q/WKB4PPL7+H1ao9AsYzlBsjZ0Xpyf4bXBirNNLooLHks8j5F9VQTfrGC6goqzm/kSCKouNs6SMPwSySUDXNdsxS0YKhL+FVwGgtvT0dmtufKeF5yAPIQFp8fkhKGAucsSkrPUQBYSbtlLhrbLAoljClVnGXhJVprV0ZW/8tQ3o2V2lxV6WQWJhI/QYIicSFv/VGGJNjEJ39TLG32PBhM/dJzlfahWWK7RBi/sRR8pDuO44I/vso6+xmzn3JI+ySoylhimd2wFX2P0ob9G2/r4764TvcolrhTgKWW+sV1K7O0KDT50QV4Etu3tprqpU2iVjJh0InGctY2XdZ77ypKUvM1BhYMUg3VILQmWqMDpkVfNvFW1b+/wxcagOGl4B8HH5QUJXwwg40YTnmGQ1HEfyDH4PAw0Ho307yWcaL4XMef/y4ir0PzYtLjqm2ld56rvxt4TbwMzStzG4Ono7JCbi37Rm8RUrYCXLkuGOiSQucugPgDkK3ia4XQ8Pizxd/BFDNn1VtH3prdltl1yssJyooD6+3flsy2V9bLsTQPLyfXm2mDLMg+q8Biy0h5J5lji8eLkuF4WWjSjQV2Xi2fF/76kNjb8BmPP+L4mCsej8Wkx+q0Ynx0uyN65AeM90J2vQw/6FuJ+pGLPaV/v6hfW+Dt4389+vkuEAmTOMA3hHkIN2wol2Dkl2YtkA4NlSiGh+ONPaClG52dGvbShFU0bhrvQJU+NZqpgXPAGJDlqYEoNectmz4kNRE4uVGCbkNmolJTcxAtqul6QqqrGWdalKdfoqdVR//p0CZ8v4DySnXMxPhqhbrOOVztObyZsDC445QGJk6PREFJyW/J7pW//+fzlEvZpvn0N5J6r/2wfr61AhZdyHBtyXkHoUqNDDRs+wcWJusDTjl8bnKsCygmu17rUX1Oz2Wj4oeOkYro2uKDklP1ePAbnTJXSMFnjPesSfxjwKi71ek1vOm3jwHg35unEubUc5Zu5+yJV0tRut1/dNlR6JtFjL5zHwfJDz1/vp31sjQ35WUczzR1q6u8/wQIFNg==
+sidebar_class_name: "post api-method"
+info_path: docs/api/accounting/bank-8-accounting
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/fx-rates`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/fx-rates"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Append-only by design: a duplicate (pair, effective date) is a `409`,
+never an overwrite - historical statements must reproduce exactly.
+
+append an effective-dated rate.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-fx-rate.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-fx-rate.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

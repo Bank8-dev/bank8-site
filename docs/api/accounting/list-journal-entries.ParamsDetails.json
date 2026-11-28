@@ -1,0 +1,1 @@
+{"parameters":[{"name":"period","in":"query","description":"Period label YYYY-MM","required":false,"schema":{"type":"string"}},{"name":"status","in":"query","description":"posted|unmapped|reversed","required":false,"schema":{"type":"string"}}]}

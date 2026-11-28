@@ -38,7 +38,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy list attributes.",
+        "summary": "`GET /v1/admin/attributes`"
       },
       "put": {
         "tags": [
@@ -77,7 +79,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy put attribute.",
+        "summary": "`PUT /v1/admin/attributes`"
       },
       "delete": {
         "tags": [
@@ -107,7 +111,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy delete attribute.",
+        "summary": "`DELETE /v1/admin/attributes`"
       }
     },
     "/v1/admin/overview": {
@@ -146,7 +152,9 @@
           {
             "bank8:branch:admin": []
           }
-        ]
+        ],
+        "description": "Admin overview.",
+        "summary": "`GET /v1/admin/overview`"
       }
     },
     "/v1/admin/policy-sets": {
@@ -177,7 +185,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy list sets.",
+        "summary": "`GET /v1/admin/policy-sets`"
       }
     },
     "/v1/admin/policy-sets/disable": {
@@ -208,7 +218,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy mode disable.",
+        "summary": "`POST /v1/admin/policy-sets/disable`"
       }
     },
     "/v1/admin/policy-sets/enforce": {
@@ -239,7 +251,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy mode enforce.",
+        "summary": "`POST /v1/admin/policy-sets/enforce`"
       }
     },
     "/v1/admin/policy-sets/shadow": {
@@ -270,7 +284,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy mode shadow.",
+        "summary": "`POST /v1/admin/policy-sets/shadow`"
       }
     },
     "/v1/admin/policy-sets/{name}": {
@@ -312,7 +328,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy get set.",
+        "summary": "`GET /v1/admin/policy-sets/{name}`"
       },
       "put": {
         "tags": [
@@ -362,7 +380,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy put set.",
+        "summary": "`PUT /v1/admin/policy-sets/{name}`"
       },
       "delete": {
         "tags": [
@@ -392,7 +412,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy delete set.",
+        "summary": "`DELETE /v1/admin/policy-sets/{name}`"
       }
     },
     "/v1/admin/policy-sets/{name}/test": {
@@ -441,7 +463,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy test set.",
+        "summary": "`POST /v1/admin/policy-sets/{name}/test`"
       }
     },
     "/v1/admin/relations": {
@@ -472,7 +496,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy list relations.",
+        "summary": "`GET /v1/admin/relations`"
       },
       "put": {
         "tags": [
@@ -511,7 +537,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy put relation.",
+        "summary": "`PUT /v1/admin/relations`"
       },
       "delete": {
         "tags": [
@@ -541,7 +569,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy delete relation.",
+        "summary": "`DELETE /v1/admin/relations`"
       }
     },
     "/v1/admin/relations/check": {
@@ -598,7 +628,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy check relation.",
+        "summary": "`GET /v1/admin/relations/check`"
       }
     },
     "/v1/admin/ui/{page}": {
@@ -606,7 +638,7 @@
         "tags": [
           "admin-ui"
         ],
-        "summary": "GET /v1/admin/ui/{page} - return the RFW definition for the requested\nadmin page.",
+        "summary": "`GET /v1/admin/ui/{page}`",
         "operationId": "get_admin_ui",
         "parameters": [
           {
@@ -647,7 +679,8 @@
           {
             "bank8:branch:admin": []
           }
-        ]
+        ],
+        "description": "Get admin ui.\n\nreturn the RFW definition for the requested\nadmin page."
       }
     },
     "/v1/cash-transactions": {
@@ -655,8 +688,8 @@
         "tags": [
           "branch"
         ],
-        "summary": "`POST /v1/cash-transactions` - record one cash movement.",
-        "description": "Pre-posting guards: an open session, a positive amount, the teller's\nper-transaction limit, and (for outflows) sufficient drawer cash. Then\nONE ledger posting against the seeded cash/clearing/suspense accounts.",
+        "summary": "`POST /v1/cash-transactions`",
+        "description": "Pre-posting guards: an open session, a positive amount, the teller's\nper-transaction limit, and (for outflows) sufficient drawer cash. Then\nONE ledger posting against the seeded cash/clearing/suspense accounts.\n\nrecord one cash movement.",
         "operationId": "record_cash_movement",
         "requestBody": {
           "content": {
@@ -707,8 +740,8 @@
         "tags": [
           "branch"
         ],
-        "summary": "`POST /v1/cashiers/{session_id}/close` - count out and record variance.",
-        "description": "Expected cash is computed from the movements this service RECORDED for\nthe session - never from a client-supplied total. The client supplies a\ncount; the variance is the difference and is always stored.",
+        "summary": "`POST /v1/cashiers/{session_id}/close`",
+        "description": "Expected cash is computed from the movements this service RECORDED for\nthe session - never from a client-supplied total. The client supplies a\ncount; the variance is the difference and is always stored.\n\ncount out and record variance.",
         "operationId": "close_session",
         "parameters": [
           {
@@ -762,7 +795,7 @@
         "tags": [
           "branch"
         ],
-        "summary": "`GET /v1/cashiers/{session_id}/shift-summary` - the server-generated\nrecord of a shift.",
+        "summary": "`GET /v1/cashiers/{session_id}/shift-summary`",
         "operationId": "shift_summary",
         "parameters": [
           {
@@ -795,7 +828,8 @@
           {
             "bank8:branch:cashiers:read": []
           }
-        ]
+        ],
+        "description": "Shift summary.\n\nthe server-generated\nrecord of a shift."
       }
     },
     "/v1/cashiers/{teller_id}/open": {
@@ -803,7 +837,7 @@
         "tags": [
           "branch"
         ],
-        "summary": "`POST /v1/cashiers/{teller_id}/open` - open a shift.",
+        "summary": "`POST /v1/cashiers/{teller_id}/open`",
         "operationId": "open_session",
         "parameters": [
           {
@@ -839,7 +873,8 @@
           {
             "bank8:branch:cashiers:write": []
           }
-        ]
+        ],
+        "description": "Open session.\n\nopen a shift."
       }
     },
     "/v1/health": {
@@ -859,7 +894,9 @@
               }
             }
           }
-        }
+        },
+        "description": "Health .",
+        "summary": "`GET /v1/health`"
       }
     },
     "/v1/offices": {
@@ -867,7 +904,7 @@
         "tags": [
           "branch"
         ],
-        "summary": "`GET /v1/offices` - list offices (optionally one subtree).",
+        "summary": "`GET /v1/offices`",
         "operationId": "list_offices",
         "parameters": [
           {
@@ -903,13 +940,14 @@
           {
             "bank8:branch:offices:read": []
           }
-        ]
+        ],
+        "description": "List offices.\n\nlist offices (optionally one subtree)."
       },
       "post": {
         "tags": [
           "branch"
         ],
-        "summary": "`POST /v1/offices` - create an office under an optional parent.",
+        "summary": "`POST /v1/offices`",
         "operationId": "create_office",
         "requestBody": {
           "content": {
@@ -943,7 +981,8 @@
           {
             "bank8:branch:offices:write": []
           }
-        ]
+        ],
+        "description": "Create office.\n\ncreate an office under an optional parent."
       }
     },
     "/v1/offices/{id}/deactivate": {
@@ -951,7 +990,7 @@
         "tags": [
           "branch"
         ],
-        "summary": "`POST /v1/offices/{id}/deactivate` - retire an office with no open work.",
+        "summary": "`POST /v1/offices/{id}/deactivate`",
         "operationId": "deactivate_office",
         "parameters": [
           {
@@ -987,7 +1026,8 @@
           {
             "bank8:branch:offices:write": []
           }
-        ]
+        ],
+        "description": "Deactivate office.\n\nretire an office with no open work."
       }
     },
     "/v1/tellers": {
@@ -995,7 +1035,7 @@
         "tags": [
           "branch"
         ],
-        "summary": "`GET /v1/tellers` - list tellers.",
+        "summary": "`GET /v1/tellers`",
         "operationId": "list_tellers",
         "responses": {
           "200": {
@@ -1019,13 +1059,14 @@
           {
             "bank8:branch:tellers:read": []
           }
-        ]
+        ],
+        "description": "List tellers.\n\nlist tellers."
       },
       "post": {
         "tags": [
           "branch"
         ],
-        "summary": "`POST /v1/tellers` - create a teller with cash limits.",
+        "summary": "`POST /v1/tellers`",
         "operationId": "create_teller",
         "requestBody": {
           "content": {
@@ -1062,7 +1103,8 @@
           {
             "bank8:branch:tellers:write": []
           }
-        ]
+        ],
+        "description": "Create teller.\n\ncreate a teller with cash limits."
       }
     },
     "/v1/vault/transfers": {
@@ -1070,8 +1112,8 @@
         "tags": [
           "branch"
         ],
-        "summary": "`POST /v1/vault/transfers` - move cash into transit.",
-        "description": "The funds leave the source immediately (a `WITHDRAWAL` into suspense) and\nland at the destination only on receipt, so the in-transit window is a\nreal, aged position.",
+        "summary": "`POST /v1/vault/transfers`",
+        "description": "The funds leave the source immediately (a `WITHDRAWAL` into suspense) and\nland at the destination only on receipt, so the in-transit window is a\nreal, aged position.\n\nmove cash into transit.",
         "operationId": "create_vault_transfer",
         "requestBody": {
           "content": {
@@ -1116,7 +1158,7 @@
         "tags": [
           "branch"
         ],
-        "summary": "`POST /v1/vault/transfers/{id}/receive` - land the funds.",
+        "summary": "`POST /v1/vault/transfers/{id}/receive`",
         "operationId": "receive_vault_transfer",
         "parameters": [
           {
@@ -1152,7 +1194,8 @@
           {
             "bank8:branch:vault:write": []
           }
-        ]
+        ],
+        "description": "Receive vault transfer.\n\nland the funds."
       }
     }
   },

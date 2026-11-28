@@ -1,0 +1,1 @@
+{"parameters":[{"name":"teller_id","in":"path","description":"Teller id","required":true,"schema":{"type":"string","format":"uuid"}}]}

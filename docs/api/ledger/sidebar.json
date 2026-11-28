@@ -119,10 +119,27 @@
                     "collapsed": true
                   },
                   {
-                    "type": "doc",
-                    "id": "api/ledger/get-account-balances",
-                    "label": "`GET v1/accounts/{id}/balances`",
-                    "className": "api-method get"
+                    "type": "category",
+                    "label": "v1/accounts/{id}/balances",
+                    "link": {
+                      "type": "doc",
+                      "id": "api/ledger/account-balance-history"
+                    },
+                    "items": [
+                      {
+                        "type": "doc",
+                        "id": "api/ledger/account-balance-history",
+                        "label": "`GET v1/accounts/{id}/balances/history`",
+                        "className": "api-method get"
+                      },
+                      {
+                        "type": "doc",
+                        "id": "api/ledger/get-account-balances",
+                        "label": "`GET v1/accounts/{id}/balances`",
+                        "className": "api-method get"
+                      }
+                    ],
+                    "collapsed": true
                   },
                   {
                     "type": "category",
@@ -713,6 +730,12 @@
             "collapsed": true
           },
           {
+            "type": "doc",
+            "id": "api/ledger/get-business-date",
+            "label": "`GET v1/business-date`",
+            "className": "api-method get"
+          },
+          {
             "type": "category",
             "label": "v1/calendar/bookkeeping-date/{date}",
             "link": {
@@ -913,6 +936,12 @@
               }
             ],
             "collapsed": true
+          },
+          {
+            "type": "doc",
+            "id": "api/ledger/close-business-date",
+            "label": "`POST v1/eod/close`",
+            "className": "api-method post"
           },
           {
             "type": "category",

@@ -1,0 +1,72 @@
+---
+id: trial-balance
+title: "`GET /v1/trial-balance`"
+description: "Returns `409` when debits and credits disagree: a broken book must not"
+sidebar_label: "`GET /v1/trial-balance`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVc1u4zYQfpXBXLoL0I4T5LCrW4KmQYCmLbIp0CAJ4pE0trihSC1JOQ0MPU/fo09WDKXYUexs0VtPtjjD+fn4zTdrjLQMmN0iFYVrbdR2ifcKSw6F103UzmKGVxxbbwPMj2ef5/BUsYWScx0DkC2h8FzK/1IHWnrmDAhy7x7ZQu7cI9RtiGBdvLM5Q+M5sI1cAgUgCJEi12wjfPjx7MvF+S/TuoS//zr+OL2zd7ZhP2nYa1dC9JoM5GTIFjxFha5hT1LfRYkZJvPDYEaFDXmqObKX3tZoqWbMsI+FCrV09a1l/4xve/2tz2coZwM3Nzc3k8tLVOj5W6s9l5hF37LCUFRcE2ZrjM+NxA7RC3Zddy/OoXE2cBD70WwmP+MsqLBwNrKNYqOmMbpI3Rx8DeKw3k3g8q9cxJ16rysegwML54Gg73UK8+G4nIMOECuGkoNe2h8CNN65RQZ0ZxdkAsOKTMviRf1LK7C8Ygl2NJvBk44VEDyRt9oupyNMbrfQvqRDhUZbDqgwukjmITFm89WTRqjWeHnKqHu0Nte3jefOGSaL3UvErYm8J3lCHbkO/47VSY/U5AUp757e9rE0D8MkPOgyvVIpfEoEUi9D8pDSqKHpTWfD53utjS7vEmfItc8wLmrHQ+HC+ZoiZti2upQbPeH3hBrX+B2Pvqk9/FYYdTRydC1gnvZYXrmnZBt4sC/w6OHfd/iviYdZw64Tl+PZ591pOxUZKh0HkaHRnMRKh2FUpILjo6Pd25dkBF8uN46dwsBF63V8TvKSk338lG0VNNvIWsg8kxDrXnSh5lgJOLjkxBeKFWZ4sDo8GPEyCdTCJQyGjlOGySuNfkvtLyznn+A0lXKycYRJmvkkxG4BQ4QMiop8fHUSlMhB2RZxEt3k/GeoqWm0XSrw3Bh6ptwwfHWtt2TEU+ZLO6vG2qO2gi4BeyktjAus4Kc/0rbwLDKTtG6aNKJgeb1sI9KXF9fw6xWcNFRUPDmazgSOUtpbaPZ7HTqFK/ahR+JwOuuPGhdiTfZV6Pn52TXswD1/C+Z6q83/y9U3DEbkP+NBY0gnaWy9kcp7Tt3i6lAcR6y6V1i5EMW6XucU+Hdvuk6O+00oTJZGciNSmFbCd4D5cDWo5kd4Z2XuLfORn18v4rRyZB/KeKzIa8mexkVhxVTKg9+uh1snRcFNfHVrZ2+Ohuz87Bq77h/ucA8s
+sidebar_class_name: "get api-method"
+info_path: docs/api/accounting/bank-8-accounting
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/trial-balance`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/trial-balance"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Returns `409` when debits and credits disagree: a broken book must not
+be presented as a statement (DESIGN.md §4).
+
+per-period trial balance.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./trial-balance.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./trial-balance.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./trial-balance.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

@@ -38,7 +38,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy list attributes.",
+        "summary": "`GET /v1/admin/attributes`"
       },
       "put": {
         "tags": [
@@ -77,7 +79,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy put attribute.",
+        "summary": "`PUT /v1/admin/attributes`"
       },
       "delete": {
         "tags": [
@@ -107,7 +111,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy delete attribute.",
+        "summary": "`DELETE /v1/admin/attributes`"
       }
     },
     "/v1/admin/overview": {
@@ -146,7 +152,9 @@
           {
             "bank8:accounting:admin": []
           }
-        ]
+        ],
+        "description": "Admin overview.",
+        "summary": "`GET /v1/admin/overview`"
       }
     },
     "/v1/admin/policy-sets": {
@@ -177,7 +185,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy list sets.",
+        "summary": "`GET /v1/admin/policy-sets`"
       }
     },
     "/v1/admin/policy-sets/disable": {
@@ -208,7 +218,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy mode disable.",
+        "summary": "`POST /v1/admin/policy-sets/disable`"
       }
     },
     "/v1/admin/policy-sets/enforce": {
@@ -239,7 +251,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy mode enforce.",
+        "summary": "`POST /v1/admin/policy-sets/enforce`"
       }
     },
     "/v1/admin/policy-sets/shadow": {
@@ -270,7 +284,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy mode shadow.",
+        "summary": "`POST /v1/admin/policy-sets/shadow`"
       }
     },
     "/v1/admin/policy-sets/{name}": {
@@ -312,7 +328,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy get set.",
+        "summary": "`GET /v1/admin/policy-sets/{name}`"
       },
       "put": {
         "tags": [
@@ -362,7 +380,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy put set.",
+        "summary": "`PUT /v1/admin/policy-sets/{name}`"
       },
       "delete": {
         "tags": [
@@ -392,7 +412,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy delete set.",
+        "summary": "`DELETE /v1/admin/policy-sets/{name}`"
       }
     },
     "/v1/admin/policy-sets/{name}/test": {
@@ -441,7 +463,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy test set.",
+        "summary": "`POST /v1/admin/policy-sets/{name}/test`"
       }
     },
     "/v1/admin/relations": {
@@ -472,7 +496,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy list relations.",
+        "summary": "`GET /v1/admin/relations`"
       },
       "put": {
         "tags": [
@@ -511,7 +537,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy put relation.",
+        "summary": "`PUT /v1/admin/relations`"
       },
       "delete": {
         "tags": [
@@ -541,7 +569,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy delete relation.",
+        "summary": "`DELETE /v1/admin/relations`"
       }
     },
     "/v1/admin/relations/check": {
@@ -598,7 +628,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy check relation.",
+        "summary": "`GET /v1/admin/relations/check`"
       }
     },
     "/v1/admin/ui/{page}": {
@@ -606,7 +638,7 @@
         "tags": [
           "admin-ui"
         ],
-        "summary": "GET /v1/admin/ui/{page} - return the RFW definition for the requested\nadmin page.",
+        "summary": "`GET /v1/admin/ui/{page}`",
         "operationId": "get_admin_ui",
         "parameters": [
           {
@@ -647,7 +679,8 @@
           {
             "bank8:accounting:admin": []
           }
-        ]
+        ],
+        "description": "Get admin ui.\n\nreturn the RFW definition for the requested\nadmin page."
       }
     },
     "/v1/fx-rates": {
@@ -655,7 +688,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/fx-rates` - list rates (optionally one pair).",
+        "summary": "`GET /v1/fx-rates`",
         "operationId": "list_fx_rates",
         "parameters": [
           {
@@ -699,14 +732,15 @@
           {
             "bank8:accounting:fx:read": []
           }
-        ]
+        ],
+        "description": "List fx rates.\n\nlist rates (optionally one pair)."
       },
       "post": {
         "tags": [
           "accounting"
         ],
-        "summary": "`POST /v1/fx-rates` - append an effective-dated rate.",
-        "description": "Append-only by design: a duplicate (pair, effective date) is a `409`,\nnever an overwrite - historical statements must reproduce exactly.",
+        "summary": "`POST /v1/fx-rates`",
+        "description": "Append-only by design: a duplicate (pair, effective date) is a `409`,\nnever an overwrite - historical statements must reproduce exactly.\n\nappend an effective-dated rate.",
         "operationId": "create_fx_rate",
         "requestBody": {
           "content": {
@@ -748,7 +782,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/gl-accounts` - list the chart of accounts.",
+        "summary": "`GET /v1/gl-accounts`",
         "operationId": "list_gl_accounts",
         "parameters": [
           {
@@ -783,13 +817,14 @@
           {
             "bank8:accounting:gl:read": []
           }
-        ]
+        ],
+        "description": "List gl accounts.\n\nlist the chart of accounts."
       },
       "post": {
         "tags": [
           "accounting"
         ],
-        "summary": "`POST /v1/gl-accounts` - create a chart-of-accounts node.",
+        "summary": "`POST /v1/gl-accounts`",
         "operationId": "create_gl_account",
         "requestBody": {
           "content": {
@@ -823,7 +858,8 @@
           {
             "bank8:accounting:gl:write": []
           }
-        ]
+        ],
+        "description": "Create gl account.\n\ncreate a chart-of-accounts node."
       }
     },
     "/v1/gl-accounts/{id}": {
@@ -831,7 +867,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/gl-accounts/{id}` - read one account.",
+        "summary": "`GET /v1/gl-accounts/{id}`",
         "operationId": "get_gl_account",
         "parameters": [
           {
@@ -864,13 +900,14 @@
           {
             "bank8:accounting:gl:read": []
           }
-        ]
+        ],
+        "description": "Get gl account.\n\nread one account."
       },
       "put": {
         "tags": [
           "accounting"
         ],
-        "summary": "`PUT /v1/gl-accounts/{id}` - rename/describe an account. Code and\naccount type are immutable: changing a type after lines exist would\nsilently reinterpret history.",
+        "summary": "`PUT /v1/gl-accounts/{id}`",
         "operationId": "update_gl_account",
         "parameters": [
           {
@@ -913,7 +950,8 @@
           {
             "bank8:accounting:gl:write": []
           }
-        ]
+        ],
+        "description": "Update gl account.\n\nrename/describe an account. Code and\naccount type are immutable: changing a type after lines exist would\nsilently reinterpret history."
       }
     },
     "/v1/gl-accounts/{id}/deactivate": {
@@ -921,7 +959,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`POST /v1/gl-accounts/{id}/deactivate` - deactivate an account that has\nno posted lines. History must stay interpretable (BUSINESS.md §3).",
+        "summary": "`POST /v1/gl-accounts/{id}/deactivate`",
         "operationId": "deactivate_gl_account",
         "parameters": [
           {
@@ -957,7 +995,8 @@
           {
             "bank8:accounting:gl:write": []
           }
-        ]
+        ],
+        "description": "Deactivate gl account.\n\ndeactivate an account that has\nno posted lines. History must stay interpretable (BUSINESS.md §3)."
       }
     },
     "/v1/health": {
@@ -977,7 +1016,9 @@
               }
             }
           }
-        }
+        },
+        "description": "Health .",
+        "summary": "`GET /v1/health`"
       }
     },
     "/v1/journal-entries": {
@@ -985,7 +1026,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/journal-entries` - list projected entries for a period.",
+        "summary": "`GET /v1/journal-entries`",
         "operationId": "list_journal_entries",
         "parameters": [
           {
@@ -1029,7 +1070,8 @@
           {
             "bank8:accounting:journal:read": []
           }
-        ]
+        ],
+        "description": "List journal entries.\n\nlist projected entries for a period."
       }
     },
     "/v1/journal-entries/{id}": {
@@ -1037,7 +1079,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/journal-entries/{id}` - one entry with lines.",
+        "summary": "`GET /v1/journal-entries/{id}`",
         "operationId": "get_journal_entry",
         "parameters": [
           {
@@ -1070,7 +1112,8 @@
           {
             "bank8:accounting:journal:read": []
           }
-        ]
+        ],
+        "description": "Get journal entry.\n\none entry with lines."
       }
     },
     "/v1/mapping-rules": {
@@ -1078,7 +1121,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/mapping-rules` - list mapping rules.",
+        "summary": "`GET /v1/mapping-rules`",
         "operationId": "list_mapping_rules",
         "responses": {
           "200": {
@@ -1102,14 +1145,15 @@
           {
             "bank8:accounting:mapping:read": []
           }
-        ]
+        ],
+        "description": "List mapping rules.\n\nlist mapping rules."
       },
       "post": {
         "tags": [
           "accounting"
         ],
-        "summary": "`POST /v1/mapping-rules` - create a mapping rule.",
-        "description": "Rejects, at write time: an unknown instruction type convention\n(normalised to the ledger's uppercase form), a missing/inactive GL\naccount, the same account on both sides, and an ambiguous pair (same\nproduct_type + instruction_type + priority).",
+        "summary": "`POST /v1/mapping-rules`",
+        "description": "Rejects, at write time: an unknown instruction type convention\n(normalised to the ledger's uppercase form), a missing/inactive GL\naccount, the same account on both sides, and an ambiguous pair (same\nproduct_type + instruction_type + priority).\n\ncreate a mapping rule.",
         "operationId": "create_mapping_rule",
         "requestBody": {
           "content": {
@@ -1151,7 +1195,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/mapping-rules/resolve` - resolve the effective rule for a pair\n(highest priority wins).",
+        "summary": "`GET /v1/mapping-rules/resolve`",
         "operationId": "resolve_mapping_rule",
         "parameters": [
           {
@@ -1192,7 +1236,8 @@
           {
             "bank8:accounting:mapping:read": []
           }
-        ]
+        ],
+        "description": "Resolve mapping rule.\n\nresolve the effective rule for a pair\n(highest priority wins)."
       }
     },
     "/v1/periods": {
@@ -1200,7 +1245,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/periods` - list periods.",
+        "summary": "`GET /v1/periods`",
         "operationId": "list_periods",
         "responses": {
           "200": {
@@ -1224,7 +1269,8 @@
           {
             "bank8:accounting:periods:read": []
           }
-        ]
+        ],
+        "description": "List periods.\n\nlist periods."
       },
       "post": {
         "tags": [
@@ -1260,7 +1306,9 @@
           {
             "bank8:accounting:periods:write": []
           }
-        ]
+        ],
+        "description": "Create period.",
+        "summary": "`POST /v1/periods`"
       }
     },
     "/v1/revaluation/run": {
@@ -1268,8 +1316,8 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`POST /v1/revaluation/run` - revalue foreign-currency positions at a\nperiod end.",
-        "description": "This slice computes and reports the revaluation; posting it to the\nledger requires the ledger's public posting API and is wired once the\naccrual/address prerequisite lands (BACKLOG CAP-2). `dry_run` is the\ndefault so a caller always sees the numbers before money moves.",
+        "summary": "`POST /v1/revaluation/run`",
+        "description": "This slice computes and reports the revaluation; posting it to the\nledger requires the ledger's public posting API and is wired once the\naccrual/address prerequisite lands (BACKLOG CAP-2). `dry_run` is the\ndefault so a caller always sees the numbers before money moves.\n\nrevalue foreign-currency positions at a\nperiod end.",
         "operationId": "run_revaluation",
         "requestBody": {
           "content": {
@@ -1308,7 +1356,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/statements/balance-sheet` - assets vs liabilities + equity +\naccumulated result as of a period end.",
+        "summary": "`GET /v1/statements/balance-sheet`",
         "operationId": "balance_sheet",
         "parameters": [
           {
@@ -1340,7 +1388,8 @@
           {
             "bank8:accounting:statements:read": []
           }
-        ]
+        ],
+        "description": "Balance sheet.\n\nassets vs liabilities + equity +\naccumulated result as of a period end."
       }
     },
     "/v1/statements/profit-loss": {
@@ -1348,7 +1397,7 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/statements/profit-loss` - income minus expense for a period.",
+        "summary": "`GET /v1/statements/profit-loss`",
         "operationId": "profit_loss",
         "parameters": [
           {
@@ -1380,7 +1429,8 @@
           {
             "bank8:accounting:statements:read": []
           }
-        ]
+        ],
+        "description": "Profit loss.\n\nincome minus expense for a period."
       }
     },
     "/v1/trial-balance": {
@@ -1388,8 +1438,8 @@
         "tags": [
           "accounting"
         ],
-        "summary": "`GET /v1/trial-balance` - per-period trial balance.",
-        "description": "Returns `409` when debits and credits disagree: a broken book must not\nbe presented as a statement (DESIGN.md §4).",
+        "summary": "`GET /v1/trial-balance`",
+        "description": "Returns `409` when debits and credits disagree: a broken book must not\nbe presented as a statement (DESIGN.md §4).\n\nper-period trial balance.",
         "operationId": "trial_balance",
         "parameters": [
           {

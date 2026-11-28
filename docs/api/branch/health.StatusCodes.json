@@ -1,0 +1,1 @@
+{"responses":{"200":{"description":"","content":{"application/json":{"schema":{"type":"object","required":["status","service"],"properties":{"service":{"type":"string"},"status":{"type":"string"}},"title":"HealthResponse"}}}}}}

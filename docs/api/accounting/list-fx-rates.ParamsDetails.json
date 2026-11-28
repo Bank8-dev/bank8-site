@@ -1,0 +1,1 @@
+{"parameters":[{"name":"base","in":"query","description":"Base currency","required":false,"schema":{"type":"string"}},{"name":"quote","in":"query","description":"Quote currency","required":false,"schema":{"type":"string"}}]}

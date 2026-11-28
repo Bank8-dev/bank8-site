@@ -1,0 +1,1 @@
+{"parameters":[{"name":"product_type","in":"query","description":"Ledger product type","required":true,"schema":{"type":"string"}},{"name":"instruction_type","in":"query","description":"Ledger instruction type","required":true,"schema":{"type":"string"}}]}

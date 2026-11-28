@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"type":"object","description":"Decision request.","properties":{"reason":{"type":["string","null"]}},"title":"DecideApplicationRequest"}}},"required":true}}

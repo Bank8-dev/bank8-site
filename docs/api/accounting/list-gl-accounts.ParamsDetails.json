@@ -1,0 +1,1 @@
+{"parameters":[{"name":"active_only","in":"query","description":"Filter to active accounts","required":false,"schema":{"type":"boolean"}}]}

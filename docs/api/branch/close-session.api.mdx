@@ -1,0 +1,73 @@
+---
+id: close-session
+title: "`POST /v1/cashiers/{session_id}/close`"
+description: "Expected cash is computed from the movements this service RECORDED for"
+sidebar_label: "`POST /v1/cashiers/{session_id}/close`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVktv4zYQ/ivEnFqAfiTNYauekmwOC7RIkaTowTESWhxZ3FCkQo6cGIb+ezGU/E69OfRWX2wPh/P4+M1jBaTmEbIJzIJyeQlTCRpjHkxNxjvI4Oa9xpxQi1zFUpgocl/VDQuK4CtBJYrKL7BCR1FQaaKIGBYmR3F3c3179/Xmqyh8eHSsGDFG450YCIcLDJ0FJXJr0NEgNnVtDWpBnpQdiocS+yPRH0WhHl3uG0e/JccLFYxyOXJY/F+bosCALFFOs1TZN7WMIpIPqIePrr8ufENJJWDug94YGoIEX2NQnPw3DRnk1kd86gMHCbUKqkLCwKCtwKkKIYP+/MlokGAYtlpRCYdYXqtYGgwbHJJ6wNfGBNSQUWhQQsxLrBRkK6BlnYxTMG4OEgofKkWQQdMYDW077S5jpCuvl3wj947QEf9UjFieEhl9j+x+dWzaz75jTsdxctKit50laOtyGU2urEj4STFbCo3OV8YlFwxcHRg6Mhi7UBpHnNXGmQpBLRkfwir+OIhbh6I3sudKWOPSQ22Bm0DjDD0tlG0QJLw2ypGhJZN5P6jNyda7cYRzDLvwGke/nEMrd60ePUfbSiBDlkXXHObvxuFdBxnfPUD0g0TiUPxdohO+MkSopXju031KBfDM/G0iamFcJFR6yGb3VLZRTbYscY21x2V8KaJxc7uFNBkQbxwAvy9h4Lis0B6jcJ7ELKB6SYXiPGEc7mfMDLnvaLxJmhX22ZwEsfYudvifj8f8tR8ayP+Kt5epSe1U2CFNUsERWouhq9VIiprYVb1D/aTomDSpBaSjU3Bv2KMV4YBMhbvPxXGduN5KwL7PfkLV6E90h92UTmnvhdvDcUz2XdQ+43vdUE8lskOnDZM6rjCVWgkX44tjtvSqiaKFb1xydzH+9d81TcdnhkMKH4TzXRGsp4pOzI6YNyG1hskKZsq9fMm6kZj1nIrZWzDEmUy581ZIpecJUftIaTBQCRmMFmej9YXRajsX2lGiEUhgUt9t2/bNu6pqi3stc7Lbqcb7fWjzJNOjZrDzWsYVPmHfA5wSGvQz/rBs7tGRcV/EVcr6KimJgfBFwWOcU1EhL5dSRFJFIUVHhSgPq62XCGWt7yo4zdiIRDYtCFIsVGNJ1D6azXG3VzhBQbloiEvWmhyZBtlmwP7x7UHc3onLWuUlDs6HY54jmuMuDIYPFZiFGGKX4tlw3In4tSrldkw//3l7/yB+8G7Ph6DtzNr/34rUlz/hO41qq4xLwzKkedTVwQQWZ9zXe0RBQra3I3XFMJVQcvVkE1itZiriX8G2LYtfGwxcitO+lcyYxZMVaBP5t4asUDbiiUf56a7v+z+LD9euD3NYbyqO95R1wYGEF1zub3kt9+ESlWbyTVa9wnXnffDAZrYGjkZaK9c3LvMcazqpu9trmKogYdave5XXfCeoN55z6q0L1ic0UhdPshVY5eaNmrNuZ5M//wA/pC9w
+sidebar_class_name: "post api-method"
+info_path: docs/api/branch/bank-8-branch
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/cashiers/{session_id}/close`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/cashiers/{session_id}/close"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Expected cash is computed from the movements this service RECORDED for
+the session - never from a client-supplied total. The client supplies a
+count; the variance is the difference and is always stored.
+
+count out and record variance.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./close-session.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./close-session.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./close-session.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

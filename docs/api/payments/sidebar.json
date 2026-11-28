@@ -946,6 +946,18 @@
               },
               {
                 "type": "doc",
+                "id": "api/payments/forward-posting",
+                "label": "`POST v1/cores/forward`",
+                "className": "api-method post"
+              },
+              {
+                "type": "doc",
+                "id": "api/payments/core-routing",
+                "label": "`GET v1/cores/routing`",
+                "className": "api-method get"
+              },
+              {
+                "type": "doc",
                 "id": "api/payments/list-cores",
                 "label": "`GET v1/cores`",
                 "className": "api-method get"

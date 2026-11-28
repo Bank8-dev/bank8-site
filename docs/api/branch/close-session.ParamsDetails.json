@@ -1,0 +1,1 @@
+{"parameters":[{"name":"session_id","in":"path","description":"Cashier session id","required":true,"schema":{"type":"string","format":"uuid"}}]}

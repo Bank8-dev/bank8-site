@@ -15,7 +15,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/account-migrations` - submit a bulk account migration batch\n(Data-Loader-style staging; idempotent re-run via `:bulkRetry`).",
+        "summary": "`POST /v1/account-migrations`",
         "operationId": "create_bulk_batch",
         "requestBody": {
           "content": {
@@ -49,7 +49,8 @@
           {
             "bank8:ledger:accounts:write": []
           }
-        ]
+        ],
+        "description": "Create bulk batch.\n\nsubmit a bulk account migration batch\n(Data-Loader-style staging; idempotent re-run via `:bulkRetry`)."
       }
     },
     "/v1/account-plan-assocs": {
@@ -57,7 +58,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/account-plan-assocs` - list account↔plan associations.",
+        "summary": "`GET /v1/account-plan-assocs`",
         "operationId": "list_plan_assocs",
         "responses": {
           "200": {
@@ -81,13 +82,14 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "List plan assocs.\n\nlist account↔plan associations."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/account-plan-assocs` - associate an account with a plan.",
+        "summary": "`POST /v1/account-plan-assocs`",
         "operationId": "create_plan_assoc",
         "requestBody": {
           "content": {
@@ -118,7 +120,8 @@
           {
             "bank8:ledger:products:write": []
           }
-        ]
+        ],
+        "description": "Create plan assoc.\n\nassociate an account with a plan."
       }
     },
     "/v1/account-schedule-tags": {
@@ -126,7 +129,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/account-schedule-tags?account_id=` - list account schedule tags.",
+        "summary": "`GET /v1/account-schedule-tags`",
         "operationId": "list_account_schedule_tags",
         "responses": {
           "200": {
@@ -150,7 +153,8 @@
           {
             "bank8:ledger:schedules:read": []
           }
-        ]
+        ],
+        "description": "List account schedule tags.\n\n?account_id=` - list account schedule tags."
       }
     },
     "/v1/account-update-batches": {
@@ -158,7 +162,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/account-update-batches` - list bulk batches (either kind).",
+        "summary": "`GET /v1/account-update-batches`",
         "operationId": "list_bulk_batches",
         "parameters": [
           {
@@ -193,7 +197,8 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "List bulk batches.\n\nlist bulk batches (either kind)."
       }
     },
     "/v1/account-update-batches/{id}/bulk-retry": {
@@ -201,7 +206,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/account-update-batches/{id}/bulk-retry` - retry failed rows in a\nbulk batch (Sentin8 Jobs bulk-operations pattern). Staged rows are applied\naccount-by-account; already-applied rows are skipped (idempotent).",
+        "summary": "`POST /v1/account-update-batches/{id}/bulk-retry`",
         "operationId": "bulk_retry_batch",
         "responses": {
           "200": {
@@ -218,7 +223,8 @@
           {
             "bank8:ledger:accounts:write": []
           }
-        ]
+        ],
+        "description": "Bulk retry batch.\n\nretry failed rows in a\nbulk batch (Sentin8 Jobs bulk-operations pattern). Staged rows are applied\naccount-by-account; already-applied rows are skipped (idempotent)."
       }
     },
     "/v1/accounts": {
@@ -298,13 +304,15 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "List accounts.",
+        "summary": "`GET /v1/accounts`"
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/accounts` - create account (v1 legacy).\n.5: holder callers can only create accounts owned by\nthemselves. Server-side defence-in-depth:\n- If the caller is a holder (§4.3c - no `holder:view-all` scope) and\nthey did not supply `customer_id`, we resolve it from their Auth\nuser id (via `customers`).\n- If the caller is a holder and they did supply a `customer_id` that\ndoes not match their own, we return 403 (they cannot create\naccounts for someone else).\n- If no `customers` row exists for the holder, we return 403\n- there is no way to own the account, so creating it would leave an\norphan (the list/get handlers then hide it forever).\n- Callers with `holder:view-all` (staff / sys / M2M) are\nunrestricted: they can pass any `customer_id` or none (for\ninternal accounts).",
+        "summary": "`POST /v1/accounts`",
         "operationId": "create_account",
         "requestBody": {
           "content": {
@@ -338,7 +346,8 @@
           {
             "bank8:ledger:accounts:write": []
           }
-        ]
+        ],
+        "description": "Create account.\n\ncreate account (v1 legacy).\n.5: holder callers can only create accounts owned by\nthemselves. Server-side defence-in-depth:\n- If the caller is a holder (§4.3c - no `holder:view-all` scope) and\nthey did not supply `customer_id`, we resolve it from their Auth\nuser id (via `customers`).\n- If the caller is a holder and they did supply a `customer_id` that\ndoes not match their own, we return 403 (they cannot create\naccounts for someone else).\n- If no `customers` row exists for the holder, we return 403\n- there is no way to own the account, so creating it would leave an\norphan (the list/get handlers then hide it forever).\n- Callers with `holder:view-all` (staff / sys / M2M) are\nunrestricted: they can pass any `customer_id` or none (for\ninternal accounts)."
       }
     },
     "/v1/accounts/{id}": {
@@ -346,7 +355,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/accounts/{id}` - account detail.\n.5: customer-realm callers can only fetch their own accounts\nthe service layer verifies the account's `customer_id` matches the\ncaller's customer before returning. RLS is the backstop.",
+        "summary": "`GET /v1/accounts/{id}`",
         "operationId": "get_account",
         "parameters": [
           {
@@ -382,13 +391,14 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "Get account.\n\naccount detail.\n.5: customer-realm callers can only fetch their own accounts\nthe service layer verifies the account's `customer_id` matches the\ncaller's customer before returning. RLS is the backstop."
       },
       "put": {
         "tags": [
           "ledger"
         ],
-        "summary": "`PUT /v1/accounts/{id}` - update account (status, nickname).",
+        "summary": "`PUT /v1/accounts/{id}`",
         "operationId": "update_account",
         "parameters": [
           {
@@ -431,7 +441,8 @@
           {
             "bank8:ledger:accounts:write": []
           }
-        ]
+        ],
+        "description": "Update account.\n\nupdate account (status, nickname)."
       }
     },
     "/v1/accounts/{id}/attributes": {
@@ -439,7 +450,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/accounts/{id}/attributes` - list account attribute values.",
+        "summary": "`GET /v1/accounts/{id}/attributes`",
         "operationId": "list_account_attributes",
         "responses": {
           "200": {
@@ -463,13 +474,14 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "List account attributes.\n\nlist account attribute values."
       },
       "put": {
         "tags": [
           "ledger"
         ],
-        "summary": "`PUT /v1/accounts/{id}/attributes` - upsert account attribute values.",
+        "summary": "`PUT /v1/accounts/{id}/attributes`",
         "operationId": "upsert_account_attribute",
         "requestBody": {
           "content": {
@@ -500,7 +512,8 @@
           {
             "bank8:ledger:accounts:write": []
           }
-        ]
+        ],
+        "description": "Upsert account attribute.\n\nupsert account attribute values."
       }
     },
     "/v1/accounts/{id}/balances": {
@@ -508,7 +521,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/accounts/{id}/balances` - live balances.",
+        "summary": "`GET /v1/accounts/{id}/balances`",
         "operationId": "get_account_balances",
         "parameters": [
           {
@@ -544,6 +557,92 @@
           {
             "bank8:ledger:balances:read": []
           }
+        ],
+        "description": "Get account balances.\n\nlive balances."
+      }
+    },
+    "/v1/accounts/{id}/balances/history": {
+      "get": {
+        "tags": [
+          "ledger"
+        ],
+        "summary": "`GET /v1/accounts/{id}/balances/history`",
+        "description": "This is the query that makes statements and audits possible: the current\nbalance answers \"now\", only the snapshots answer \"then\".\n\nan account's position over time.",
+        "operationId": "account_balance_history",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Account ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "business_date",
+            "in": "query",
+            "description": "Exact date",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "Inclusive lower bound",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "Inclusive upper bound",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Max rows (default 500, max 5000)",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Balance history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BalanceSnapshotResponse"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing bank8:ledger:accounts:read scope"
+          }
+        },
+        "security": [
+          {
+            "bank8:ledger:accounts:read": []
+          }
         ]
       }
     },
@@ -552,7 +651,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/accounts/{id}/devices` - list attached payment devices.",
+        "summary": "`GET /v1/accounts/{id}/devices`",
         "operationId": "list_payment_devices",
         "responses": {
           "200": {
@@ -576,13 +675,14 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "List payment devices.\n\nlist attached payment devices."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/accounts/{id}/devices` - attach a payment device.",
+        "summary": "`POST /v1/accounts/{id}/devices`",
         "operationId": "attach_payment_device",
         "requestBody": {
           "content": {
@@ -613,7 +713,8 @@
           {
             "bank8:ledger:accounts:write": []
           }
-        ]
+        ],
+        "description": "Attach payment device.\n\nattach a payment device."
       }
     },
     "/v1/accounts/{id}/schedule-tags": {
@@ -621,7 +722,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/account-schedule-tags` - create/override an account schedule tag.",
+        "summary": "`POST /v1/accounts/{id}/schedule-tags`",
         "operationId": "upsert_account_schedule_tag",
         "parameters": [
           {
@@ -664,7 +765,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Upsert account schedule tag.\n\n`POST /v1/account-schedule-tags` - create/override an account schedule tag."
       }
     },
     "/v1/accounts/{id}/schedules": {
@@ -672,7 +774,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/accounts/{id}/schedules` - list schedules for an account.",
+        "summary": "`GET /v1/accounts/{id}/schedules`",
         "operationId": "list_account_schedules",
         "parameters": [
           {
@@ -708,7 +810,8 @@
           {
             "bank8:ledger:schedules:read": []
           }
-        ]
+        ],
+        "description": "List account schedules.\n\nlist schedules for an account."
       }
     },
     "/v1/accounts/{id}/statements": {
@@ -716,7 +819,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/accounts/{id}/statements` - list statements.",
+        "summary": "`GET /v1/accounts/{id}/statements`",
         "operationId": "get_account_statements",
         "parameters": [
           {
@@ -752,7 +855,8 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "Get account statements.\n\nlist statements."
       }
     },
     "/v1/accounts/{id}/transactions": {
@@ -760,7 +864,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/accounts/{id}/transactions` - transaction history.",
+        "summary": "`GET /v1/accounts/{id}/transactions`",
         "operationId": "get_account_transactions",
         "parameters": [
           {
@@ -816,7 +920,8 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "Get account transactions.\n\ntransaction history."
       }
     },
     "/v1/adjustments": {
@@ -824,7 +929,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/adjustments` - list adjustments (with `:batchGet` variant).",
+        "summary": "`GET /v1/adjustments`",
         "operationId": "list_adjustments",
         "responses": {
           "200": {
@@ -848,13 +953,14 @@
           {
             "bank8:ledger:postings:read": []
           }
-        ]
+        ],
+        "description": "List adjustments.\n\nlist adjustments (with `:batchGet` variant)."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/adjustments` - create an adjustment: recompute the account state\nfor backdated postings/parameter changes by re-running the on-schedule\nmodules from the effective date and submitting a correction batch.",
+        "summary": "`POST /v1/adjustments`",
         "operationId": "create_adjustment",
         "requestBody": {
           "content": {
@@ -888,7 +994,8 @@
           {
             "bank8:ledger:postings:write": []
           }
-        ]
+        ],
+        "description": "Create adjustment.\n\ncreate an adjustment: recompute the account state\nfor backdated postings/parameter changes by re-running the on-schedule\nmodules from the effective date and submitting a correction batch."
       }
     },
     "/v1/adjustments/bulk-retry": {
@@ -896,7 +1003,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/adjustments:bulkRetry` - retry failed adjustments (Sentin8 Jobs\npattern).",
+        "summary": "`POST /v1/adjustments/bulk-retry`",
         "operationId": "bulk_retry_adjustments",
         "responses": {
           "200": {
@@ -910,7 +1017,8 @@
           {
             "bank8:ledger:postings:write": []
           }
-        ]
+        ],
+        "description": "Bulk retry adjustments.\n\n`POST /v1/adjustments:bulkRetry` - retry failed adjustments (Sentin8 Jobs\npattern)."
       }
     },
     "/v1/adjustments/{id}": {
@@ -918,7 +1026,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/adjustments/{id}` - adjustment detail.",
+        "summary": "`GET /v1/adjustments/{id}`",
         "operationId": "get_adjustment",
         "responses": {
           "200": {
@@ -939,7 +1047,8 @@
           {
             "bank8:ledger:postings:read": []
           }
-        ]
+        ],
+        "description": "Get adjustment.\n\nadjustment detail."
       }
     },
     "/v1/admin/accounts": {
@@ -947,7 +1056,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/accounts` - admin view of `GET /v1/accounts` (same\nhandler).",
+        "summary": "`GET /v1/admin/accounts`",
         "operationId": "admin_accounts",
         "responses": {
           "200": {
@@ -970,13 +1079,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin accounts.\n\nadmin view of `GET /v1/accounts` (same\nhandler)."
       },
       "post": {
         "tags": [
           "admin-ui"
         ],
-        "summary": "`POST /v1/admin/accounts` - create-account form submission.",
+        "summary": "`POST /v1/admin/accounts`",
         "operationId": "submit_account_form",
         "responses": {
           "200": {
@@ -996,7 +1106,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Submit account form.\n\ncreate-account form submission."
       }
     },
     "/v1/admin/accounts/{id}": {
@@ -1004,7 +1115,7 @@
         "tags": [
           "admin-ui"
         ],
-        "summary": "`PUT /v1/admin/accounts/{id}` - update-account form submission.",
+        "summary": "`PUT /v1/admin/accounts/{id}`",
         "operationId": "submit_account_edit",
         "responses": {
           "200": {
@@ -1024,7 +1135,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Submit account edit.\n\nupdate-account form submission."
       }
     },
     "/v1/admin/attributes": {
@@ -1055,7 +1167,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy list attributes.",
+        "summary": "`GET /v1/admin/attributes`"
       },
       "put": {
         "tags": [
@@ -1094,7 +1208,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy put attribute.",
+        "summary": "`PUT /v1/admin/attributes`"
       },
       "delete": {
         "tags": [
@@ -1124,7 +1240,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy delete attribute.",
+        "summary": "`DELETE /v1/admin/attributes`"
       }
     },
     "/v1/admin/audit": {
@@ -1132,7 +1250,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/audit` - query audit events.",
+        "summary": "`GET /v1/admin/audit`",
         "operationId": "list_audit_events",
         "parameters": [
           {
@@ -1176,7 +1294,8 @@
           {
             "bank8:ledger:audit:read": []
           }
-        ]
+        ],
+        "description": "List audit events.\n\n`GET /v1/audit` - query audit events."
       }
     },
     "/v1/admin/balances": {
@@ -1184,7 +1303,7 @@
         "tags": [
           "admin-ui"
         ],
-        "summary": "`GET /v1/admin/balances` - account balances view (RFW DataTable rows).",
+        "summary": "`GET /v1/admin/balances`",
         "operationId": "admin_balances",
         "responses": {
           "200": {
@@ -1204,7 +1323,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin balances.\n\naccount balances view (RFW DataTable rows)."
       }
     },
     "/v1/admin/customers": {
@@ -1212,7 +1332,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/customers` - admin view of `GET /v1/customers`.",
+        "summary": "`GET /v1/admin/customers`",
         "operationId": "admin_customers",
         "responses": {
           "200": {
@@ -1235,7 +1355,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin customers.\n\nadmin view of `GET /v1/customers`."
       }
     },
     "/v1/admin/dlq": {
@@ -1243,7 +1364,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/dlq` - admin view of `GET /v1/dlq`.",
+        "summary": "`GET /v1/admin/dlq`",
         "operationId": "list_dlq_alias",
         "responses": {
           "200": {
@@ -1266,7 +1387,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "List dlq alias.\n\nadmin view of `GET /v1/dlq`."
       }
     },
     "/v1/admin/dlq/{id}/discard": {
@@ -1274,7 +1396,7 @@
         "tags": [
           "admin-ui"
         ],
-        "summary": "`POST /v1/admin/dlq/{id}/discard` - discard a DLQ entry (no republish).",
+        "summary": "`POST /v1/admin/dlq/{id}/discard`",
         "operationId": "discard_dlq_entry",
         "responses": {
           "200": {
@@ -1294,7 +1416,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Discard dlq entry.\n\ndiscard a DLQ entry (no republish)."
       }
     },
     "/v1/admin/dlq/{id}/republish": {
@@ -1302,7 +1425,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/admin/dlq/{id}/republish` - RFW alias of\n`POST /v1/dlq/{id}/republish`.",
+        "summary": "`POST /v1/admin/dlq/{id}/republish`",
         "operationId": "admin_republish_dlq",
         "parameters": [
           {
@@ -1331,7 +1454,8 @@
             "description": "Unknown DLQ entry"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin republish dlq.\n\nRFW alias of\n`POST /v1/dlq/{id}/republish`."
       }
     },
     "/v1/admin/flag-definitions": {
@@ -1339,7 +1463,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/flag-definitions` - admin view of\n`GET /v1/flag-definitions`.",
+        "summary": "`GET /v1/admin/flag-definitions`",
         "operationId": "admin_flag_definitions",
         "responses": {
           "200": {
@@ -1362,7 +1486,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin flag definitions.\n\nadmin view of\n`GET /v1/flag-definitions`."
       }
     },
     "/v1/admin/flags": {
@@ -1370,7 +1495,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/flags` - admin view of `GET /v1/flags`.",
+        "summary": "`GET /v1/admin/flags`",
         "operationId": "admin_flags",
         "responses": {
           "200": {
@@ -1393,13 +1518,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin flags.\n\nadmin view of `GET /v1/flags`."
       },
       "post": {
         "tags": [
           "admin-ui"
         ],
-        "summary": "`POST /v1/admin/flags` - create-flag form submission.",
+        "summary": "`POST /v1/admin/flags`",
         "operationId": "submit_flag_form",
         "responses": {
           "200": {
@@ -1419,7 +1545,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Submit flag form.\n\ncreate-flag form submission."
       }
     },
     "/v1/admin/jobs": {
@@ -1427,7 +1554,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/jobs` - admin view of `GET /v1/jobs`.",
+        "summary": "`GET /v1/admin/jobs`",
         "operationId": "admin_list_jobs",
         "responses": {
           "200": {
@@ -1444,7 +1571,8 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin list jobs.\n\nadmin view of `GET /v1/jobs`."
       }
     },
     "/v1/admin/overview": {
@@ -1452,7 +1580,7 @@
         "tags": [
           "admin-ui"
         ],
-        "summary": "`GET /v1/admin/overview` - the overview page's data (accounts-backed\nsummary; same handler as `GET /v1/accounts`).",
+        "summary": "`GET /v1/admin/overview`",
         "operationId": "admin_overview",
         "responses": {
           "200": {
@@ -1475,7 +1603,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin overview.\n\nthe overview page's data (accounts-backed\nsummary; same handler as `GET /v1/accounts`)."
       }
     },
     "/v1/admin/parameters": {
@@ -1483,7 +1612,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/parameters` - admin view of `GET /v1/parameters`.",
+        "summary": "`GET /v1/admin/parameters`",
         "operationId": "admin_parameters",
         "responses": {
           "200": {
@@ -1506,13 +1635,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin parameters.\n\nadmin view of `GET /v1/parameters`."
       },
       "post": {
         "tags": [
           "admin-ui"
         ],
-        "summary": "`POST /v1/admin/parameters` - create-parameter form submission.",
+        "summary": "`POST /v1/admin/parameters`",
         "operationId": "submit_parameter_form",
         "responses": {
           "200": {
@@ -1532,7 +1662,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Submit parameter form.\n\ncreate-parameter form submission."
       }
     },
     "/v1/admin/policy-sets": {
@@ -1563,7 +1694,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy list sets.",
+        "summary": "`GET /v1/admin/policy-sets`"
       }
     },
     "/v1/admin/policy-sets/disable": {
@@ -1594,7 +1727,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy mode disable.",
+        "summary": "`POST /v1/admin/policy-sets/disable`"
       }
     },
     "/v1/admin/policy-sets/enforce": {
@@ -1625,7 +1760,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy mode enforce.",
+        "summary": "`POST /v1/admin/policy-sets/enforce`"
       }
     },
     "/v1/admin/policy-sets/shadow": {
@@ -1656,7 +1793,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy mode shadow.",
+        "summary": "`POST /v1/admin/policy-sets/shadow`"
       }
     },
     "/v1/admin/policy-sets/{name}": {
@@ -1698,7 +1837,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy get set.",
+        "summary": "`GET /v1/admin/policy-sets/{name}`"
       },
       "put": {
         "tags": [
@@ -1748,7 +1889,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy put set.",
+        "summary": "`PUT /v1/admin/policy-sets/{name}`"
       },
       "delete": {
         "tags": [
@@ -1778,7 +1921,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy delete set.",
+        "summary": "`DELETE /v1/admin/policy-sets/{name}`"
       }
     },
     "/v1/admin/policy-sets/{name}/test": {
@@ -1827,7 +1972,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy test set.",
+        "summary": "`POST /v1/admin/policy-sets/{name}/test`"
       }
     },
     "/v1/admin/postings": {
@@ -1857,13 +2004,15 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "List postings batches.",
+        "summary": "`GET /v1/admin/postings`"
       },
       "post": {
         "tags": [
           "admin-ui"
         ],
-        "summary": "`POST /v1/admin/postings` - new-posting form submission (batch of one).",
+        "summary": "`POST /v1/admin/postings`",
         "operationId": "submit_posting_form",
         "responses": {
           "200": {
@@ -1883,7 +2032,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Submit posting form.\n\nnew-posting form submission (batch of one)."
       }
     },
     "/v1/admin/products": {
@@ -1891,7 +2041,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/products` - admin view of `GET /v1/products`.",
+        "summary": "`GET /v1/admin/products`",
         "operationId": "admin_list_products",
         "responses": {
           "200": {
@@ -1914,13 +2064,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin list products.\n\nadmin view of `GET /v1/products`."
       },
       "post": {
         "tags": [
           "admin-ui"
         ],
-        "summary": "`POST /v1/admin/products` - handle product creation form submission.\nCalled by the RFW form renderer when the user clicks \"Create Product\".\nCreates the product and returns an `AdminUiResponse::redirect` so the\nRFW renderer navigates back to the products list.",
+        "summary": "`POST /v1/admin/products`",
         "operationId": "submit_product_form",
         "responses": {
           "200": {
@@ -1940,7 +2091,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Submit product form.\n\nhandle product creation form submission.\nCalled by the RFW form renderer when the user clicks \"Create Product\".\nCreates the product and returns an `AdminUiResponse::redirect` so the\nRFW renderer navigates back to the products list."
       }
     },
     "/v1/admin/products/{id}": {
@@ -1948,7 +2100,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/products/{id}` - admin view of `GET /v1/products/{id}`.",
+        "summary": "`GET /v1/admin/products/{id}`",
         "operationId": "admin_get_product",
         "parameters": [
           {
@@ -1977,13 +2129,14 @@
             "description": "Unknown product"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin get product.\n\nadmin view of `GET /v1/products/{id}`."
       },
       "put": {
         "tags": [
           "admin-ui"
         ],
-        "summary": "`PUT /v1/admin/products/{id}` - handle product edit form submission.",
+        "summary": "`PUT /v1/admin/products/{id}`",
         "operationId": "submit_product_edit",
         "responses": {
           "200": {
@@ -2003,7 +2156,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Submit product edit.\n\nhandle product edit form submission."
       }
     },
     "/v1/admin/products/{id}/activate": {
@@ -2011,7 +2165,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/admin/products/{id}/activate` - RFW alias of\n`POST /v1/products/{id}/activate`.",
+        "summary": "`POST /v1/admin/products/{id}/activate`",
         "operationId": "admin_activate_product",
         "parameters": [
           {
@@ -2033,7 +2187,8 @@
             "description": "Unknown product"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin activate product.\n\nRFW alias of\n`POST /v1/products/{id}/activate`."
       }
     },
     "/v1/admin/products/{id}/versions": {
@@ -2041,7 +2196,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/products/{id}/versions` - admin view of\n`GET /v1/products/{id}/versions`.",
+        "summary": "`GET /v1/admin/products/{id}/versions`",
         "operationId": "admin_list_product_versions",
         "parameters": [
           {
@@ -2073,13 +2228,14 @@
             "description": "Unknown product"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin list product versions.\n\nadmin view of\n`GET /v1/products/{id}/versions`."
       },
       "post": {
         "tags": [
           "admin-ui"
         ],
-        "summary": "`POST /v1/admin/products/{id}/versions` - create a new product version.",
+        "summary": "`POST /v1/admin/products/{id}/versions`",
         "operationId": "submit_product_version",
         "responses": {
           "200": {
@@ -2099,7 +2255,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Submit product version.\n\ncreate a new product version."
       }
     },
     "/v1/admin/reconcile": {
@@ -2107,7 +2264,7 @@
         "tags": [
           "admin-ui"
         ],
-        "summary": "`GET /v1/admin/reconcile` - reconciliation summary (posting totals).",
+        "summary": "`GET /v1/admin/reconcile`",
         "operationId": "admin_reconcile_summary",
         "responses": {
           "200": {
@@ -2127,7 +2284,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin reconcile summary.\n\nreconciliation summary (posting totals)."
       }
     },
     "/v1/admin/relations": {
@@ -2158,7 +2316,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy list relations.",
+        "summary": "`GET /v1/admin/relations`"
       },
       "put": {
         "tags": [
@@ -2197,7 +2357,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy put relation.",
+        "summary": "`PUT /v1/admin/relations`"
       },
       "delete": {
         "tags": [
@@ -2227,7 +2389,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy delete relation.",
+        "summary": "`DELETE /v1/admin/relations`"
       }
     },
     "/v1/admin/relations/check": {
@@ -2284,7 +2448,9 @@
           {
             "sentin8:admin": []
           }
-        ]
+        ],
+        "description": "Policy check relation.",
+        "summary": "`GET /v1/admin/relations/check`"
       }
     },
     "/v1/admin/restriction-definitions": {
@@ -2292,7 +2458,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/restriction-definitions` - admin view of\n`GET /v1/restriction-definitions`.",
+        "summary": "`GET /v1/admin/restriction-definitions`",
         "operationId": "admin_restriction_definitions",
         "responses": {
           "200": {
@@ -2315,7 +2481,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin restriction definitions.\n\nadmin view of\n`GET /v1/restriction-definitions`."
       }
     },
     "/v1/admin/restriction-sets": {
@@ -2323,7 +2490,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/restriction-sets` - admin view of\n`GET /v1/restriction-sets`.",
+        "summary": "`GET /v1/admin/restriction-sets`",
         "operationId": "admin_restriction_sets",
         "responses": {
           "200": {
@@ -2346,13 +2513,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin restriction sets.\n\nadmin view of\n`GET /v1/restriction-sets`."
       },
       "post": {
         "tags": [
           "admin-ui"
         ],
-        "summary": "`POST /v1/admin/restriction-sets` - create-restriction form submission.",
+        "summary": "`POST /v1/admin/restriction-sets`",
         "operationId": "submit_restriction_form",
         "responses": {
           "200": {
@@ -2372,7 +2540,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Submit restriction form.\n\ncreate-restriction form submission."
       }
     },
     "/v1/admin/schedules": {
@@ -2380,7 +2549,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/admin/schedules` - admin view of `GET /v1/schedules`.",
+        "summary": "`GET /v1/admin/schedules`",
         "operationId": "admin_list_schedules",
         "responses": {
           "200": {
@@ -2403,7 +2572,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin list schedules.\n\nadmin view of `GET /v1/schedules`."
       }
     },
     "/v1/admin/settings": {
@@ -2411,7 +2581,7 @@
         "tags": [
           "admin-ui"
         ],
-        "summary": "`GET /v1/admin/settings` - static ledger settings payload.",
+        "summary": "`GET /v1/admin/settings`",
         "operationId": "admin_settings",
         "responses": {
           "200": {
@@ -2431,7 +2601,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin settings.\n\nstatic ledger settings payload."
       }
     },
     "/v1/admin/statements": {
@@ -2439,7 +2610,7 @@
         "tags": [
           "admin-ui"
         ],
-        "summary": "`GET /v1/admin/statements` - recent statements (RFW DataTable rows).",
+        "summary": "`GET /v1/admin/statements`",
         "operationId": "admin_statements",
         "responses": {
           "200": {
@@ -2459,7 +2630,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Admin statements.\n\nrecent statements (RFW DataTable rows)."
       }
     },
     "/v1/admin/ui/{page}": {
@@ -2467,7 +2639,7 @@
         "tags": [
           "admin-ui"
         ],
-        "summary": "GET /v1/admin/ui/{page} - return RFW definition for the requested admin page.",
+        "summary": "`GET /v1/admin/ui/{page}`",
         "operationId": "get_admin_ui",
         "responses": {
           "200": {
@@ -2487,7 +2659,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Get admin ui.\n\nreturn RFW definition for the requested admin page."
       }
     },
     "/v1/audit": {
@@ -2495,7 +2668,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/audit` - alias of `GET /v1/admin/audit` (same handler).",
+        "summary": "`GET /v1/audit`",
         "operationId": "audit_events_alias",
         "responses": {
           "200": {
@@ -2518,7 +2691,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Audit events alias.\n\nalias of `GET /v1/admin/audit` (same handler)."
       }
     },
     "/v1/audit/action-logs": {
@@ -2526,7 +2700,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/audit/action-logs` - action-filtered audit view (business Audit\nAPI `action_logs`).",
+        "summary": "`GET /v1/audit/action-logs`",
         "operationId": "list_action_logs",
         "parameters": [
           {
@@ -2561,7 +2735,41 @@
           {
             "bank8:ledger:audit:read": []
           }
-        ]
+        ],
+        "description": "List action logs.\n\naction-filtered audit view (business Audit\nAPI `action_logs`)."
+      }
+    },
+    "/v1/business-date": {
+      "get": {
+        "tags": [
+          "ledger"
+        ],
+        "summary": "`GET /v1/business-date`",
+        "operationId": "get_business_date",
+        "responses": {
+          "200": {
+            "description": "Current business date",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessDateResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing bank8:ledger:accounts:read scope"
+          },
+          "404": {
+            "description": "No business date set for this environment"
+          }
+        },
+        "security": [
+          {
+            "bank8:ledger:accounts:read": []
+          }
+        ],
+        "description": "Get business date.\n\nthe date the bank is currently booked to."
       }
     },
     "/v1/calendar/bookkeeping-date/{date}": {
@@ -2569,7 +2777,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/calendar/bookkeeping-date/{date}` - bookkeeping date for a day.",
+        "summary": "`GET /v1/calendar/bookkeeping-date/{date}`",
         "operationId": "get_bookkeeping_date",
         "parameters": [
           {
@@ -2602,13 +2810,14 @@
           {
             "bank8:ledger:schedules:read": []
           }
-        ]
+        ],
+        "description": "Get bookkeeping date.\n\nbookkeeping date for a day."
       },
       "put": {
         "tags": [
           "ledger"
         ],
-        "summary": "`PUT /v1/calendar/bookkeeping-date/{date}` - set the bookkeeping date.",
+        "summary": "`PUT /v1/calendar/bookkeeping-date/{date}`",
         "operationId": "upsert_bookkeeping_date",
         "requestBody": {
           "content": {
@@ -2639,7 +2848,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Upsert bookkeeping date.\n\nset the bookkeeping date."
       }
     },
     "/v1/calendars": {
@@ -2647,7 +2857,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/calendars` - list calendars.",
+        "summary": "`GET /v1/calendars`",
         "operationId": "list_calendars",
         "responses": {
           "200": {
@@ -2671,13 +2881,14 @@
           {
             "bank8:ledger:schedules:read": []
           }
-        ]
+        ],
+        "description": "List calendars.\n\nlist calendars."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/calendars` - create a calendar.",
+        "summary": "`POST /v1/calendars`",
         "operationId": "create_calendar",
         "requestBody": {
           "content": {
@@ -2708,7 +2919,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Create calendar.\n\ncreate a calendar."
       }
     },
     "/v1/calendars/{id}/events": {
@@ -2716,7 +2928,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/calendars/{id}/events` - list calendar events.",
+        "summary": "`GET /v1/calendars/{id}/events`",
         "operationId": "list_calendar_events",
         "responses": {
           "200": {
@@ -2740,13 +2952,14 @@
           {
             "bank8:ledger:schedules:read": []
           }
-        ]
+        ],
+        "description": "List calendar events.\n\nlist calendar events."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/calendars/{id}/events` - add a calendar event.",
+        "summary": "`POST /v1/calendars/{id}/events`",
         "operationId": "create_calendar_event",
         "requestBody": {
           "content": {
@@ -2780,7 +2993,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Create calendar event.\n\nadd a calendar event."
       }
     },
     "/v1/calendars/{id}/periods": {
@@ -2788,7 +3002,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/calendars/{id}/periods` - list calendar periods.",
+        "summary": "`GET /v1/calendars/{id}/periods`",
         "operationId": "list_calendar_periods",
         "responses": {
           "200": {
@@ -2812,13 +3026,14 @@
           {
             "bank8:ledger:schedules:read": []
           }
-        ]
+        ],
+        "description": "List calendar periods.\n\nlist calendar periods."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/calendars/{id}/periods` - add a calendar period.",
+        "summary": "`POST /v1/calendars/{id}/periods`",
         "operationId": "create_calendar_period",
         "requestBody": {
           "content": {
@@ -2849,7 +3064,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Create calendar period.\n\nadd a calendar period."
       }
     },
     "/v1/contract-events": {
@@ -2857,7 +3073,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/contract-events` - contract execution history (audit events with\ntarget_resource_type='contract'/'func_hook').",
+        "summary": "`GET /v1/contract-events`",
         "operationId": "list_contract_events",
         "responses": {
           "200": {
@@ -2881,7 +3097,8 @@
           {
             "bank8:ledger:audit:read": []
           }
-        ]
+        ],
+        "description": "List contract events.\n\ncontract execution history (audit events with\ntarget_resource_type='contract'/'func_hook')."
       }
     },
     "/v1/contract-modules": {
@@ -2889,7 +3106,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/contract-modules` - contract module catalog (Func modules\nregistered per product; sourced from the products' contract_modules field).",
+        "summary": "`GET /v1/contract-modules`",
         "operationId": "list_contract_modules",
         "responses": {
           "200": {
@@ -2913,7 +3130,8 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "List contract modules.\n\ncontract module catalog (Func modules\nregistered per product; sourced from the products' contract_modules field)."
       }
     },
     "/v1/contracts/simulate": {
@@ -2921,7 +3139,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/contracts:simulate` - execute a module hook against synthetic\naccount state . Calls Sentin8:Func `POST /v1/modules/{id}/execute`\nwith a mock host-function context; **no persistence occurs** - the raw\nhook result is returned for preview/dry-run use.",
+        "summary": "`POST /v1/contracts/simulate`",
         "operationId": "simulate_contract",
         "requestBody": {
           "content": {
@@ -2948,7 +3166,8 @@
           {
             "bank8:ledger:postings:write": []
           }
-        ]
+        ],
+        "description": "Simulate contract.\n\n`POST /v1/contracts:simulate` - execute a module hook against synthetic\naccount state . Calls Sentin8:Func `POST /v1/modules/{id}/execute`\nwith a mock host-function context; **no persistence occurs** - the raw\nhook result is returned for preview/dry-run use."
       }
     },
     "/v1/customers": {
@@ -2956,7 +3175,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/customers` - list/search customers.\nOptional `?search=<text>` filters by display_name or email (case-insensitive\nsubstring match). Without a search term, returns all customers in the\ncaller's org/env (subject to RLS).",
+        "summary": "`GET /v1/customers`",
         "operationId": "list_customers",
         "parameters": [
           {
@@ -3000,13 +3219,14 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "List customers.\n\nlist/search customers.\nOptional `?search=<text>` filters by display_name or email (case-insensitive\nsubstring match). Without a search term, returns all customers in the\ncaller's org/env (subject to RLS)."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/customers` - create a customer.\nIf the caller is a user token, the `sentin8_auth_user_id` is stamped\nfrom their token claims so that holder-scoped RLS and\n`resolve_caller_customer_id` can find the row.",
+        "summary": "`POST /v1/customers`",
         "operationId": "create_customer",
         "requestBody": {
           "content": {
@@ -3040,7 +3260,8 @@
           {
             "bank8:ledger:customers:write": []
           }
-        ]
+        ],
+        "description": "Create customer.\n\ncreate a customer.\nIf the caller is a user token, the `sentin8_auth_user_id` is stamped\nfrom their token claims so that holder-scoped RLS and\n`resolve_caller_customer_id` can find the row."
       }
     },
     "/v1/customers/{id}": {
@@ -3048,7 +3269,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/customers/{id}` - customer detail.",
+        "summary": "`GET /v1/customers/{id}`",
         "operationId": "get_customer",
         "parameters": [
           {
@@ -3084,7 +3305,8 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "Get customer.\n\ncustomer detail."
       }
     },
     "/v1/customers/{id}/link-auth": {
@@ -3137,7 +3359,9 @@
           {
             "bank8:ledger:customers:write": []
           }
-        ]
+        ],
+        "description": "Link auth.",
+        "summary": "`POST /v1/customers/{id}/link-auth`"
       }
     },
     "/v1/customers/{id}/update": {
@@ -3145,7 +3369,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`PUT /v1/customers/{id}/update` - update customer (display name / contact).",
+        "summary": "`PUT /v1/customers/{id}/update`",
         "operationId": "update_customer",
         "parameters": [
           {
@@ -3191,7 +3415,8 @@
           {
             "bank8:ledger:customers:write": []
           }
-        ]
+        ],
+        "description": "Update customer.\n\nupdate customer (display name / contact)."
       }
     },
     "/v1/derived-parameter-values": {
@@ -3199,7 +3424,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/derived-parameter-values?account_id=` - computed derived values.",
+        "summary": "`GET /v1/derived-parameter-values`",
         "operationId": "get_derived_parameters",
         "parameters": [
           {
@@ -3235,7 +3460,8 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "Get derived parameters.\n\n?account_id=` - computed derived values."
       }
     },
     "/v1/dlq": {
@@ -3243,7 +3469,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/dlq` - list dead-letter queue entries (local posting DLQ + Cron schedule DLQ).",
+        "summary": "`GET /v1/dlq`",
         "operationId": "list_dlq",
         "responses": {
           "200": {
@@ -3267,7 +3493,8 @@
           {
             "bank8:ledger:dlq:read": []
           }
-        ]
+        ],
+        "description": "List dlq.\n\nlist dead-letter queue entries (local posting DLQ + Cron schedule DLQ)."
       }
     },
     "/v1/dlq/{id}/republish": {
@@ -3303,6 +3530,51 @@
           {
             "bank8:ledger:dlq:republish": []
           }
+        ],
+        "description": "Republish dlq.",
+        "summary": "`POST /v1/dlq/{id}/republish`"
+      }
+    },
+    "/v1/eod/close": {
+      "post": {
+        "tags": [
+          "ledger"
+        ],
+        "summary": "`POST /v1/eod/close`",
+        "description": "Idempotent: closing the same date twice writes no new snapshots. The cursor\nonly advances when this call is the one that closed the current date, so a\nreplay can never skip a day.\n\nsnapshot every position and advance the business date.",
+        "operationId": "close_business_date",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseBusinessDateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Close result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EodCloseResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing bank8:ledger:schedules:write scope"
+          },
+          "409": {
+            "description": "The requested date is not the current business date"
+          }
+        },
+        "security": [
+          {
+            "bank8:ledger:schedules:write": []
+          }
         ]
       }
     },
@@ -3311,7 +3583,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/flag-definitions` - list flag definitions.",
+        "summary": "`GET /v1/flag-definitions`",
         "operationId": "list_flag_definitions",
         "responses": {
           "200": {
@@ -3334,13 +3606,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "List flag definitions.\n\nlist flag definitions."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/flag-definitions` - create a flag definition.",
+        "summary": "`POST /v1/flag-definitions`",
         "operationId": "create_flag_definition",
         "responses": {
           "200": {
@@ -3360,7 +3633,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Create flag definition.\n\ncreate a flag definition."
       }
     },
     "/v1/flags": {
@@ -3368,7 +3642,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/flags` - list flags.",
+        "summary": "`GET /v1/flags`",
         "operationId": "list_flags",
         "responses": {
           "200": {
@@ -3391,13 +3665,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "List flags.\n\nlist flags."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/flags` - set a flag on an account or customer.",
+        "summary": "`POST /v1/flags`",
         "operationId": "create_flag",
         "responses": {
           "200": {
@@ -3417,7 +3692,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Create flag.\n\nset a flag on an account or customer."
       }
     },
     "/v1/global-parameters": {
@@ -3425,7 +3701,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/global-parameters` - list global parameters.",
+        "summary": "`GET /v1/global-parameters`",
         "operationId": "list_global_parameters",
         "responses": {
           "200": {
@@ -3449,13 +3725,14 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "List global parameters.\n\nlist global parameters."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/global-parameters` - create/update a global parameter.",
+        "summary": "`POST /v1/global-parameters`",
         "operationId": "upsert_global_parameter",
         "requestBody": {
           "content": {
@@ -3486,7 +3763,8 @@
           {
             "bank8:ledger:products:write": []
           }
-        ]
+        ],
+        "description": "Upsert global parameter.\n\ncreate/update a global parameter."
       }
     },
     "/v1/global-parameters/{id}": {
@@ -3494,7 +3772,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/global-parameters/{id}` - global parameter detail.",
+        "summary": "`GET /v1/global-parameters/{id}`",
         "operationId": "get_global_parameter",
         "responses": {
           "200": {
@@ -3515,7 +3793,8 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "Get global parameter.\n\nglobal parameter detail."
       }
     },
     "/v1/health": {
@@ -3536,7 +3815,9 @@
             }
           }
         },
-        "security": []
+        "security": [],
+        "description": "Health .",
+        "summary": "`GET /v1/health`"
       }
     },
     "/v1/internal-accounts": {
@@ -3544,7 +3825,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/internal-accounts` - list internal accounts (nickname/product_type\nfilter). Staff-realm callers may pass the org-validated `?env_id=` override\nper tenant-isolation design §10.1 (handled by the shared env resolution).",
+        "summary": "`GET /v1/internal-accounts`",
         "operationId": "list_internal_accounts",
         "responses": {
           "200": {
@@ -3568,13 +3849,14 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "List internal accounts.\n\nlist internal accounts (nickname/product_type\nfilter). Staff-realm callers may pass the org-validated `?env_id=` override\nper tenant-isolation design §10.1 (handled by the shared env resolution)."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/internal-accounts` - create an internal account\n(counterparty plumbing: cash deposit, clearing, suspense, etc.).",
+        "summary": "`POST /v1/internal-accounts`",
         "operationId": "create_internal_account",
         "requestBody": {
           "content": {
@@ -3608,7 +3890,8 @@
           {
             "bank8:ledger:accounts:write": []
           }
-        ]
+        ],
+        "description": "Create internal account.\n\ncreate an internal account\n(counterparty plumbing: cash deposit, clearing, suspense, etc.)."
       }
     },
     "/v1/internal-accounts/{id}": {
@@ -3616,7 +3899,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/internal-accounts/{id}` - internal account detail.",
+        "summary": "`GET /v1/internal-accounts/{id}`",
         "operationId": "get_internal_account",
         "responses": {
           "200": {
@@ -3637,7 +3920,8 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "Get internal account.\n\ninternal account detail."
       }
     },
     "/v1/internal/func-host": {
@@ -3645,7 +3929,7 @@
         "tags": [
           "internal"
         ],
-        "summary": "`POST /v1/internal/func-host` - Sentin8:Func proxy-back for host functions.\nAuthorization: M2M token with `bank8:ledger:postings:write` (the Func\nruntime authenticates with the posting service's M2M identity because\nhost functions can move money). Tenant context comes from the `env_id`\nin the request body - the Func runtime resolves it from the hook\ncontext, and the M2M token's own env claim is cross-checked.",
+        "summary": "`POST /v1/internal/func-host`",
         "operationId": "func_host",
         "responses": {
           "200": {
@@ -3665,7 +3949,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Func host.\n\nSentin8:Func proxy-back for host functions.\nAuthorization: M2M token with `bank8:ledger:postings:write` (the Func\nruntime authenticates with the posting service's M2M identity because\nhost functions can move money). Tenant context comes from the `env_id`\nin the request body - the Func runtime resolves it from the hook\ncontext, and the M2M token's own env claim is cross-checked."
       }
     },
     "/v1/internal/schedules/run": {
@@ -3689,7 +3974,9 @@
             "description": "Not authenticated"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Internal schedule run.",
+        "summary": "`POST /v1/internal/schedules/run`"
       }
     },
     "/v1/internal/statements/regen": {
@@ -3697,8 +3984,8 @@
         "tags": [
           "internal"
         ],
-        "summary": "`POST /v1/internal/statements/regen` - Flow proxy-back for the\n`statement-regen` workflow (design §10).",
-        "description": "Authorization mirrors the platform's canonical Flow proxy-back gate\n(sys `flow_delegate::execute_step`): the caller must present an\nAuth-issued M2M bearer with `sentin8:sys:steps:execute` (Flow's\n`sentin8-flow-sys` client). Transport identity (PQ-TLS + platform CA)\nis machine identity, not service authorization; anonymous → 401,\nwrong scope → 403. The workflow's env is cross-checked against the\nbearer's env claim (a proxy-back can only act on an env its token\ncan address; the platform plane bypasses via `is_platform_admin`).",
+        "summary": "`POST /v1/internal/statements/regen`",
+        "description": "Authorization mirrors the platform's canonical Flow proxy-back gate\n(sys `flow_delegate::execute_step`): the caller must present an\nAuth-issued M2M bearer with `sentin8:sys:steps:execute` (Flow's\n`sentin8-flow-sys` client). Transport identity (PQ-TLS + platform CA)\nis machine identity, not service authorization; anonymous → 401,\nwrong scope → 403. The workflow's env is cross-checked against the\nbearer's env claim (a proxy-back can only act on an env its token\ncan address; the platform plane bypasses via `is_platform_admin`).\n\nFlow proxy-back for the\n`statement-regen` workflow (design §10).",
         "operationId": "statement_regen_step",
         "responses": {
           "200": {
@@ -3726,7 +4013,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/jobs` - list jobs.",
+        "summary": "`GET /v1/jobs`",
         "operationId": "list_jobs",
         "parameters": [
           {
@@ -3771,7 +4058,8 @@
           {
             "bank8:ledger:jobs:read": []
           }
-        ]
+        ],
+        "description": "List jobs.\n\nlist jobs."
       }
     },
     "/v1/jobs/{id}": {
@@ -3779,7 +4067,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/jobs/{id}` - job detail.",
+        "summary": "`GET /v1/jobs/{id}`",
         "operationId": "get_job",
         "parameters": [
           {
@@ -3815,7 +4103,8 @@
           {
             "bank8:ledger:jobs:read": []
           }
-        ]
+        ],
+        "description": "Get job.\n\njob detail."
       }
     },
     "/v1/jobs/{id}/retry": {
@@ -3823,7 +4112,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/jobs/{id}/retry` - retry a failed job.",
+        "summary": "`POST /v1/jobs/{id}/retry`",
         "operationId": "retry_job",
         "parameters": [
           {
@@ -3856,7 +4145,8 @@
           {
             "bank8:ledger:jobs:admin": []
           }
-        ]
+        ],
+        "description": "Retry job.\n\nretry a failed job."
       }
     },
     "/v1/jobs:batchRepublish": {
@@ -3864,7 +4154,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/jobs:batchRepublish` - override failed jobs (mark as OVERRIDDEN).",
+        "summary": "`POST /v1/jobs:batchRepublish`",
         "operationId": "batch_republish_jobs",
         "requestBody": {
           "content": {
@@ -3888,7 +4178,8 @@
           {
             "bank8:ledger:jobs:admin": []
           }
-        ]
+        ],
+        "description": "Batch republish jobs.\n\noverride failed jobs (mark as OVERRIDDEN)."
       }
     },
     "/v1/journal-events": {
@@ -3896,7 +4187,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/journal-events` - query the journal.",
+        "summary": "`GET /v1/journal-events`",
         "operationId": "list_journal_events",
         "parameters": [
           {
@@ -3941,7 +4232,8 @@
           {
             "bank8:ledger:postings:read": []
           }
-        ]
+        ],
+        "description": "List journal events.\n\nquery the journal."
       }
     },
     "/v1/journal-events/{id}": {
@@ -3949,7 +4241,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/journal-events/{id}` - one journal event.",
+        "summary": "`GET /v1/journal-events/{id}`",
         "operationId": "get_journal_event",
         "responses": {
           "200": {
@@ -3970,7 +4262,8 @@
           {
             "bank8:ledger:postings:read": []
           }
-        ]
+        ],
+        "description": "Get journal event.\n\none journal event."
       }
     },
     "/v1/journal-events/{id}/replay": {
@@ -3978,7 +4271,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/journal-events/{id}/replay` - re-drive a journal event\nidempotently . The journal row carries the full operation payload;\nposting replays are no-ops thanks to posting idempotency keys. Other\nresource kinds re-apply the recorded operation.",
+        "summary": "`POST /v1/journal-events/{id}/replay`",
         "operationId": "replay_journal_event",
         "responses": {
           "200": {
@@ -3992,7 +4285,8 @@
           {
             "bank8:ledger:postings:write": []
           }
-        ]
+        ],
+        "description": "Replay journal event.\n\nre-drive a journal event\nidempotently . The journal row carries the full operation payload;\nposting replays are no-ops thanks to posting idempotency keys. Other\nresource kinds re-apply the recorded operation."
       }
     },
     "/v1/parameter-value-hierarchy-nodes": {
@@ -4000,7 +4294,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/parameter-value-hierarchy-nodes` - list hierarchy nodes.",
+        "summary": "`GET /v1/parameter-value-hierarchy-nodes`",
         "operationId": "list_hierarchy_nodes",
         "responses": {
           "200": {
@@ -4023,13 +4317,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "List hierarchy nodes.\n\nlist hierarchy nodes."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/parameter-value-hierarchy-nodes` - create a hierarchy node.",
+        "summary": "`POST /v1/parameter-value-hierarchy-nodes`",
         "operationId": "create_hierarchy_node",
         "responses": {
           "200": {
@@ -4049,7 +4344,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Create hierarchy node.\n\ncreate a hierarchy node."
       }
     },
     "/v1/parameter-values": {
@@ -4057,7 +4353,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/parameter-values` - list parameter values.",
+        "summary": "`GET /v1/parameter-values`",
         "operationId": "list_parameter_values",
         "responses": {
           "200": {
@@ -4080,13 +4376,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "List parameter values.\n\nlist parameter values."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/parameter-values` - create a parameter value.",
+        "summary": "`POST /v1/parameter-values`",
         "operationId": "create_parameter_value",
         "responses": {
           "200": {
@@ -4106,7 +4403,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Create parameter value.\n\ncreate a parameter value."
       }
     },
     "/v1/parameter-values:viewEffective": {
@@ -4114,8 +4412,8 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/parameter-values:viewEffective` - resolve effective parameter value\nat a point in time, with hierarchy precedence (account > hierarchy > global).",
-        "description": "Results are served from a bounded TTL cache (design §10): the\nparameter-value write path is insert-only with `effective_from`, so a\nshort TTL self-heals and no event-driven invalidation is needed. The\nposting money path never consults this cache - parameter resolution\nthere is transactional by design (a stale fee rate is a correctness\ndefect, not a latency trade).",
+        "summary": "`GET /v1/parameter-values:viewEffective`",
+        "description": "Results are served from a bounded TTL cache (design §10): the\nparameter-value write path is insert-only with `effective_from`, so a\nshort TTL self-heals and no event-driven invalidation is needed. The\nposting money path never consults this cache - parameter resolution\nthere is transactional by design (a stale fee rate is a correctness\ndefect, not a latency trade).\n\nresolve effective parameter value\nat a point in time, with hierarchy precedence (account > hierarchy > global).",
         "operationId": "view_effective_parameter",
         "responses": {
           "200": {
@@ -4143,7 +4441,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/parameters` - list parameters.",
+        "summary": "`GET /v1/parameters`",
         "operationId": "list_parameters",
         "responses": {
           "200": {
@@ -4166,13 +4464,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "List parameters.\n\nlist parameters."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/parameters` - create a parameter definition.",
+        "summary": "`POST /v1/parameters`",
         "operationId": "create_parameter",
         "responses": {
           "200": {
@@ -4192,7 +4491,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Create parameter.\n\ncreate a parameter definition."
       }
     },
     "/v1/plans": {
@@ -4200,7 +4500,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/plans` - list plans.",
+        "summary": "`GET /v1/plans`",
         "operationId": "list_plans",
         "responses": {
           "200": {
@@ -4224,13 +4524,14 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "List plans.\n\nlist plans."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/plans` - create a plan.",
+        "summary": "`POST /v1/plans`",
         "operationId": "create_plan",
         "requestBody": {
           "content": {
@@ -4264,7 +4565,8 @@
           {
             "bank8:ledger:products:write": []
           }
-        ]
+        ],
+        "description": "Create plan.\n\ncreate a plan."
       }
     },
     "/v1/plans/{id}": {
@@ -4272,7 +4574,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/plans/{id}` - plan detail.",
+        "summary": "`GET /v1/plans/{id}`",
         "operationId": "get_plan",
         "responses": {
           "200": {
@@ -4293,7 +4595,8 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "Get plan.\n\nplan detail."
       }
     },
     "/v1/plans/{id}/migrations": {
@@ -4301,7 +4604,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/plans/{id}/migrations` - migrate accounts onto a plan\n(PlanMigration): re-associates the from-plan accounts and closes it.",
+        "summary": "`POST /v1/plans/{id}/migrations`",
         "operationId": "migrate_plan",
         "requestBody": {
           "content": {
@@ -4325,7 +4628,8 @@
           {
             "bank8:ledger:products:write": []
           }
-        ]
+        ],
+        "description": "Migrate plan.\n\nmigrate accounts onto a plan\n(PlanMigration): re-associates the from-plan accounts and closes it."
       }
     },
     "/v1/post-posting-failures": {
@@ -4333,7 +4637,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/post-posting-failures` - list post-posting hook failures.",
+        "summary": "`GET /v1/post-posting-failures`",
         "operationId": "list_post_posting_failures",
         "responses": {
           "200": {
@@ -4357,7 +4661,8 @@
           {
             "bank8:ledger:postings:read": []
           }
-        ]
+        ],
+        "description": "List post posting failures.\n\nlist post-posting hook failures."
       }
     },
     "/v1/post-posting-failures/{id}/republish": {
@@ -4365,7 +4670,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/post-posting-failures/{id}/republish` - re-run the post-posting\nhook for a committed batch (delegates to Sentin8:Func).",
+        "summary": "`POST /v1/post-posting-failures/{id}/republish`",
         "operationId": "republish_post_posting_failure",
         "responses": {
           "200": {
@@ -4379,7 +4684,8 @@
           {
             "bank8:ledger:postings:write": []
           }
-        ]
+        ],
+        "description": "Republish post posting failure.\n\nre-run the post-posting\nhook for a committed batch (delegates to Sentin8:Func)."
       }
     },
     "/v1/postings": {
@@ -4387,7 +4693,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/postings` - synchronous posting instruction batch.",
+        "summary": "`POST /v1/postings`",
         "operationId": "create_posting",
         "requestBody": {
           "content": {
@@ -4421,7 +4727,8 @@
           {
             "bank8:ledger:postings:write": []
           }
-        ]
+        ],
+        "description": "Create posting.\n\nsynchronous posting instruction batch."
       }
     },
     "/v1/postings/async": {
@@ -4429,7 +4736,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/postings/async` - async posting via Bus (enqueues to Bus stream).",
+        "summary": "`POST /v1/postings/async`",
         "operationId": "create_posting_async",
         "requestBody": {
           "content": {
@@ -4456,7 +4763,8 @@
           {
             "bank8:ledger:postings:write": []
           }
-        ]
+        ],
+        "description": "Create posting async.\n\nasync posting via Bus (enqueues to Bus stream)."
       }
     },
     "/v1/postings/{id}": {
@@ -4464,7 +4772,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/postings/{id}` - batch status.",
+        "summary": "`GET /v1/postings/{id}`",
         "operationId": "get_posting",
         "parameters": [
           {
@@ -4500,7 +4808,8 @@
           {
             "bank8:ledger:postings:read": []
           }
-        ]
+        ],
+        "description": "Get posting.\n\nbatch status."
       }
     },
     "/v1/postings/{id}/instructions": {
@@ -4508,7 +4817,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/postings/{id}/instructions` - list instructions in a batch.",
+        "summary": "`GET /v1/postings/{id}/instructions`",
         "operationId": "get_posting_instructions",
         "parameters": [
           {
@@ -4534,7 +4843,8 @@
           {
             "bank8:ledger:postings:read": []
           }
-        ]
+        ],
+        "description": "Get posting instructions.\n\nlist instructions in a batch."
       }
     },
     "/v1/processing-groups": {
@@ -4542,7 +4852,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/processing-groups` - list processing groups.",
+        "summary": "`GET /v1/processing-groups`",
         "operationId": "list_processing_groups",
         "responses": {
           "200": {
@@ -4566,13 +4876,14 @@
           {
             "bank8:ledger:schedules:read": []
           }
-        ]
+        ],
+        "description": "List processing groups.\n\nlist processing groups."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/processing-groups` - create/update a processing group.",
+        "summary": "`POST /v1/processing-groups`",
         "operationId": "upsert_processing_group",
         "requestBody": {
           "content": {
@@ -4603,7 +4914,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Upsert processing group.\n\ncreate/update a processing group."
       }
     },
     "/v1/processing-groups/{id}/pause": {
@@ -4611,7 +4923,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/processing-groups/{id}/pause` - pause EOD processing.",
+        "summary": "`POST /v1/processing-groups/{id}/pause`",
         "operationId": "pause_processing_group",
         "responses": {
           "200": {
@@ -4629,7 +4941,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Pause processing group.\n\npause EOD processing."
       }
     },
     "/v1/processing-groups/{id}/resume": {
@@ -4637,7 +4950,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/processing-groups/{id}/resume` - resume EOD processing.",
+        "summary": "`POST /v1/processing-groups/{id}/resume`",
         "operationId": "resume_processing_group",
         "responses": {
           "200": {
@@ -4655,7 +4968,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Resume processing group.\n\nresume EOD processing."
       }
     },
     "/v1/products": {
@@ -4663,7 +4977,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/products` - list products.",
+        "summary": "`GET /v1/products`",
         "operationId": "list_products",
         "responses": {
           "200": {
@@ -4687,13 +5001,14 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "List products.\n\nlist products."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/products` - create a product.",
+        "summary": "`POST /v1/products`",
         "operationId": "create_product",
         "requestBody": {
           "content": {
@@ -4724,7 +5039,8 @@
           {
             "bank8:ledger:products:write": []
           }
-        ]
+        ],
+        "description": "Create product.\n\ncreate a product."
       }
     },
     "/v1/products/{id}": {
@@ -4732,7 +5048,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/products/{id}` - product detail.",
+        "summary": "`GET /v1/products/{id}`",
         "operationId": "get_product",
         "parameters": [
           {
@@ -4768,13 +5084,14 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "Get product.\n\nproduct detail."
       },
       "put": {
         "tags": [
           "ledger"
         ],
-        "summary": "`PUT /v1/products/{id}` - update product.",
+        "summary": "`PUT /v1/products/{id}`",
         "operationId": "update_product",
         "parameters": [
           {
@@ -4817,7 +5134,8 @@
           {
             "bank8:ledger:products:write": []
           }
-        ]
+        ],
+        "description": "Update product.\n\nupdate product."
       }
     },
     "/v1/products/{id}/activate": {
@@ -4825,7 +5143,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/products/{id}/activate` - activate a product.\nAlso accepts `ledger:write` (broad write scope) for end-user app tokens.",
+        "summary": "`POST /v1/products/{id}/activate`",
         "operationId": "activate_product",
         "parameters": [
           {
@@ -4851,7 +5169,8 @@
           {
             "bank8:ledger:products:publish": []
           }
-        ]
+        ],
+        "description": "Activate product.\n\nactivate a product.\nAlso accepts `ledger:write` (broad write scope) for end-user app tokens."
       }
     },
     "/v1/products/{id}/versions": {
@@ -4859,7 +5178,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/products/{id}/versions` - list product versions.",
+        "summary": "`GET /v1/products/{id}/versions`",
         "operationId": "list_product_versions",
         "parameters": [
           {
@@ -4895,13 +5214,14 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "List product versions.\n\nlist product versions."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/products/{id}/versions` - create a product version.",
+        "summary": "`POST /v1/products/{id}/versions`",
         "operationId": "create_product_version",
         "parameters": [
           {
@@ -4944,7 +5264,8 @@
           {
             "bank8:ledger:products:write": []
           }
-        ]
+        ],
+        "description": "Create product version.\n\ncreate a product version."
       }
     },
     "/v1/restriction-definitions": {
@@ -4952,7 +5273,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/restriction-definitions` - list restriction definitions.",
+        "summary": "`GET /v1/restriction-definitions`",
         "operationId": "list_restriction_definitions",
         "responses": {
           "200": {
@@ -4975,13 +5296,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "List restriction definitions.\n\nlist restriction definitions."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/restriction-definitions` - create a restriction definition.",
+        "summary": "`POST /v1/restriction-definitions`",
         "operationId": "create_restriction_definition",
         "responses": {
           "200": {
@@ -5001,7 +5323,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Create restriction definition.\n\ncreate a restriction definition."
       }
     },
     "/v1/restriction-sets": {
@@ -5009,7 +5332,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/restriction-sets` - list restriction sets.",
+        "summary": "`GET /v1/restriction-sets`",
         "operationId": "list_restriction_sets",
         "responses": {
           "200": {
@@ -5032,13 +5355,14 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "List restriction sets.\n\nlist restriction sets."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/restriction-sets` - apply a restriction set to an account or customer.",
+        "summary": "`POST /v1/restriction-sets`",
         "operationId": "create_restriction_set",
         "responses": {
           "200": {
@@ -5058,7 +5382,8 @@
             "description": "Missing the ledger scope gate"
           }
         },
-        "security": []
+        "security": [],
+        "description": "Create restriction set.\n\napply a restriction set to an account or customer."
       }
     },
     "/v1/schedule-tags": {
@@ -5066,7 +5391,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/schedule-tags` - list schedule tags.",
+        "summary": "`GET /v1/schedule-tags`",
         "operationId": "list_schedule_tags",
         "responses": {
           "200": {
@@ -5090,13 +5415,14 @@
           {
             "bank8:ledger:schedules:read": []
           }
-        ]
+        ],
+        "description": "List schedule tags.\n\nlist schedule tags."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/schedule-tags` - create a schedule tag (activation group).",
+        "summary": "`POST /v1/schedule-tags`",
         "operationId": "create_schedule_tag",
         "requestBody": {
           "content": {
@@ -5130,7 +5456,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Create schedule tag.\n\ncreate a schedule tag (activation group)."
       }
     },
     "/v1/schedule-tags/{id}/assocs": {
@@ -5138,7 +5465,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/schedule-tags/{id}/assocs` - attach a tag to a schedule\n(tag status ACTIVE/INACTIVE controls the schedule).",
+        "summary": "`POST /v1/schedule-tags/{id}/assocs`",
         "operationId": "associate_schedule_tag",
         "requestBody": {
           "content": {
@@ -5162,7 +5489,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Associate schedule tag.\n\nattach a tag to a schedule\n(tag status ACTIVE/INACTIVE controls the schedule)."
       }
     },
     "/v1/schedules": {
@@ -5170,7 +5498,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/schedules` - list schedules.",
+        "summary": "`GET /v1/schedules`",
         "operationId": "list_schedules",
         "parameters": [
           {
@@ -5215,13 +5543,14 @@
           {
             "bank8:ledger:schedules:read": []
           }
-        ]
+        ],
+        "description": "List schedules.\n\nlist schedules."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/schedules` - create a schedule, delegating execution to Cron.\nLedger stores a local reference in `schedules` and creates the actual\nschedule in Cron via `POST /v1/schedules`. Cron fires the schedule and\nproxy-calls Ledger's `POST /v1/internal/schedules/run` to execute the work.",
+        "summary": "`POST /v1/schedules`",
         "operationId": "create_schedule",
         "requestBody": {
           "content": {
@@ -5252,7 +5581,8 @@
           {
             "bank8:ledger:schedules:write": []
           }
-        ]
+        ],
+        "description": "Create schedule.\n\ncreate a schedule, delegating execution to Cron.\nLedger stores a local reference in `schedules` and creates the actual\nschedule in Cron via `POST /v1/schedules`. Cron fires the schedule and\nproxy-calls Ledger's `POST /v1/internal/schedules/run` to execute the work."
       }
     },
     "/v1/schedules/{id}": {
@@ -5260,7 +5590,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/schedules/{id}` - schedule detail.",
+        "summary": "`GET /v1/schedules/{id}`",
         "operationId": "get_schedule",
         "parameters": [
           {
@@ -5296,7 +5626,8 @@
           {
             "bank8:ledger:schedules:read": []
           }
-        ]
+        ],
+        "description": "Get schedule.\n\nschedule detail."
       }
     },
     "/v1/streams": {
@@ -5304,7 +5635,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/streams` - client-facing streaming catalog: the `event_type`\nfamilies the ledger emits on the `bus:{envId}:ledger` stream family\n(business \"Core Streaming API\"; topic mapping in design §11).",
+        "summary": "`GET /v1/streams`",
         "operationId": "list_streams",
         "responses": {
           "200": {
@@ -5318,7 +5649,8 @@
           {
             "bank8:ledger:accounts:read": []
           }
-        ]
+        ],
+        "description": "List streams.\n\nclient-facing streaming catalog: the `event_type`\nfamilies the ledger emits on the `bus:{envId}:ledger` stream family\n(business \"Core Streaming API\"; topic mapping in design §11)."
       }
     },
     "/v1/supervisor-contracts": {
@@ -5326,7 +5658,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/supervisor-contracts` - list supervisor contracts.",
+        "summary": "`GET /v1/supervisor-contracts`",
         "operationId": "list_supervisor_contracts",
         "responses": {
           "200": {
@@ -5350,13 +5682,14 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "List supervisor contracts.\n\nlist supervisor contracts."
       },
       "post": {
         "tags": [
           "ledger"
         ],
-        "summary": "`POST /v1/supervisor-contracts` - create a cross-account contract.",
+        "summary": "`POST /v1/supervisor-contracts`",
         "operationId": "create_supervisor_contract",
         "requestBody": {
           "content": {
@@ -5390,7 +5723,8 @@
           {
             "bank8:ledger:products:write": []
           }
-        ]
+        ],
+        "description": "Create supervisor contract.\n\ncreate a cross-account contract."
       }
     },
     "/v1/supervisor-contracts/{id}": {
@@ -5398,7 +5732,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v1/supervisor-contracts/{id}` - supervisor contract detail.",
+        "summary": "`GET /v1/supervisor-contracts/{id}`",
         "operationId": "get_supervisor_contract",
         "responses": {
           "200": {
@@ -5419,7 +5753,8 @@
           {
             "bank8:ledger:products:read": []
           }
-        ]
+        ],
+        "description": "Get supervisor contract.\n\nsupervisor contract detail."
       }
     },
     "/v2/balances/end": {
@@ -5427,7 +5762,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v2/balances/end` - end-of-period balances (month buckets by default).",
+        "summary": "`GET /v2/balances/end`",
         "operationId": "balances_v2_end",
         "responses": {
           "200": {
@@ -5451,7 +5786,8 @@
           {
             "bank8:ledger:balances:read": []
           }
-        ]
+        ],
+        "description": "Balances v2 end.\n\nend-of-period balances (month buckets by default)."
       }
     },
     "/v2/balances/live": {
@@ -5459,7 +5795,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v2/balances/live` - current committed balances per account.",
+        "summary": "`GET /v2/balances/live`",
         "operationId": "balances_v2_live",
         "responses": {
           "200": {
@@ -5483,7 +5819,8 @@
           {
             "bank8:ledger:balances:read": []
           }
-        ]
+        ],
+        "description": "Balances v2 live.\n\ncurrent committed balances per account."
       }
     },
     "/v2/balances/series": {
@@ -5491,7 +5828,7 @@
         "tags": [
           "ledger"
         ],
-        "summary": "`GET /v2/balances/series` - balance series over a time range (bucket scan).",
+        "summary": "`GET /v2/balances/series`",
         "operationId": "balances_v2_series",
         "parameters": [
           {
@@ -5547,7 +5884,8 @@
           {
             "bank8:ledger:balances:read": []
           }
-        ]
+        ],
+        "description": "Balances v2 series.\n\nbalance series over a time range (bucket scan)."
       }
     }
   },
@@ -6072,6 +6410,43 @@
           }
         }
       },
+      "BalanceHistoryQuery": {
+        "type": "object",
+        "properties": {
+          "business_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Return snapshots for this business date only."
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Inclusive lower bound on the business date."
+          },
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Cap the number of rows returned. Defaults to 500, max 5000."
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Inclusive upper bound on the business date."
+          }
+        }
+      },
       "BalanceResponse": {
         "type": "object",
         "required": [
@@ -6123,6 +6498,41 @@
               "null"
             ],
             "format": "date-time"
+          }
+        }
+      },
+      "BalanceSnapshotResponse": {
+        "type": "object",
+        "description": "One account's position as it stood at a business date.",
+        "required": [
+          "account_id",
+          "denomination",
+          "address",
+          "phase",
+          "business_date",
+          "amount"
+        ],
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "address": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Money is a string on the wire so no client parses it into a float."
+          },
+          "business_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "denomination": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
           }
         }
       },
@@ -6242,6 +6652,32 @@
           },
           "status": {
             "type": "string"
+          }
+        }
+      },
+      "BusinessDateResponse": {
+        "type": "object",
+        "required": [
+          "business_date"
+        ],
+        "properties": {
+          "advanced_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "advanced_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "business_date": {
+            "type": "string",
+            "format": "date"
           }
         }
       },
@@ -6368,6 +6804,31 @@
           "line",
           "pie"
         ]
+      },
+      "CloseBusinessDateRequest": {
+        "type": "object",
+        "properties": {
+          "advance": {
+            "type": "boolean",
+            "description": "Advance the business date cursor. Defaults to true; set false to take a\nsnapshot without moving the bank's bookkeeping date (useful for a\nre-run or a what-if close)."
+          },
+          "business_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Close this date. Defaults to the current business date."
+          },
+          "processing_group_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Optional processing group whose close this is."
+          }
+        }
       },
       "ContainerDirection": {
         "type": "string",
@@ -6909,6 +7370,45 @@
           "retry_count": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "EodCloseResponse": {
+        "type": "object",
+        "description": "The result of an end-of-day close.",
+        "required": [
+          "business_date",
+          "next_business_date",
+          "snapshots_written",
+          "already_snapshotted",
+          "advanced"
+        ],
+        "properties": {
+          "advanced": {
+            "type": "boolean",
+            "description": "True when this call advanced the cursor; false when it was a replay."
+          },
+          "already_snapshotted": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Rows that already existed for this date (a re-run).",
+            "minimum": 0
+          },
+          "business_date": {
+            "type": "string",
+            "format": "date",
+            "description": "The business date that was closed."
+          },
+          "next_business_date": {
+            "type": "string",
+            "format": "date",
+            "description": "The date the bank is now booked to."
+          },
+          "snapshots_written": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many position rows were snapshotted.",
+            "minimum": 0
           }
         }
       },

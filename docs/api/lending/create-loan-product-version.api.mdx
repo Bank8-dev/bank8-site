@@ -1,0 +1,72 @@
+---
+id: create-loan-product-version
+title: "`POST /v1/loan-products/{id}/versions`"
+description: "Validates the amortization/interest/day-count vocabulary here so an"
+sidebar_label: "`POST /v1/loan-products/{id}/versions`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNV01v2zgQ/SsEL9sCcuw4qZvVLS32UKCLFmnaixOoY3Jks6FIhaSceA3/98VQcixbqpNid4HNJcJwyPl6b2a85gHmnqdTrtFIZeb8NuESvXCqDMoanvJvoJWEgJ6FBTIorAvqL6DDoTIBHfowlLAaCFuZwJZWwKzS4FZsgQ6ZtwzMjalMCc4jzDSy0llZicAEGGZwiY45BLFgwLQFw6xjwLxYoKw0ntyYG1MqUnxgAV3hGXgGbInOK2tOeMJtiS6680HylAuHEDCjl7LGUNYo84SX4KDAgI5CXnMDBfKUK8kTrijWEsKCHybgI3m1dTrqOryvlEPJ0+AqTDh5WwBP1zysSnrRB0e5THhuXQGBp7yqlOSbzW19GX14Z+WKbghrAppAn1CWWok6tT882V53n7azHyhCx8n3MW4GT462MrRzd8rb9csKDAtLAYExFejMQUACQOkoqUGhj25pbWuvMuskup0z012gptKa326SXgOdxGz2TfadS1hlEVLHzc0dCMwkrHxbj4A5R/ek2CqEMuFsTAa24O042WemgMesdMoIVYJ+XpWQmhXWhMUvu1Uo82JLyvwTS1uOZQGLUhNrGsxk6lg2uqBOeFBB4xMKiTCfaxh+q1+8qjHPN6S8z54o8KU1vkbbeDSif/vo5sm/xZPLQ4KwV9TWqF/85lmpjEFZN5rXh9SJ1N9rLFGy6y793DrEWRva+zToVrSLpqRLxz0S/AJ722T870jbOu3jagupPRTt8aIDvyNMbtk+rNtL3v0pk486/VNWHr21RdFLtFuE66NaTSbi2ibh56PzLp2aG8zYwHJbmRjt+Xjc1fxq7ox9MKzObMKENUs0dBjn9BO22KwSdxiibx5F5VRYxRE7A3N3kTbLRdoUwKcPThGEprc0Ebdl46X1IU7psOApHy5Ph1S2wfbWcK3kZthkiqhA5L/ajdM/HqEoNfajflfnXrC3jtsY34lb0N4J24ge9QBxp3kwQPYP9uAy6syAlvIhtkbPtXF+lsPFm3xyPnjz9vTt4PzNZDyYneViMBa/T87yyQRymNQkym1EX4OsWLjBdis8bKNfCATmgr2L5f1Ya7FBvcFt65VseyzKvb2RbT31CbNOzZWJ4oRJ5WeV81igCQlzWMKq/gQhXAU6YRK1MvcVGrEiBR9cJULlkIGRLIJqYPOcOrdWAokG6dOa9+eHa/bpil2WIBY4GJ+MqDlLCiRXESFdhTYx+enJqBYRTAswrae/f/705Zo9A9jvh1lsLX//+y27aUoBH8Ow1KAMJaJycUOp+Trly9NmQD4lgCc8bQ/JOJ8WxPJ0ytfrGXj86vRmQ+L7Ch31jNuEL8EpCiJ2EKk8fUue5qA9Hsnhq6tmWr9m3Z29N4BGCGZFPoKusF427nBV/y7Y0J61QIgtZLpuDt7XJgfXdH13sbOXbJLtjUshsAxHdduNkODEEz5rfiMUVtIdBw+0ksBD7aSNKYgDJsrWXIOZVzAn3fpN+vsbaRveEA==
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/loan-products/{id}/versions`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/loan-products/{id}/versions"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Validates the amortization/interest/day-count vocabulary here so an
+unparseable product can never reach a loan or a schedule.
+
+pin new terms as a version.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./create-loan-product-version.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-loan-product-version.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-loan-product-version.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

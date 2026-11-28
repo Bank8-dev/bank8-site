@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","description":"Loan id","required":true,"schema":{"type":"string","format":"uuid"}}]}

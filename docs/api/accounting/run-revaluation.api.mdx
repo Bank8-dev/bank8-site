@@ -1,0 +1,73 @@
+---
+id: run-revaluation
+title: "`POST /v1/revaluation/run`"
+description: "This slice computes and reports the revaluation; posting it to the"
+sidebar_label: "`POST /v1/revaluation/run`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVktvG0cM/isEL22BkWQbPQTbk2y0gVEHNhIHKCAbMjVLSWPPzmzmYUcQ9N8LzsrS2laKBMixOkkcPj9+JLXGRIuI1QRJa59dMm6BtwprjjqYNhnvsMLrpYkQrdEM2jdtThyBXA2BWx9ShLRkCPxINpNY/AGtj+IJTILk5fnGWa4XHCDwl2wCdzad7JcIbZ5Zo3dm46vz4t9EeDKBa/BOc+eGtA6Z7IjqOnCM0AYuLqNJDJZcHeHX0/HZ3xeX7+FsfDU4+W0Id3VYTUN2d+KweKl5TtkmiB4INFnLAcg+0SpC5G1yLjczDhFmPPeBofGOV9D4R47DG3fjunoZ5NEs3EDnENjplRRhBIUIlIBuXMvB+BrY1UNU6FsOBaTzGisM2U17wKFCKYZjOvX1Cqs1au8SuyRfqW2t0UVvdB+lL2uMeskNybe0ahkr9LN71glfN/Bj5xUIumwGXLq3CzzcRhawhQydlhChDZJxMhwlyhbIXsCZ95bJ4UY9G+3fYgpCp81GYTLJcklkF3ObE27kfR88hcxFEFvvYhf25OioRH9RE6qfh84uKQjZQeCYbfoGJmoHgkJrHEdUmHwi+4Nodbb7JwqBVqjQJG7ij+Xsc9K+KVQE73jHwNcVdOM23U761JRi2PnGuB39KPE0R66L6S7ElBoxOVBi3/xt59WBmG+0FM59aChhhTmbWqz2aRzyeSCx7yXdhXFc3r5J1udufj+NO6IKjzcKfz85eUvVD2SlRK634wc+gPMgVZamETxvjxIlss7BpBVWkzXOyD28q/bbuepVXz0Fkxirye3mVmHDaSkloaxRVNhSWmKFo8fjUc9m1FFXZuTjftf8+ZWaVkrrsVYmcQ9UDyDj5r7gs0WjpDjoHZDXZP3EIn8Hp6WW8U4RBmXTzrx/AD+HrYcK9JJC6kmigjb4Ous0SH7w/gIaalvjFkoukKUVzSzDvc/BkRVNmRjjnYIUDFmYkSWnWUFMlLjhzmHXCW19ZAV//bM9aC9Wolw8aW21RkeNlPrh/BouP8K4Jb3kwcnwSCa2lvLmhsNBhY3CRw6xQ+J4eNSJpEcNuZ7ru6vLT9dwoFt3r/HsnYX/T/PPO83bcU/8NY1aS6as6RzKKuhmaYKPxy8Xo/zKTvbiUoaumuB6PaPIn4PdbET8JXOQQb5V+EjBCFPLvCpcMtVCmckaH3iFFZ51TR1cSx6ibnM5DK8v20Y9W4y15jb9p25/LwjBUOFs+9+i8bXYBHoqi/+pu6m+kKws9yJboyW3yLQQ3c6nfP4FcTacLw==
+sidebar_class_name: "post api-method"
+info_path: docs/api/accounting/bank-8-accounting
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/revaluation/run`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/revaluation/run"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+This slice computes and reports the revaluation; posting it to the
+ledger requires the ledger's public posting API and is wired once the
+accrual/address prerequisite lands (BACKLOG CAP-2). `dry_run` is the
+default so a caller always sees the numbers before money moves.
+
+revalue foreign-currency positions at a
+period end.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./run-revaluation.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./run-revaluation.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

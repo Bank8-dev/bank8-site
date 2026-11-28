@@ -1,0 +1,72 @@
+---
+id: create-mapping-rule
+title: "`POST /v1/mapping-rules`"
+description: "Rejects, at write time: an unknown instruction type convention"
+sidebar_label: "`POST /v1/mapping-rules`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVsFuGzcQ/RViLk1Qri3LtuLszSlaI4CLBI4DFJAFZZY7kmjvkgzJlSMIuvYD+on9kmK4a2tt2UYOObRAddFqNDM78+bxDdcQcR4gHwMqZRsTtZnDREJJQXntorYGcriga1IxSIFR3HodSURdUy7QiMbcGHtrhDYh+kZxgIgrR0JZsyTDv6/MK2N9jZUOVIpoRVyQqKick/8piMY58goDiZn19WspUNQ6BG3m+9qginpJ4uz8ynT1yRQdsCbRWYQ1orBxIYIuiWs0JReGdaHnjW2CcKi9eMUhV8Z5WzYqTlOJP/ervjM5r63XcfV678pcGeUJI3FN6Jw2c+GbivZAgnXkkePel5BD6zbtnKbsBBI8fW0oxHe2XEG+BmVNJBP5EZ2rtErx+9eBMV5DUAuqkZ+4EsjBFow6PB7GL8+VxK/TnkqeZr9PkPC4z5S00HE6r6YdjFNdguRGyh3zRHI+Rz5qCqmTp7y2hYfomUYSeKIYIYem0SVsnn7p98Tt1L8TtOEa28n1/tQm0px8P6U28XDYuvcg2s23kRB1rOge8d9buC+aii7awcKGvbawR99QMgRnTWihGg4G/PVwhAz0jyHDqeja+PvPv87ORTovOq5e5EYa9A8lSA/7fwFX/guUekCmli7Mpo2Eo8HbXcKc3osZD5SVUsSF7qSNBe++UM4wHO5m+NzqdF9Txb2kWv+Coqa6A6mmBWK8hgLNzUm+XRh5x7Y87QbIx5PNREJNcWFZHJ0NTFyHcQE57C8P9jv/jJsJIIFZf7EVy1+/Ye0qep49cDjDk+PZ6Cg7fnPwJjs6Hg2z4nCmsqF6OzqcjUY4w9EzFP7u4F2CbNm05cXg8dR77NFmZhMNuqEn3LLeon18mj/xwjQn4l0C+PTeUWRp6xXW3gg7uxtTLtQCfexZgryTgyza7Oz8Tgak8OQqXGFRkbi2jTdYsSdLirZGiug1VqLACo0iKULESDW1CclrWwpV2UBS/PZHopunJVZNkixWl0orYgbnazBYJ36/vxQfLsSpQ7WgbLg3YEBLbm+myT/psJGwJB9aJA72Bq2JyVOj6aX+8vHDp0uxQ6Mvj9HsLdz/LzC7t4WOrZG+xX1XoTaMduMrBq49qmNYHoCEh4d1ImHB5zkfw3pdYKDPvtps2Py1Ic/6MJGwRK+Za0kKJCwISx76eA03tOKF2g4mu2w3DXOJa9lZhBt5F3GqFLn4om9fcpgiIKHobl61LTnG4y2vQrxtV7BNRElLKtnWUKGZNzhn3zYnf/4BJczpZA==
+sidebar_class_name: "post api-method"
+info_path: docs/api/accounting/bank-8-accounting
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/mapping-rules`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/mapping-rules"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Rejects, at write time: an unknown instruction type convention
+(normalised to the ledger's uppercase form), a missing/inactive GL
+account, the same account on both sides, and an ambiguous pair (same
+product_type + instruction_type + priority).
+
+create a mapping rule.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-mapping-rule.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-mapping-rule.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

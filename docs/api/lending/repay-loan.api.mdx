@@ -1,0 +1,73 @@
+---
+id: repay-loan
+title: "`POST /v1/loans/{id}/repay`"
+description: "Posts `WITHDRAWAL` from the borrower to the loan account, then splits the"
+sidebar_label: "`POST /v1/loans/{id}/repay`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVktvGzcQ/ivEXNIC1MMvxdmbkhaoAQcJFBc5yII9ImclRrvkhuTaVoX978Vw15YiqUkK9FZddjWcGc583zx2AxEXAbIpFGS1sQuYSdAUlDdVNM5CBh9diEHcf766+eO3yfjz+Ppe5N6VIi5JzJ337pG8iC79LxxagUq52kbJEitCVZgY+P3WYskHApV3IYlEUEvSdUGvgpjXakUxCGPTiSZVoCctKk+KNFlFAq2+tRX5YELs7Nm7CO3tnipcl2SjMEHQU1WgsTgvSGAeyT+i16F/a28tVlWxFrir395ZeadrFV8F4bwm3wcJriKPjMSVhgySxR1nCRIq9FhSJM/4bcBiSZCB0SDBMHAVxiXso3nNCCUdT19r40lDFn1NEhiKEiHbQFxX7ClEz4RIyJ0vMUIGdW00NM2sNaYQ3zq9ZgvlbCQb+ZWTMyqFPPgS+M7NoWs3/0IqHgQ3eQGk89//Js4ptASChOBqr+iuo/rOaK6byjNa0VBIgbS6B/k07DInz4xuT6fbdG1dFDBrjl3yQ3D2M3pXh+hK8s9FeVgnEVdkU0X3oWkkRBMLesZi0sIATdPsE5YEoXI2tOmeDof8+PZ6kP8VNWO1ErnzAkXpLK1F6R6IU9hniGvzLgGR3qJHG1Cxk05KekH+rnIhGrtoZStj+bElN2Ksw79iNLk4dnB4348LXL5k8dO6e3n+jF2X5WHQO0XwvkN5rFZcA42E8+H5Ic2pqa2LIne1Tc7Ph2/+Qc2EpKlNmNc+UNK+GJ4e0U7ICU95HUi386lFMYUYSNXexHWaPXO0q8usG+EZIxKyR28iN9aM50VJcel4grGLNLviEjIYPJwMkvZgY3QzSI0BErg4J9sJ8/sTllVBuyWwxXWnl7fCI50LZzleXuSj897F65PXvfOL0Wlvfpar3ql6MzrLRyPMccRgGJu7xErHQcqt97ye9vviE9lo7KV4mxC4brVEr91E3TwPUjzw0nCWtMDS+Wj+Sl0oIpVVgZGCFM6bhbFJLF/YYe7ldl5IHiO+xkIKTYWxX2uyas0KIfpaxdqnHSUS9D2X59ydhVFkQ0KvWxHvr27Eh4kYV6iW1DvtD3ljaE4kN+SPKjQSuhQgg5P+sBUxmSXaHdf3Hz98uhHHaL3fh25na/zPd3zX/5Ge4iA5ZGxrXzBGbaNM4eGkG6kBJGTdAudumUlYck9lU9hs5hjoT180DYu/1uS5PWcSHtAbjjI1qzaB3zVkORaBvkPLL5Nusv8qtt8NR6PthGi5fR+wqKndPitat98kDS/UJaHmAptuuoN37VW9GzbfGh4sqkY+W4yVoip+V3d33HA5goR5951SOs02Hh8ZP3xsg3Qp9TSKk2wDBdpFjQvWbX3y7297FLWH
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/loans/{id}/repay`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/loans/{id}/repay"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Posts `WITHDRAWAL` from the borrower to the loan account, then splits the
+amount across the schedule's buckets in the declared precedence and
+persists the split so the repayment is explainable afterwards.
+
+apply a repayment in the product's order.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./repay-loan.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./repay-loan.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./repay-loan.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

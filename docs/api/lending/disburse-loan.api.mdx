@@ -1,0 +1,72 @@
+---
+id: disburse-loan
+title: "`POST /v1/loans/{id}/disburse`"
+description: "Guarded (opened/disbursed, within commitment), then ONE ledger posting:"
+sidebar_label: "`POST /v1/loans/{id}/disburse`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVllv20YQ/iuLeWkCrA5fisM35UBrwKkDx0UeZEFe7Q6ljchdeg/bqsD/XsySsmTJdlKgL9WLiOGc3zcHVxDEzEM2ggKN0mYGYw4KvXS6CtoayOD3KJxCxd7YCg2qntJ+Gp1Hxdm9DnNtmLRlqUOJJrzlLMzRsIs/P7MC1Qwdq6wP2syya3Pz/ezqj0+Xw+/D8xuWO1uSLpta5+w9ut88E1LaaAILNr0prDBrWffaXBtyxSqnjdSVKNZqawdd4GArdILyPlOQwTrTCXkCDpVwosSAjgpegRElQgZaAQdNlVYizGG3/HPKIuk4vI3aoYIsuIgcvJxjKSBbQVhW5MkHRwhyyK0rRYAMYtQK6nrcGKMPH6xakoW0JqAJ9CiqqtAyZd374Snmat+1nf5AGfaS+9RWSNizNkT3SaojECUB2JgGbVKgSQvrRCsivHIEXNDoU0KNwV5d9YsufgrBbt4fow+2RLehfI5bzBbCKM+06VJMhzk6NBI3YUabOCYWBYzrmkPQocAtTC4bOKCu613uksBX1vim4sN+n/6e5gj8v2JpKBcst44JVlqDS1bau8TYLlPUppOEVnoKThgvZAK7kaaJmrQT1cgW2tDfI8k+iBD9vyI1uXjuxX68n/c6f6zil3V36vwVu7bK/aS3+uBLi/JQLqgHag7H/eN9mtN8GxtYbqNJzo/7719Roy3IGbGZEGX4IBGVTx3ssBTaaDPbWonk8aR/+IzHZj86zKNH1UxAg3Qqw6OMTodlWlVTYRanWbuiM0LNZ/dOB5qFMa2XEsPc0s4jF2nVhTlk0Ls76CXt3kqr+nF1Awfq4cvNTvr8IMqqwO1O2cD/0tTDUS5OT/LBcefk3cG7zvHJ4LAzPcpl51C+Hxzlg4HIxQCeTPBWd2mT28Rgy1eqsbM+Q7sz9A1N0OaUfUhInDdarNMcicpZFWXwnN2h89oaVESPC/rvlDULWFaFCOiJOT1ri+FMbe1PzhxWYtk8CildFAVnCgttbiMauSQFH1yUITpkwiiWKOjYPKdJLrRE4xOE7WX5cnbFLi7ZsBJyjp3Dbp8OjaJCco3uWYWaQ1sCZHDQ7TciIrUUZsv1zdeLb1fsBXpvdtHbujf/q3PeDnfAh9CrCqENgRFdQRU1HT6Cu4N2X3rgkDW3Zt3mYw5zmodsBKvVVHj8yxV1TeLbiI5Ga8zhTjgtptSCoxWZ0rOCLBeFx1dwfHPZbu63bPOJ8GzCrVCYJVC0ImJzXRa4bD4/6nHNYY5CUVOMVu2Lj02ozhWZbwz3DlHN1xZDKbEKr+purwpqIeAwbT9JSqvIxol7Gllx3yRpU+lp1SbZCgphZlHMSLfxSb9/ACAmkAY=
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/loans/{id}/disburse`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/loans/{id}/disburse"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Guarded (opened/disbursed, within commitment), then ONE ledger posting:
+`WITHDRAWAL` from the borrower's account to the loan account.
+
+post principal to the borrower.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./disburse-loan.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./disburse-loan.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./disburse-loan.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

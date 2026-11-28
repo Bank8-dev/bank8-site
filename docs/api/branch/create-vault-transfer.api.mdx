@@ -1,0 +1,71 @@
+---
+id: create-vault-transfer
+title: "`POST /v1/vault/transfers`"
+description: "The funds leave the source immediately (a `WITHDRAWAL` into suspense) and"
+sidebar_label: "`POST /v1/vault/transfers`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzdVk1vGzcQ/SuDubQBKFmWbcXVzW4L1EDaFI7bHGzBHu3OahlzyQ3JlS0I+u/FcFeWbCmpU+RUXSRQ8z3vPXKJkWYBx9c49WSzEicKcw6Z13XUzuIYr0qGorF5AMM0Z4glQ3CNzxh0VXGuKbJZwI8Edx8vrn775fLs49m7O9A2OghNqNkGfgNk8xtryOZAMYXIOURtSZKAs2YBzoLnjHUdFQSXbLTtRU826AgP2ubuAXQAurGeySigGedQu6AlRv/G3tjKzRkyCmWbvfPto0JXs0+5LnIcY+aZIt/OqTHxNlkV7FGh588Nh3ju8gWOl5g5G9lG+Ul1bXSWIhx8CjKXJYas5IrkV1zUjGN000+cRXw5wJ9TNiBI+WCdr98l1J5zmX87064onaNCqlxjJd56jLeUZXLU/t05bJ1NFNZeWo2aQyq7jbApMUSv7QxXUqN1VbeAjcH12kKhbYzBSbJ82tSmui97KCycryjiGJtG55KLHyN7S+bWc8GebcZfz7jb2U4HL7PsQ22H0lTzDwLffMYeuqh93CTa7epLaVb7l/HN5b17VguUzuTazhLoW649lNoIAdYgFn6tM9/Yzu9NHy47BAllyEJja9L5E8YSX2Cug54afuIKeIol+xsbS7JAMKO6j6uVwqij4SfE/i1TueoiXbbUwJXYbWAbfcPpINTOhhZ0w8FAvp43jOp70ensX3iUpn2v7TMGPUO7whApNuE78GXL4JXw0fa2dkKo2TfTKDW1L7Vr4n8O2o1iN+wWHl4god21QGGl8HhwvLvt5ADWRShcY1Oe4+Fw1+4PZ3stKucM7fAVOA+VDkH4sCU9EuNksCdGRyXPRRM4TxTqZpF6CJw1XscFjq+XOCV7fzpub7pxgtH4wesoo5qsJgorjqWTG0IioMKaYoljPJgfHiTrgzXoAioU4F5uboxfH6mqDW/DaDP+5+jZPt+nrXhU0OlJMTrunbw9fNs7PhkNe9OjIusNs59GR8VoRAWNcL+ubmLvUdHXBt7RxVc77hPH1zknbhQuIbHDXVpXr3uYvNSBD2yjtqdwnnZ6noygB64odMZQavbks3KhIEQqCgWRjWEfVHogaPYQOATtbHcCZIxrJUkeKxA4RsMVCyJbwXmST/m7e2VsvzGMzqR1acBSJfX/fnEF7y/hrKas5N6wP0CRCam70Oz3GqwUztmHtsXD/qA9EjhWZLdC3/35/sMV7AHm3ctBbb1j/h9vuU6nIj/Gg9qQTtLQeCOttoS9xvkhKkyTEYcn0k4UlsLs8TUul1MK/Jc3q5Ucf27Yi0ZMxM1rmppWFBSWTLks63qJ97yQ27EdZ+9K6hBz00g9O3faSq09zrKM6/hV223xkdWiwmn3DK1cLj6eHuSmo4f2NnVpvUm409kSDdlZQzOxbWPK5x8s2BvI
+sidebar_class_name: "post api-method"
+info_path: docs/api/branch/bank-8-branch
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/vault/transfers`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/vault/transfers"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The funds leave the source immediately (a `WITHDRAWAL` into suspense) and
+land at the destination only on receipt, so the in-transit window is a
+real, aged position.
+
+move cash into transit.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./create-vault-transfer.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./create-vault-transfer.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

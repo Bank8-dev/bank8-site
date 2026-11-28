@@ -1,0 +1,72 @@
+---
+id: deactivate-gl-account
+title: "`POST /v1/gl-accounts/{id}/deactivate`"
+description: "Deactivate gl account."
+sidebar_label: "`POST /v1/gl-accounts/{id}/deactivate`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzFVduOGzcM/RWBTwkgXzbdh3TeHKTdLpAmxToBCngNRx7RHu1qJEXiuDWM+Z7+R7+soGZ8WxvJY59mIFIkzyEPtQNS6wTFDFRZ+saRcWuYS/ABoyLj3b2GAjSqksxGES7WdtF7goSgoqqRMHKEHThVIxRgNEgwDgoIiiqQoDGV0QQOBwXcfRB9BJE9I35rTEQNBcUGJaSywlpBsQPaBo6XKHJVElY+1oqggKYxGtp2zpdT8C5hYv834zF/ztOBhNI7QkdsUyFYU2Zko6fEDrvLhH75hCVdFD4RZaUiDfxq0ANIwnmNwzMQsw5/6TWC7CiRe3IXOYEEx0DsYqmscmVnJ7NBJj5Epp5Mh+js3gUj7eHi0bT03qJybMslXLt0Bmtvnx15do21MG8lI/lxG3qQ1xK9wHnNJaiIjhanmS4quey8BDJkOdKdnXQcPfSTAG3L9tvx7eUsfPQkVr5xuerb8c+XHn0wUakkgk+EWjz5JjplhTUOU86dsGyioW0e+qVyz2+Lo3qKtS3+ioYYyJxH9DzB+4OUxNruhTB8dI/uKDKh3EEiVKlczaNzfl9RrmQofjOJfNyKukkkEqmtMI4whoiklhbFq3dfpvcff5lOh7UW//7z02se1Bqp8qxpjpUlTBUUMNrcjNb2MNejndHt6FhRFvTK5x71xGfcg5Ot8RLpFPn8rXiXCZocHMVAUIVi6f2z8Ks90KIT18lJkiJEr5uSBuQHdx9ErUIwbi1FxGDVNmPcNydEz5o13klB0Sgr+qGTzAxhjV1AjMZrUVqfUIpf/xTKaRFxo2yTdwIzZE2JPEfFYaH9fv9ZfHoQk6DKCgdvhmOmQzO8lcF41aGVsMGYOiZuhuPuiDmvlTsJ/fWPT9PP4gfsf33J7e640v73geoVTfg3jYJVJq+eJlqushuuGWxuQMIJQJBQ5C15MmFzCRWPZDGD3W6pEn6Jtm35+FuDkbU2l7BR0XApWXnaJP7XUKyUTfgdjl499Ov5tXj5+lwtvz9Ubguc0zbYPSTPuO3et5a3Y4VKc/tnu94wKUsMdHLl4rXhfXBQILce2vY/lSCVjQ==
+sidebar_class_name: "post api-method"
+info_path: docs/api/accounting/bank-8-accounting
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/gl-accounts/{id}/deactivate`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/gl-accounts/{id}/deactivate"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Deactivate gl account.
+
+deactivate an account that has
+no posted lines. History must stay interpretable (BUSINESS.md §3).
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./deactivate-gl-account.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./deactivate-gl-account.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./deactivate-gl-account.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

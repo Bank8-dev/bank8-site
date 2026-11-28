@@ -42,10 +42,13 @@ graph TD
 | Product | Role |
 |---|---|
 | [Product factory](/docs/products/product-factory) | limitless products - any financial product created as data on one unified ledger (no fixed catalog) |
-| [Ledger](/docs/products/ledger) | core ledger - accounts, products, postings, balances |
+| [Ledger](/docs/products/ledger) | core ledger - accounts, products, postings, balances, end-of-day history |
 | [Payments](/docs/products/payments) | orchestration over ISO 20022 schemes, cards, mandates |
+| [Accounting](/docs/products/accounting) | the book of account - chart of accounts, product-to-GL mapping, trial balance and statutory statements, period close |
+| [Lending](/docs/products/lending) | lending as a product line - versioned amortization, origination, disbursement, repayment, accrual, delinquency, write-off |
+| [Branch](/docs/products/branch) | branch operations - office hierarchy, tellers, cashier sessions, vault and cash in transit |
 | [Open Banking](https://openfin8.dev/) (the OpenFin8 vertical) | consent-checked data sharing - composed from the openfin8 vertical |
-| [Reporting](/docs/products/reporting) | regulatory filings - calendar, generation, submission |
+| [Reporting](/docs/products/reporting) | regulatory filings - calendar, generation, XBRL/CSV packaging, submission |
 | [Risk](/docs/products/risk) | prudential risk - capital, liquidity, limits, ECL |
 | [Compliance](/docs/products/compliance) | AML/CTF - KYC, screening, monitoring, cases |
 | Edge functions ([extensibility](/docs/extensibility)) | product logic as isolated WASM on Sentin8:Func - the product factory's hook plane |

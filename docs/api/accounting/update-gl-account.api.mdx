@@ -1,0 +1,73 @@
+---
+id: update-gl-account
+title: "`PUT /v1/gl-accounts/{id}`"
+description: "Update gl account."
+sidebar_label: "`PUT /v1/gl-accounts/{id}`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVkuPGzcM/isCTwkgPzbIIZibE7SLAGkbbHeBAl7DkUf0WLsaSZE43jWM+e8BR+O3G+TQQ30yKD4/fiRnC6SqBMUUVFn6xpFxFcwk+IBRkfHus4YCmqAV4byy814LJAQVVY2Eka234FSNUIDRIME4KCAoWoEEjamMJrArKOD2i+g9iE4z4vfGRNRQUGxQQipXWCsotkCbwP4SRc5IwtLHWhHn0hgNbTvLxpjoo9cbtii9I3TEf1UI1pRd/qOnxJG3l6794glLukjxoatVKHGU65vSaxTKacG2QkUUpq4bUguLwrsSRZNQvx0yLJGhI4OJQ5243kWeHqpyjbUwa2UP379rtBLIkMV9grd2kpO7yyhAyzqneHaCFLxLOZt34/FFUgDyv0JuIsqVijTwy0EPXBLOaxyeNHqaOcKIQl+33JFv3gWQ4LjZdr5QVrkyv5NZIxPzFN8TuwvWtHvDw9PCe4vK8VuXwjWjX+6a0b9A1fPmHgU6q/OaSlARHc2PI11kcjkdB7Yc8SQzgYnSSng/fn/JhT89iaVvXHaRsGyioU033wvlnj8UhyVRVLZ4iYY4nxlP49UpquxuhoaP7tFFZChGWXXBE7V/Fp/6EXt0u6m7nLWCGeYq4yqh+uclYRTWOEwCX00i8eIbqx9dMhYd2Y2IaBxhDBFJrEwiHzdMyBpp5Xm3hSZvM1pBAaP1zaiye/qOtka3IIEn4e6wbX57VXWweInfoS95Gx7aaNzSdx3s29LBOTjauecA/o0s/yA+drhP9opiIGiFYuH9s/DLHXxFHr0jSZIiRK+bkgbkB7dfRK1CMK6SImKwatOtriffRKcsa/JEG++koGiUFT0lpUikCGvMDjEar0VpfUIpfv+n24gR18o23cZgXK0pkVlW7E/CH5/vxV93YhJUucLBu+GYL4Tm8pYG41WFVsIaY8pI3AzHWRR8olq5I9ffvj7ci2s9+3aO59F5+P9zs18ChK80ClaZbls10XIZmahTWN+AhKOyQUJhNO+ClU/EGtvtQiV8iLZtWfy9wcijPJOwVtFwyt1ga5P4v4ZiqWzCn+D25q5f4m/F+R2/mnEvVG4DHNM2mM/NM27yl0LLO3SFSjMNptv+4VMOOLjPt2BneHGZWrmzmJQlBvqp7uxo4r8+3IOERf/ZUHdXAKJ64TOlXnKOvqu/uzGdbAtWuapRFetml/z7AXpgM2o=
+sidebar_class_name: "put api-method"
+info_path: docs/api/accounting/bank-8-accounting
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`PUT /v1/gl-accounts/{id}`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/v1/gl-accounts/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Update gl account.
+
+rename/describe an account. Code and
+account type are immutable: changing a type after lines exist would
+silently reinterpret history.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./update-gl-account.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./update-gl-account.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./update-gl-account.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

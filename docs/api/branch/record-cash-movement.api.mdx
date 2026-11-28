@@ -1,0 +1,71 @@
+---
+id: record-cash-movement
+title: "`POST /v1/cash-transactions`"
+description: "Pre-posting guards: an open session, a positive amount, the teller's"
+sidebar_label: "`POST /v1/cash-transactions`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzlVk1v2zgQ/SvEXLYF6Nj5bKpbsuihwHZTJNlTYthjamSxkUiVpOwErv57MaS8dhIn2S72tr7Ioh6Hb2bezHAFAeceshuYOTSqhLGEnLxyugnaGsjgq6NBY33QZi7mLbrcZwKNsA0Z4cl7bY0UKBrrddALEljb1gQpQkkiUFWR+83fmobcIDg0HhXbFZWudZACTS7eFdYJ24aiskv/Xvi2KLTSZILIHS7JCYW+3BPXJZlbc/HnJ1FRPicn1qRwjtr4EA/0RDnlccdQVYROm/nQt74h40mgUszN792aW+NIWZcLayjCRW0XVJMJeyDBNuSQeX7OIYOEnDBqskaBBEffW/Lh3OYPkK1AWRP4Q7YCbJpKq2hg+M1zFFfgVUk18r/w0BBkYGffSLGdx+G+TLTwOSk+TzvKOVl94Cc6Bwl32vAjBR4kRCfJNejCw6T3mZFjCY1j14ImH3mmHRtOPnDAoHvZxjOshMK6GgNk0LaRzmN/rksS28bW2ettineq9cHW5KRYYFsFKawT64y932MuORlba4PJ4prAzYaBaasKxt2To18DxpDt8OUx92lMeU5R21PxQ6SFpQ4lSxOruIZVZVOy46unEKqYtKn4cWum0auJbZOB9KbNNHrmqCBHRtHrbLey/Wb8u05C0KFiyO/oyy+9gi6TWqHrum0pBddSXPCNNT7J4mA04sfjWERd/ScKP1N3gkv+DYlvdYsk81c1n1Q16XtCwtB9QypQX7lYBHK/VAO79u/C7RZTt4vU2+n7xWzLp3H61wI5U3csjk7C0ejoef6vEithbBCFbU08+2j08XUkT4kIPDh4DvyDZ4CgexWbthTa7O79sSW05s7YpREx2J2E49Eui6m3OCpaT3mcCH3w05bDF7fEKDbWBdEaXKCucFZRjJUn1TodHiC7WcEMzd1plkZlxtyypdOBy3bcjSXUFErLI4NPBQkNhhIyGC72hwzenoAeJHDlXG6myKd7rJuKtlW5SeKLDRkOCzw9Lk6OBscf9j8Mjo5PDgazw0INDtTHk8Pi5AQLPIGnXfSllvf3chL15n2rVW0Wt6X6z3h0ErQpbJRpL8IY00F//XjK54pM0OZUnMfAn0eQGAjLOiFRanLoVPkghQ9YFLK/cXgZhaPJra8o/YrYNOt499g063789PeY/nPcok1Sh44tqtKKJxM7YLBm/l8+X4uLS3HWoCppcLA3Agk6Z96F5o6xA9BJWJDzycX9vVFaYtHUaLZMT79eXF2LnfKZPg3V1g3kf3ln67teoPswbCrUse+0ruLIpDq8gcU+V9KzShxLKLlgsxtYrWbo6S9XdR0vf2/JceWPJSzQ6dgUuNYllIQ5Z/dmBXf0wL00RX9wzTwYXrXM59mk7OR6x5lS1IRXsds9hbUAEmb9fbO2Oe9xuOTqxGWa0bZJLmWrtLaCCs28xTljk03+/QRzsC7O
+sidebar_class_name: "post api-method"
+info_path: docs/api/branch/bank-8-branch
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/cash-transactions`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/cash-transactions"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Pre-posting guards: an open session, a positive amount, the teller's
+per-transaction limit, and (for outflows) sufficient drawer cash. Then
+ONE ledger posting against the seeded cash/clearing/suspense accounts.
+
+record one cash movement.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./record-cash-movement.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./record-cash-movement.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

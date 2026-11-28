@@ -1,0 +1,72 @@
+---
+id: get-coverage
+title: "`GET /v1/loans/{id}/coverage`"
+description: "Coverage is advisory per product (BUSINESS.md §3): a shortfall is"
+sidebar_label: "`GET /v1/loans/{id}/coverage`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzNVMFuGzkM/RWBpxZQbKfbQzG3dhEUAbotkKQnx0hpibbVaCSF4kzXHcz39D/2yxYajxO7zrbXPc2ApKT3Hh/ZgeA6QzUHT8G6sIaFBkvZsEviYoAK/owtMa5JuazQti5H3qpErBJH2xhRL959vr78eHF9Pamt+ufHHy8rhSpvIssKvVcu3wamFFnIahWoJVbZeQritwq9j9/IqngQW/po7slObsNtyGQadrJVZo+izSo2kgUHuBPQEBMxFrCXFipYk9zti0FDQsaahLiQ7CBgTVCBs6DBFXYJZQM/U/4QMaihhumhcUwWKuGGNGSzoRqh6kC2qdyUhYtqGlaRaxSooGmchb5flMM5xZApl/pXs1n5HD8EGkwMQkFKDlPyzgxUpl9zKehOH4zLr2TkBPL1iVCryAqVjxgmR0TmUGJ3A70DJQcoLZUSDY/de4reJSPFHImL3uJ2rPZHTgTpjw8+l9/D+L2Yx0Cfu+sJ8Gm21yBOPB14+WrsDPR9Sb+evT7tzWCCEEWtYhPscM3ejYOVlhju31Tj2FQmeo9CjL5iwiLzoligJtnE0ZaDG2UDFUzb82lhn6eds/30wK4urOJAYQQ8PHK2n83Tpgdx4Y16N0D5sKtSZ0PT9+OZtWqJs4uBrMI6srjvg8WUUJ0K5qxVZLd2YQhrZV1eNpyppiBaMSXc7n7RGG7Qa2XJu/DQUDDbUpCFGyMNk8Jg1Td2QmdxtSq2885Q0bl6HL2/Lm/Upyv1NqHZ0NmryaywtoXIyhE/W9BrGClABeeT2S6UYpYaw8HVX95f3Kj/0PbLz+J1T5P3/19xo6OF/pZp8uhCEaDhwe07T82hPYfdTGXQUA3j/WishYZNzFLKum6JmT6z7/sSfmiIi58XGlpkh8tiu3kH1uXyb6Faoc/0C/FeXI2r5aV62pvPAh6DGLZQXvMN7VbgPW13O7lf9Bo2hLYYYd6NibfGUJKDIyd78mjS3l/cQN//C1+fYCI=
+sidebar_class_name: "get api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/loans/{id}/coverage`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/loans/{id}/coverage"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Coverage is advisory per product (BUSINESS.md §3): a shortfall is
+reported, never silently allowed or silently blocked.
+
+security coverage vs outstanding.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./get-coverage.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./get-coverage.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./get-coverage.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

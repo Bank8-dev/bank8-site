@@ -1,0 +1,72 @@
+---
+id: account-balance-history
+title: "`GET /v1/accounts/{id}/balances/history`"
+description: "This is the query that makes statements and audits possible: the current"
+sidebar_label: "`GET /v1/accounts/{id}/balances/history`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVl1v21YM/SsEX9YCqu103VDoLcWCIsCCAmn2FBspLdHRbaR71UvKiWHovw+U5fgzH9v6Mr/YvibvIanDc7xEpVvB9BpLzm854iTBnCWLrlYXPKZ4VTgBJ6AFw4+G4wK0IIWK7lhAlJQr9ipAPgdqcqcCdRBx05LTLilrYmSvYz+lknzGQF7uOQqM0Yf7MSYQfLnoQsVTLUXobrMYGKMW7Mc4GPuxJw+UZaHx+kuH4axCCHOOoK7iASYYao5kx+c5pthH3/TAN4UTDXGBCdYUqWLlaK0v0VPFmKLLMUFnTdekBe5P4nR1HZz/gQlG/tG4yDmmGhtOULKCK8J0ibqo7TLR6PwtJjgLsSLFFJvG5di2ySPetBHnWeQmJ+U1dDfjA+yzB8oU+rgN9oxKeR14l7oNPouheh7z3GdlI27OUAZ7GNPQ+PxnwWt4LXhT1z8bvHSV0+fxL+gBYrgXeJPzjJpS4bfRKIGKHuzD6O2rSnFe2ZZqqxbn9fcP2LYTy5c6eGGxjPejkb3tFvGp35gNcbPglb1aKNV16bKO7cPvYvHLwwooRrI8p1zJ1nmYfudMD7r+4vnYjpGAUxANIQdSIFgzt2PkYGcW149r161Tzj5UzndlYoKU55FFbAULEiPz/hJQZcmmQ3W0dVa3GtDWrS8v2QboILZ9hDhyzR4HgueFaR/BKgKC73Tq3kUGCeADZKVjr1BTFO6m5LwGIJiVgXRgaLsNvszTvZkda2A1u8Nf2gTVackb6nztFfWy5xq29krww+jXQ7pdOBHrckr+7mO6MoS0n7ukkSkHyULd7RIKZ010uugE9OkMTK8nRvaKtQgmyresnQBrgSkO5yfDdfhw6fJ22Gu1DDecd34Wumb71jqwd71f7T+zr+zV+Y/wqavozy4I3kEWIsMqJTFeq/XJ/tZ5TqCOIW8yhdJNI8WF8bl0GfvVjHvNuDi/gi+XcFpTVvC794ORVZYb2sxxPBrQJjjnKKvCTgaj1ZGhV+S3rv72+ewKXh7Ft/1mlxs5+H/ZdE9b5Qcd1iU5b3NpYmktrZhxjfMTE4N+IJhg2snJeiaY4JogkwSLIGo5y+WUhP+KZdva8UrZjZ+5E5qWW1L95Bx3jPZonXe8OOLdcyobi0WzmdfDPeWxzyD3xv2fAXd99RnAzqr/JdwrbPQZ5LVPb8An9iU6Q/+HD/bNZW9Rb2Hnj9xR+LV7+sU2+rosc5hJm2DBlNvqXy/7H06zjOvtgg88ekcKP59dYdv+DcUJ84c=
+sidebar_class_name: "get api-method"
+info_path: docs/api/ledger/bank-8-ledger
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/accounts/{id}/balances/history`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/accounts/{id}/balances/history"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+This is the query that makes statements and audits possible: the current
+balance answers "now", only the snapshots answer "then".
+
+an account's position over time.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./account-balance-history.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./account-balance-history.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./account-balance-history.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      
