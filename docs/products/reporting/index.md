@@ -1,7 +1,11 @@
 ---
-sidebar_position: 5
+sidebar_position: 1
+title: "Bank8:Reporting - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/Bank8-dev/bank8-reporting/edit/main/PRODUCT.md
 ---
-
 # Bank8:Reporting - regulatory reporting
 
 The vertical's single filing executor: jurisdiction registry, filing
@@ -30,9 +34,4 @@ service that talks to regulators.
 ## Full documentation
 
 The complete detail lives in this product's sub-pages:
-
-- [Architecture (DDD)](design) - the full document, harvested from the unit's repository at build time.
-- [Business rules (BRD)](business) - the full document, harvested from the unit's repository at build time.
-- [Security](security) - the full document, harvested from the unit's repository at build time.
-- [Overview (repo README)](/docs/reference/reporting/) - the maintainer's README in the consolidated reference section.
 

@@ -1,7 +1,11 @@
 ---
-sidebar_position: 6
+sidebar_position: 1
+title: "Bank8:Risk - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/Bank8-dev/bank8-risk/edit/main/PRODUCT.md
 ---
-
 # Bank8:Risk - prudential risk measurement
 
 Exposures, capital (Basel), liquidity (LCR/NSFR), IFRS 9 ECL, limit
@@ -31,9 +35,4 @@ events.
 ## Full documentation
 
 The complete detail lives in this product's sub-pages:
-
-- [Architecture (DDD)](design) - the full document, harvested from the unit's repository at build time.
-- [Business rules (BRD)](business) - the full document, harvested from the unit's repository at build time.
-- [Security](security) - the full document, harvested from the unit's repository at build time.
-- [Overview (repo README)](/docs/reference/risk/) - the maintainer's README in the consolidated reference section.
 

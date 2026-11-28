@@ -1,7 +1,11 @@
 ---
-sidebar_position: 3
+sidebar_position: 1
+title: "eTeller - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/Bank8-dev/bank8-eteller/edit/main/PRODUCT.md
 ---
-
 # eTeller - staff terminal
 
 The branch staff experience: customer search, account servicing,
@@ -22,9 +26,4 @@ request, not at token expiry.
 ## Full documentation
 
 The complete detail lives in this product's sub-pages:
-
-- [Architecture (DDD)](design) - the full document, harvested from the unit's repository at build time.
-- [Business rules (BRD)](business) - the full document, harvested from the unit's repository at build time.
-- [Security](security) - the full document, harvested from the unit's repository at build time.
-- [Overview (repo README)](/docs/reference/eteller/) - the maintainer's README in the consolidated reference section.
 

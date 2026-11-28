@@ -1,7 +1,11 @@
 ---
 sidebar_position: 1
+title: "eBank - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/Bank8-dev/bank8-ebank/edit/main/PRODUCT.md
 ---
-
 # eBank - customer banking app
 
 The retail customer experience of bank8: account opening, balance and
@@ -37,9 +41,4 @@ statements, notifications, and the customer side of FDX data sharing
 ## Full documentation
 
 The complete detail lives in this product's sub-pages:
-
-- [Architecture (DDD)](design) - the full document, harvested from the unit's repository at build time.
-- [Business rules (BRD)](business) - the full document, harvested from the unit's repository at build time.
-- [Security](security) - the full document, harvested from the unit's repository at build time.
-- [Overview (repo README)](/docs/reference/ebank/) - the maintainer's README in the consolidated reference section.
 

@@ -1,7 +1,11 @@
 ---
-sidebar_position: 4
+sidebar_position: 1
+title: "Bank8 Admin - Product guide"
+sidebar_label: "Product guide"
+mdx:
+  format: md
+custom_edit_url: https://github.com/Bank8-dev/bank8-admin/edit/main/PRODUCT.md
 ---
-
 # Bank8 Admin - staff dashboard
 
 The staff administration surface: instance overview, ledger product
@@ -23,9 +27,4 @@ UI (RFW) definitions in Sentin8:Dash with zero compile-time coupling.
 ## Full documentation
 
 The complete detail lives in this product's sub-pages:
-
-- [Architecture (DDD)](design) - the full document, harvested from the unit's repository at build time.
-- [Business rules (BRD)](business) - the full document, harvested from the unit's repository at build time.
-- [Security](security) - the full document, harvested from the unit's repository at build time.
-- [Overview (repo README)](/docs/reference/admin/) - the maintainer's README in the consolidated reference section.
 
