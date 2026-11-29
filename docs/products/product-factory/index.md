@@ -142,4 +142,4 @@ exposure - because it was data all along.
 
 - [Bank8:Ledger](/docs/products/ledger) - the ledger's invariants and the full configuration library
 - [Extending Bank8](/docs/extensibility) - the WASM edge-function sandbox contract
-- [Security](/docs/security) - why extension code can never weaken a core invariant
+- [Security](/docs/security) - why edge-function code can never weaken a core invariant
