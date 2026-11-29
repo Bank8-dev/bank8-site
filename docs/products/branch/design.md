@@ -187,7 +187,7 @@ are integers times the denomination value.
 | Cash | `POST /v1/cash-transactions`, `GET /v1/cash-transactions`, `POST /v1/cashiers/{id}/allocate`, `POST /v1/cashiers/{id}/settle` | `bank8:branch:cash:read` / `:write` | `cash:allocated`, `cash:settled` |
 | Vault | `GET /v1/vault/position`, `POST /v1/vault/transfers`, `POST /v1/vault/transfers/{id}/receive` | `bank8:branch:vault:read` / `:write` | `vault:transferred` |
 | Denominations | `GET/POST /v1/denominations` | `bank8:branch:offices:read` / `:write` | - |
-| Admin/RFW | `GET /v1/admin/ui/{page}`, `GET /v1/admin/overview` | `bank8:branch:admin` | - |
+| Admin/SDUI | `GET /v1/admin/ui/{page}`, `GET /v1/admin/overview` | `bank8:branch:admin` | - |
 
 **Shift summary contract** (server-generated, immutable after close):
 
@@ -207,7 +207,7 @@ GET /v1/cashiers/{id}/shift-summary
 drawer balanced. `variance_explained` flips only when an audited
 adjustment referencing the session is recorded.
 
-**Admin/RFW pages:** `overview`, `offices`, `staff`, `tellers`,
+**Admin/SDUI pages:** `overview`, `offices`, `staff`, `tellers`,
 `sessions`, `vault`, `denominations`.
 
 ## 5. Cross-Cutting Concerns

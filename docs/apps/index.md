@@ -15,7 +15,7 @@ vertical as [eOpenCA](https://openfin8.dev/docs/apps/openfin8-eopenca/).)
 | [eBank](/docs/apps/ebank) | retail & business customers |
 | [eTeller](/docs/apps/eteller) | staff terminal - teller operations |
 | [eTeller](/docs/apps/eteller) | branch staff |
-| [Bank8 Admin](/docs/apps/admin) | staff administration (RFW in Dash) |
+| [Bank8 Admin](/docs/apps/admin) | staff administration (SDUI in Dash) |
 
 ## eBank - customer banking
 
@@ -42,7 +42,7 @@ teller's live role resolution decides access, not an embedded claim.
 ## Bank8 Admin - staff dashboard
 
 Instance overview, ledger product activation, FDX provider
-administration - rendered as RFW definitions in Sentin8:Dash with
+administration - rendered as SDUI definitions in Sentin8:Dash with
 zero compile-time coupling to the platform's admin host.
 
 ## Deep dive

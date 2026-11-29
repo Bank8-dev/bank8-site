@@ -41,7 +41,7 @@ custom_edit_url: https://github.com/Bank8-dev/bank8-accounting/edit/main/BUSINES
 | 6 | Period close | Close a period, roll profit & loss into retained earnings, lock the period; reopening is an audited act |
 | 7 | FX catalogue | Effective-dated rates per currency pair - the single rate source apps and services read |
 | 8 | Revaluation | Period-end unrealized revaluation of foreign-currency positions, booked as ledger postings |
-| 9 | Admin console | RFW pages in the platform dashboard: chart of accounts, mapping, journal, trial balance, statements, periods, FX |
+| 9 | Admin console | SDUI pages in the platform dashboard: chart of accounts, mapping, journal, trial balance, statements, periods, FX |
 | 10 | Domain events | `bank8:accounting:*` family (account changes, period close, imbalance, revaluation) |
 | 11 | Health & ops | Health endpoint, metrics, audit journal |
 

@@ -209,7 +209,7 @@ statement presentation, never at projection.
 | FX | `GET/POST /v1/fx-rates`, `GET /v1/fx-rates/{base}/{quote}` | `bank8:accounting:fx:read` / `:write` | `fx:rate:upserted` |
 | Revaluation | `POST /v1/revaluation/run`, `GET /v1/revaluation/runs` | `bank8:accounting:revaluation:read` / `:write` | `revaluation:completed` |
 | Internal | `POST /v1/internal/schedules/run` (Cron proxy-back: period reminders, revaluation) | Shield + M2M | - |
-| Admin/RFW | `GET /v1/admin/ui/{page}`, `GET /v1/admin/overview` | `bank8:accounting:admin` | - |
+| Admin/SDUI | `GET /v1/admin/ui/{page}`, `GET /v1/admin/overview` | `bank8:accounting:admin` | - |
 
 **Trial balance contract:**
 
@@ -238,7 +238,7 @@ closed rather than returning an unbalanced statement.
 | Balance sheet (as of) | Closing debit/credit on `asset`, `liability`, `equity` + accumulated result to date |
 | Retained earnings | Rolled at `period:closed` from the period's net result |
 
-**Admin/RFW pages:** `coa`, `mapping`, `journal`, `trial-balance`,
+**Admin/SDUI pages:** `coa`, `mapping`, `journal`, `trial-balance`,
 `statements`, `periods`, `fx`, `revaluation`, `overview`.
 
 ## 5. Cross-Cutting Concerns

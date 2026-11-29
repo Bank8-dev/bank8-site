@@ -223,7 +223,7 @@ the final period, so the schedule closes exactly.
 | Collections | `GET /v1/collections/queue`, `POST /v1/loans/{id}/delinquency/pause`, `POST …/resume` | `bank8:lending:collections:read` / `:write` | `loan:delinquent` |
 | Security | `GET/POST /v1/loans/{id}/collateral`, `GET/POST /v1/loans/{id}/guarantors` | `bank8:lending:collateral:read` / `:write` | - |
 | Internal | `POST /v1/internal/steps/execute` (Flow proxy-back), `POST /v1/internal/schedules/run` (Cron proxy-back: accrual, due, delinquency) | Shield + M2M | `loan:accrued`, `loan:delinquent` |
-| Admin/RFW | `GET /v1/admin/ui/{page}`, `GET /v1/admin/overview` | `bank8:lending:admin` | - |
+| Admin/SDUI | `GET /v1/admin/ui/{page}`, `GET /v1/admin/overview` | `bank8:lending:admin` | - |
 
 **Schedule preview contract** (writes nothing; journaled like
 `/v1/contracts/simulate`):
@@ -247,7 +247,7 @@ POST /v1/loans/schedule/preview
 applied per repayment; the split is persisted in `payment_allocations`
 so a repayment is always explainable after the fact.
 
-**Admin/RFW pages:** `overview`, `products`, `templates`,
+**Admin/SDUI pages:** `overview`, `products`, `templates`,
 `applications`, `loans`, `collections`, `collateral`, `config`.
 
 ## 5. Cross-Cutting Concerns

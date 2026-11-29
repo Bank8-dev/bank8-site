@@ -156,7 +156,7 @@
       "name": "Bank8 Admin",
       "repo": "bank8-admin",
       "org": "Bank8-dev",
-      "summary": "The staff dashboard: instance overview, product activation, FDX provider administration - RFW-rendered in Sentin8:Dash."
+      "summary": "The staff dashboard: instance overview, product activation, FDX provider administration - SDUI-rendered in Sentin8:Dash."
     }
   ],
   "sdks": [
