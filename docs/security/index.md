@@ -28,13 +28,29 @@ certificate-only identity, and stores every table behind FORCE RLS on
    idempotent per `(env_id, idempotency_key)`; terminal states never
    regress.
 6. **Separation of duty** - Compliance detects; Reporting files. Risk
-   measures; the ledger records. No service both detects and files.
-7. **Extension code never touches the commit** - tenant hooks run as
-   sandboxed WASM on Sentin8:Func (fuel + memory + epoch deadline, WASI
-   rejected, imports allowlisted), invoked around the ledger's atomic
-   commit. A hook moves money only by re-entering the posting pipeline
-   through the certificate-bound proxy-back endpoint - so unbalanced
-   batches are still rejected and idempotency still dedupes.
+   measures; the ledger records. Accounting projects the book without
+   ever writing a position. No service both detects and files, and no
+   service both measures and posts.
+7. **The book derives, never invents** - Accounting projects its journal
+   from the ledger's public journal API and `posting:created` events,
+   never by reading another service's tables. A broken book answers
+   `409` instead of presenting a trial balance that does not reconcile.
+8. **Product movement is ledger movement** - lending disbursement,
+   repayment, accrual and write-off, and branch drawer, vault and
+   cash-in-transit movement, all post through the ledger's validated
+   posting pipeline. An amount is allocated by exactly one
+   largest-remainder implementation (`bank8::money::allocate`), so a
+   loan split, a syndication share and a dividend cannot disagree.
+9. **Cash control is a position, not a note** - a teller's drawer and a
+   branch vault are ledger accounts; a shift summary is derived from
+   the recorded movements and its variance is recorded, so a
+   discrepancy is a reconcilable fact rather than a claim.
+10. **Extension code never touches the commit** - tenant hooks run as
+    sandboxed WASM on Sentin8:Func (fuel + memory + epoch deadline, WASI
+    rejected, imports allowlisted), invoked around the ledger's atomic
+    commit. A hook moves money only by re-entering the posting pipeline
+    through the certificate-bound proxy-back endpoint - so unbalanced
+    batches are still rejected and idempotency still dedupes.
 
 ## Open banking between institutions
 

@@ -13,29 +13,30 @@
 ## 1. Summary
 
 bank8.dev is the finance vertical's product site: a landing page
-detailing all six services (ledger, payments, fdx, reporting, risk,
-compliance), three apps (ebank, eteller, admin; the recipient app
-eOpenCA lives on openfin8.dev), and the bank8
-SDK; per-product pages with use cases in detail and API surface tables;
-the vertical's security invariants; developer lifecycle; samples; and a
-**Reference** section harvested at build time from each unit repo's own
-docs trio - the repositories stay the source of truth.
+detailing all eight services (ledger, payments, accounting, lending,
+branch, reporting, risk, compliance) composed with the OpenFin8 vertical
+for open banking, three apps (ebank, eteller, admin; the recipient app
+eOpenCA lives on openfin8.dev), and the bank8 SDK; per-product pages with
+use cases in detail and API surface tables; the vertical's security
+invariants; developer lifecycle; samples; and a **Reference** section
+harvested at build time from each unit repo's own docs trio - the
+repositories stay the source of truth.
 
 ## 2. Motivation
 
-Bank8's six services carry 300+ endpoints of maintainer-grade docs, but
+Bank8's eight services carry nearly 600 endpoints of maintainer-grade docs, but
 nothing explains to a bank's evaluation team *what the vertical does for
 them*: the double-entry guarantees, consent-checked open banking, the
-detection/filing separation, and the cross-vertical story (hotel8 and
-bill8 both delegate payments here). This site is that layer - with
-architecture deep-dives harvested so marketing can never drift from
-the code.
+detection/filing separation, lending and branch cash control, and the
+cross-vertical story (hotel8 and bill8 both delegate payments here). This
+site is that layer - with architecture deep-dives harvested so marketing
+can never drift from the code.
 
 ## 3. Architecture
 
 ```mermaid
 graph TD
-    SJ["site.json (6 services · 4 apps · 1 SDK)"]
+    SJ["site.json (8 services · 3 apps · 1 SDK)"]
     ENGINE["@sentin8/site-engine (pinned)"]
     DOCS["docs/** (hand-authored)"]
     REF["docs/reference/** (harvested, gitignored)"]
@@ -53,7 +54,7 @@ graph TD
 
 | Route | Content |
 |---|---|
-| `/` | Hero · product cards (6) · apps (4) · SDK · invariants strip · platform & cross-vertical showcase |
+| `/` | Hero · product cards (8) · apps (3) · SDK · invariants strip · platform & cross-vertical showcase |
 | `/docs/` | Vertical overview (architecture diagram, product table) |
 | `/docs/products/{unit}` | Per product: use cases in detail · API table · invariants |
 | `/docs/apps/{app}` | Per app: purpose, what it demonstrates |
@@ -73,8 +74,14 @@ npm start
 npm run build     # fails on broken links
 ```
 
-Adding a unit: edit `site.json` → add `docs/products/{slug}.md` → the
-harvester picks up the repo trio automatically.
+Adding a unit: edit `site.json` → add it to `openapi/config.json` with its
+spec (when it serves an API) → run `npm run harvest`, which emits the
+reference pages and the interactive API tree. A unit that ships a
+`PRODUCT.md` gets its product page harvested from its own repository;
+otherwise add `docs/products/{slug}/index.md` by hand (harvest leaves the
+overview voice to the maintainer). Then name it in the landing hero's
+`mapPlanes` in `src/pages/index.jsx` and in the product table on
+`docs/index.md`.
 
 ## 6. Deployment
 

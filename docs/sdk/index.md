@@ -10,22 +10,26 @@ bank8 API, consumed as a pinned git tag.
 
 ```rust
 use bank8::ledger::contracts::Account;
-use bank8::payments::client::PaymentsClient;
+use bank8::payments::PaymentsClient;
 ```
 
 ## What's in the facade
 
 | Import path | Role |
 |---|---|
-| `bank8::ledger::{contracts,client}` | accounts, postings, balances, products, config library |
-| `bank8::payments::{contracts,client}` | instructions, schemes, mandates |
-| `bank8::fdx::{contracts,client}` | consents, providers, recipients, notifications |
-| `bank8::reporting::{contracts,client}` | jurisdictions, filings |
-| `bank8::risk::{contracts,client}` | limits, capital, ECL |
-| `bank8::compliance::{contracts,client}` | alerts, cases, screening |
+| `bank8::ledger::{contracts,…}` | accounts, postings, balances, products, config library |
+| `bank8::payments::{contracts,…}` | instructions, schemes, mandates |
+| `bank8::accounting::{contracts,…}` | chart of accounts, journal, trial balance, statements |
+| `bank8::lending::{contracts,…}` | loan products, loans, schedules, arrears |
+| `bank8::branch::{contracts,…}` | offices, tellers, cashier sessions, cash movement |
+| `bank8::regulatory::contracts` | jurisdiction registry and report-kind contracts shared by reporting, risk and compliance |
+| `bank8::money::{allocate,…}` | exact largest-remainder split of an amount by weights - one implementation for dividends, syndication and fee splits |
 
-Contract crates carry the wire types (DTOs) shared by services and
-SDK consumers; clients are typed over the platform's BFF proxy routes.
+Contracts live under each module's `contracts` re-export; each service
+module also re-exports its typed client (`LedgerClient`,
+`PaymentsClient`, `AccountingClient`, `LendingClient`, `BranchClient`)
+at the module root. Clients are typed over the platform's BFF proxy
+routes. Open-banking contracts live in the OpenFin8 vertical, not here.
 
 ## Conventions
 

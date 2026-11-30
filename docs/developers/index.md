@@ -34,12 +34,14 @@ SQL and re-run `vertical init`.
 
 | Target | Role |
 |---|---|
-| `make build` | all six services (release) |
-| `make build-debug` | dev-profile iteration |
-| `make test` | rust + flutter tests |
-| `make seed` | register listings + registry |
+| `make build` | everything (release): the SDK facade, the shared policy harness, every service, and the apps |
+| `make build-sdk` | the `bank8-sdk` facade workspace + `bank8-policy-harness` |
+| `make build-services` | every bank8 service binary |
+| `make test` | SDK + harness suites, then every service suite - fails on any failure |
+| `make test-db` | the DB-backed suites against the live database (needs `.run` secrets) |
+| `make test-openapi` | the router-to-spec drift guard on every service |
+| `make enroll` | register services, scopes, admin UIs, triggers, ident maps |
 | `make status` | fleet status (`KEY=<ip:port>`) |
-| `make upgrade-instance-debug KEY=…` | rolling single-instance upgrade |
 
 ## Integration surface
 
@@ -53,12 +55,16 @@ SQL and re-run `vertical init`.
   Sentin8:Func - the ledger fires `pre_posting`/`post_posting`
   hooks around the atomic commit and hosts them through the
   proxy-back endpoint. See [Extending Bank8](/docs/extensibility).
+- **Admin**: the SDUI pages each service serves from
+  `GET /v1/admin/ui/{page}` - enrolled as admin scopes, rendered by
+  Sentin8:Dash, no app release per screen.
 
 ## E2E
 
 `bank8-e2e` drives the real user flows through the browser + BFF
 proxy only - sign-up, org/env creation, teller provisioning, customer
-journeys, FDX consent - never direct SQL or backend calls.
+journeys, FDX consent, and the back-office surfaces for accounting,
+lending, branch and payments cards - never direct SQL or backend calls.
 
 ## Deep dive
 

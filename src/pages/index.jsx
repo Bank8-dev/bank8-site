@@ -12,8 +12,12 @@ const productPrefix = 'products';
 
 const mapPlanes = [
   {
-    title: 'Core banking',
+    title: 'Money movement',
     items: ['Bank8:Ledger', 'Bank8:Payments', 'OpenFin8'],
+  },
+  {
+    title: 'Books & products',
+    items: ['Bank8:Accounting', 'Bank8:Lending', 'Bank8:Branch'],
   },
   {
     title: 'Oversight',

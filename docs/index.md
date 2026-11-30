@@ -5,8 +5,8 @@ sidebar_position: 1
 # Bank8 - the finance vertical
 
 Bank8 is banking, payments, and open banking composed on the Sentin8
-platform: six Rust services that own the bank8 database, a unified Rust
-SDK facade, and four Flutter apps. It contains **no platform
+platform: eight Rust services that own the bank8 database, a unified
+Rust SDK facade, and three Flutter apps. It contains **no platform
 infrastructure of its own** - identity, events, storage, scheduling,
 workflows, and supervision are consumed from the platform, so every
 service inherits the authorization pipeline and audit posture.
@@ -15,23 +15,29 @@ service inherits the authorization pipeline and audit posture.
 graph TD
     subgraph apps["Flutter apps"]
         EB["ebank (customer)"]
-        EF["eOpenCA (moved to openfin8.dev)"]
         ET["eteller (staff)"]
         AD["admin (staff)"]
     end
     subgraph vertical["bank8 vertical"]
         LEDGER["Bank8:Ledger"]
         PAY["Bank8:Payments"]
+        ACC["Bank8:Accounting"]
+        LND["Bank8:Lending"]
+        BRN["Bank8:Branch"]
         FDX["OpenFin8"]
         RPT["Bank8:Reporting"]
         RSK["Bank8:Risk"]
         CMP["Bank8:Compliance"]
     end
-    EB & EF & ET & AD -->|"via Sentin8:BFF"| vertical
+    EB & ET & AD -->|"via Sentin8:BFF"| vertical
+    EB -->|"via Sentin8:BFF"| RECIP["eOpenCA (openfin8.dev)"]
     LEDGER -->|"hooks: pre/post_posting · scheduled"| FUNC["Sentin8:Func (WASM)"]
     PAY -->|"instruction logics"| FUNC
     FUNC -->|"host calls · proxy-back"| LEDGER
     PAY -->|"postings"| LEDGER
+    LND -->|"disbursement · repayment"| LEDGER
+    BRN -->|"drawer · vault cash"| LEDGER
+    LEDGER -->|"posting:created"| ACC
     FDX -->|"consent-checked reads"| LEDGER & PAY
     CMP -->|"suspicious:detected"| RPT
     RSK -->|"limit:breached"| CMP

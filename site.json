@@ -178,7 +178,7 @@
       "name": "Sentin8 - the platform",
       "chip": "sentin8.dev",
       "accent": "#D4AF37",
-      "summary": "17 services: identity, events, storage, workflows, scheduling - everything bank8 doesn't rebuild.",
+      "summary": "18 services: identity, events, storage, workflows, scheduling, edge functions, the agent plane - everything bank8 doesn't rebuild.",
       "href": "https://sentin8.dev/"
     },
     {
@@ -194,7 +194,7 @@
       "name": "OpenFin8",
       "chip": "openfin8.dev",
       "accent": "#0E7C66",
-      "summary": "The open-finance vertical: bank8 composes the OpenFin8:CA provider role for consent-checked data sharing.",
+      "summary": "The open-finance vertical: bank8 composes its jurisdiction adapters (CA, US, UK, EU) for consent-checked data sharing.",
       "href": "https://openfin8.dev/"
     }
   ],

@@ -25,7 +25,7 @@ match your operational needs.
 
 ## What this means for Bank8
 
-The ledger posts inside the same self-healing fleet: Bank8's six services
+The ledger posts inside the same self-healing fleet: Bank8's eight services
 inherit the scale, the latency, and the operational independence by
 construction - zero vertical-side infrastructure to operate.
 
