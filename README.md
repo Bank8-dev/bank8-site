@@ -1,6 +1,5 @@
 # Bank8:Site - bank8.dev
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://bank8.dev/docs/services/site)
 [![Website](https://img.shields.io/badge/website-bank8.dev-1a73e8.svg)](https://bank8.dev/docs/products/bank8-site)
 
@@ -61,7 +60,7 @@ graph TD
 | `/docs/sdk/` | The bank8 facade: import paths, conventions |
 | `/docs/security/` | Vertical invariants + inherited platform pillars |
 | `/docs/developers/` | Single-repo story, lifecycle, Make targets |
-| `/docs/samples/` | cURL + Dart + Rust first calls |
+| `/docs/samples/` | cURL + Dart first calls |
 | `/docs/reference/{unit}/` | Harvested README/DESIGN/BUSINESS per unit |
 | `/privacy` · `/terms` | Vertical legal pages: Privacy Policy and Terms of Service (also every footer legal link target) |
 
