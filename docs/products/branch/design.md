@@ -98,7 +98,7 @@ sequenceDiagram
     participant X as Sentin8:Bus
     T->>B: POST /v1/cashiers/{id}/close {counted: [...]}
     B->>B: load movements in session
-    B->>B: expected = sum(recorded deltas); variance = counted - expected
+    B->>B: expected = sum(recorded deltas), variance = counted - expected
     alt variance != 0
         B->>X: branch:cash:variance (outbox)
     end
