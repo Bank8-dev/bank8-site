@@ -1,0 +1,79 @@
+---
+id: release-hold
+title: "`DELETE /v1/holds/{id}`"
+description: "A release records a mandatory reason and is final: a released hold is"
+sidebar_label: "`DELETE /v1/holds/{id}`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztV0tvGzcQ/isD9lAbWMmy60OyN6c1UANJWtjOyQqs0XKkZcwlN+SsZEHQfw+Gu3rbblH00EN9scR58vvmQS0V4zSq/EGV3uqovmZKUyyCqdl4p3J1BYEsYSQIVPigIyBU6DSyDwsIhNE7QKfBRJgYhzYHXJtoEKdg4tCVJiYD0XQ0owCBeliwmSFThJNRDMVZSqEfYp4XJRVPj52b0Wkf7ksauo3byjuS4NwEF4E94AyNxbGxhhdgqoq0QSa7gB5wSZACUS8SD10dSJsCmYCeC9toikkl+Dl4lz46emb43lBY9Idu6H6C6xB8iEPXg9Hl4HIE85JazXQ97SmC8wz0bCJ3Wu87LcMCDNpAqBcbXFqli4sdV1uUE6ImQmViNG4KPsDYonuSXNZamEL3VaZ8TQGFqxutctXJH0WqMlVjwIqYgjC8VA4rUrkyIjJCbo1cqkPGf0+ciU6g740JpFXOoaFMxaKkClW+VLyoxVPkYNxUZWriQ4WsctU0RqvV6mtrTJE/eL0Qi8I7JsfyEevaCgPGu7NvUWIuj1378Tcq+Ci53XJM/lNp7KK2rs0c1jU3N1z6hlNditrQmZYwbLRhHFs6qL8RkJv4UHSlEbEiCI2l0/4eKA8buFu/0jx1EELYUJS7HMiPgFutMsWGrRzdtrqC/m17NbUS+T4J6SDW3sU2wsVgIP9eYHBdayr797BP9S6dgi0yV3/ebLrQcN4VcqQwSxEyMBw70DMRDl2B1lL4OQI9MwWHFgJNKJArKGvHCEewZkLForAEkbGq4yHsqTixKHzj+DF90eR8ZVyKKrJKRMkqAZ+pIhAy6UfkY5Z2PP11aW+cv6C6D9enNKSk+0FTYSq00Gqu58zcBIKTD1/ubj5f3931K52KDM4Hp32Js5PyW2lpZOqxqUhs9nA4LrdM0XNtAsU9pw9br66xVgB62fuas8dAkzfN94GQBt3wbjRMfAAuTWzL6QTBEc99eAJsuPTBxJT+tjBO+0MnPmo0AUYnW7qyTW3tZnY6EtAbZ743lEH0gDI3ORjSBxGaWqftE5BLkpzQScUVTzER8Dfr4dXmzl7t/yPItrr6n1CzM0ba+dFOCBkgq0xdDs6PZ8TnNP+4JMdpG6arXA5+Odb81O2hMbqnd7klPaWQp1GZz4Nhag0vXxlDMmcnvnGd//evqB1uyKR9cXGsfbu/J7slmSCIVDTB8CLtulezzR++ynqqiEsvK1OTJaa0LLlUuTqbnbeL4Gxp9EplSsbk7XaZXT9jVQvUx+N9h3njJj7R2NGS0um16RxNijshwb2DDynnj0kJelD4QNCaZFD7yMICualxlEEdvG4KBmvGAcNCRqQ1BQnr+WbTf7q5hz9u4arGoqTeRX8gi19LtImh8KLCKlMzCrFN7Lw/aI8keoVux/Xot+uP1/fXsA/X6PBuO4v//6fkf/wp2Y0vpmc+qy0aJ8w3wQqLbXM8qNm5yrqfCpnKjZaJVPrIIlsuxxjpS7CrlRyna0u7ZWqGwcg7K3WmNlE+a5VP0EZ6o2BObrulfwrbR+mLWXaH6BZKotlGvqlMPdGiffCuZMSWhFrK/mHZCX5tQ/XuxXxrePRIWmVri6uioJrf1N0dLm2TqEyNu2dw5bVYBZzL6wTnbZo+Xb59MsrZUll00wanott6lb8fG8rCKw==
+sidebar_class_name: "delete api-method"
+info_path: docs/api/ledger/bank-8-ledger
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`DELETE /v1/holds/{id}`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/v1/holds/{id}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+A release records a mandatory reason and is final: a released hold is
+history and never re-activates (`src/holds.rs::check_release`). The
+released money returns to availability immediately - the active-set
+predicate excludes the row on the next query.
+
+# Errors
+- `404` when the hold does not exist
+- `409` when it is already released
+- `422` when the release reason is missing or blank
+
+release a hold.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./release-hold.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./release-hold.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./release-hold.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

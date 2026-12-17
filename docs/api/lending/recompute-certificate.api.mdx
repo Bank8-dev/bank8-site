@@ -1,0 +1,74 @@
+---
+id: recompute-certificate
+title: "`POST /v1/credit-lines/{id}/recompute`"
+description: "Idempotent per (line, day): a re-run returns the day's existing"
+sidebar_label: "`POST /v1/credit-lines/{id}/recompute`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVcFuIzcM/RWBlyaAbCdBD4vpKe0pwBZbZNOTY8TyiPZwo5EmEmWvO5h/L6hxEyc2tv2AnmYgUeTjIx/ZA5tNgmoONUamNdWGMcFCg8VUR+qYgocK7iy2XWD0rDqM6sKRR62s2V9WyqiIk5i9isg5+qS4Qbn6KSn8TonJbx79kfupemhQ1aHtMhvxr4gTurWi8WmXI6p19rXcPfqL5SrEGHbkN08rk7Cqxqf4dORzefmL4oaSaoy3DqPaGG4wJhXRWPKbpB+96TpHOMYwNdMWVRcc1XtlvJW0EiVO00f/6CmljIrDmMUxdtAQOowF952FCiKegQMaOhNNi4xR2O3BmxahArKggYTRznADH2n+TB5VsYn4kimihYpjRg2pbrA1UPXA+048JY7kN6BhHWJrGCrImSwMw0Iepy74hEnsb66u5PM+EGiog5d6yl1hpi45zb4lMehPA4bVN6z5BPLtMT1qR9xIOVXnDPmJM36TzQbVKqJ5tmHnp+9ym4+ESDc9lT+TnsJawEW0xE+OWioho9l50NCgK1ZbQ86snPAcw670axelLkxj0qOfH7FlpUzDsa8T6+EDjnMGI7JzNwXruQs6c3xSxjdS/ottIeGkyPP+GfdaObNCp5VpQ/Y8LFSIFiNardCLNJRhtXxlYTmFYdDAxMII/PZW2/tDU8EwiMXPNzenER9OpEVJkd8aV1pTQ8I6R+J90cTK+OdPlRthVCPV1fEcqnaRGKGaL6SrW+QmiOS6kLgojBuoYLa9no1vJ0JZmvVkh9mrLIve1qHQeEiqxJ0c4p409Ff0TP6T+rWg+3wgaaJcMF51Mdhcc9JqK/MieLRCbGT6axxljG3nBLtWIdKGfDnWylJa5ZiwRc9aRezMfvw1dR2zcVpZdORfMvp6LwaJY65ZRqFMp0LEJKzX0yKXGqUQ1etY+f3uQX25V7edqRuc3EyvJGsriawJ41mDQcMhBajgeno1Hgm1rfFHrpd/fPn6oP6F5OVHFvu38fL/7jjaHQclM37nWRmRQnqOThgb+3kO2+vXATiSDRqqw1L4p6kXGhpRQTWHvpfM/oxuGOT4JWMUeS00bE2kcbLNe7CU5N9CtTYu4Q/qdXF/mM+X6m0fnQV+ODR+DxLNZRxXyzPux103LMogNFaacN4fLm7rGjs+enKyf97JXRoQhuFv7UsIgA==
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/credit-lines/{id}/recompute`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/credit-lines/{id}/recompute"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Idempotent per (line, day): a re-run returns the day's existing
+certificate. The computation itself is the pure function
+(`borrowing_base::compute_certificate`); this handler gathers readings,
+applies the active policy and persists.
+
+issue today's certificate.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./recompute-certificate.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./recompute-certificate.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./recompute-certificate.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

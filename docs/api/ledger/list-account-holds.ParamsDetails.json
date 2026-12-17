@@ -1,0 +1,1 @@
+{"parameters":[{"name":"id","in":"path","description":"Account id","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"active_only","in":"query","description":"Only not-released, not-expired holds","required":false,"schema":{"type":"boolean"}}]}

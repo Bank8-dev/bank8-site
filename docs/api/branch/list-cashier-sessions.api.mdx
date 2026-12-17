@@ -1,0 +1,63 @@
+---
+id: list-cashier-sessions
+title: "`GET /v1/cashiers`"
+description: "The route was previously write-only (`POST /v1/cashiers/{teller}/open`),"
+sidebar_label: "`GET /v1/cashiers`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzdVE1vEzsU/SvWXYHkfBRYoNkBQogF4on2rdIodTx3MgbHNr530kaj+e9P1zNt2lAQ6xcpSmTfz+NzTg9sdgTVCrbZBNvCWkONZLNL7GKACq5aVDl2jOrWkEoZDy525I/qNjvGWQz+qF7c/PP18kotDhcLa6h1mGnRM3qPeVjEhOHmpb4OFBW3qC6RyMVAKpkdqtbUKkRuXdgpjiqjqZUJ8lUxYTYcs7Kx8yVKEaIy14Fa17Di1nAZymPDEh3m1+E6eEespjEUTc20CniLxKpxmXgOGsbqLobPNVQgSZspaXOfBBoyUoqBkKDq4dVyKT9P8QENNgbGwHJnUvLOlrqL7yQBPZBtcW/kHx8TQgUmZ3MEDY5xT4/O4/Y7WobzF3h3vo16EQOWhdWIRMKsRrhfzsvQPzuXsZZndTVoGO825T+x4Y5GAALWGyMN8S6hZawLBKDhYLIzweIG75I3LmAtxEhZQGM3omF9pDH/YYMVEGcXdqAhdN5LThPzXkKgNowzdnuEQRDrwkO736cP55OdsJoiBy0b/nL8qG/XuVrCTuv+KfrJlBNUzzU9Ifo3ve/h/POqz4B+Kr6N0aMJMEhzx17OPoy0mAT1baIqDPLR8Gb5+le2fnFEIrWtCT/eVqPmq3vNVkV9ZGPC0ofQdtnxEapVD7/PgGq1HtYa9shtFDHtUDiVDLdQwWNTEM6HJpa1ph1K2dlkPufMv8TALrxV70vv9yVIzVRsGmdRSUmTbXvUitg0jZ40QPoZ+cuJMt7HUZzFYwiZPe4xsFYH03lWKZJ7uC4pLijOJpArpuGdRYG46iGYvcz/5fOV+vpNvUvGtjh7NV/KjrXM3TjMzwbIU2OmccWL+XI8SpF4b8Kj0jefPj711JtzgPqT9fxvfXriP+MdL4osBKwue9l+pNgKDhfiwvckW2toI7Fc9P3WEP6b/TDI8c8Os7B5PYltKxRcifZaNLU816qHH3gU07UWExcr9F0x7XNnf0L5Tx+vYBj+A5U8ilM=
+sidebar_class_name: "get api-method"
+info_path: docs/api/branch/bank-8-branch
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/cashiers`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/cashiers"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The route was previously write-only (`POST /v1/cashiers/{teller}/open`),
+so the Sessions page had nothing to read and an operator could not see a
+shift that was left open.
+
+list cashier sessions, newest first.
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-cashier-sessions.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-cashier-sessions.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

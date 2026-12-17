@@ -1,0 +1,73 @@
+---
+id: land-reading
+title: "`POST /v1/credit-lines/{id}/readings`"
+description: "The reading is immutable input: a new reading is new truth, and the"
+sidebar_label: "`POST /v1/credit-lines/{id}/readings`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzdVdtuGzcQ/RVinhJgdYWDuPvWFH0I4MKForZAZcGmliOJMXe4JoeyVWH/vRjuBpIs1x9QvYg7nAvnnLkcgPUmQrmAyjunGYN2sCzAYKyCbdh6ghLmW1QBtbG0UTYqW9eJ9cqhstQkLpVWhM+nGvLJIfG2UJqM4i3eEeELq4CVr5vEqCpPMdUYleWheqg8ra1BqvDe+ecHlchgeA6WMSrN4kDd3P51R0imUIQ7DFnWeEusMLKtNePwju7ISUCtjun8eNcQCvANBi1JfTVQgqje97dQQKODrpExCB4HIF0jlGANFGAFhUbzFl5Dc2MJVdYJ+JRsQAMlh4QFxGqLtYbyALxvxFPk0AVa+1BrhhJSsgbadtkZY+Qv3uzFovLESCxH3TTOVvnRo+9RYh4uXfvVd6z48nH/hYX6oNUa0SgflCalk7GMRtWaUlYa7LRLOebH4VlqC4g+hQrvHy1J0v1XwDUUIEYoKK8ihh2ae81SS00Q2Nli7FM7YfqYw+KIDyXnYNmeO3oPR6MZB2xrhLY4e+CFUXv25LeuuyQub9oC2LIT0Z8/wJl1rEErt+f8Z0FsPMUu7el4LH/n/Mx6NqQQ0Uj0q/HVpVquMR+Us/SoyLNa+0QmPylilYLlfa7YlabH69IhidOyCmgsl0fyy9xPUC6WUnE18tZLFzQ+cq5+3kIJo91k1FkOnCWMo4M17agvmwgFSA3OjtX664uuG4dvMXsk6oxHmI6nV4Px58H0p/nkU/lpUk6vh+PPk7/hFXdH+1PKjtKeqRPuLK19pq4nKgMy6AG56I5vSGzpWn3JsN10WmqgnNekmuBNqjgWaochWk9olK59YPtPpl4x1o0AGwvlg91YyuJCGRtXKUSskbhQARu97466qkLSrlAGnaWnhFTtRSFySBWngHlUZo4Gfr2WvnO2QooZ3H4a/fZ1rm5n6udGV1scTIdjGU5GEllbDG8qSE13KUAJk+G4EwnrtaYT1w+/336bq/f5f3gN4smo+v9sib7zGV941DhtSQBLwUm6XZssYDeBAk6BggLKfg/0vbIsYCu9VS7gcFjpiH8E17YifkoYpGWXUsTBCki5gY2NcjZQrrWL+A7WH2b9tPmojhvozXf3Qk37k5aBAh5x3223VibtFrWR+lkc+otfulCDuZgfDS+20dkokQqCAlb9Fqu9EZugnwUW/dwF9jmdPBSz7CB7eJP0RnQ7n/L7F2dS+4I=
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/credit-lines/{id}/readings`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/credit-lines/{id}/readings"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The reading is immutable input: a new reading is new truth, and the
+next recompute consumes it. `confidence_low` underwrites at the LOW
+end, never the point estimate.
+
+land a collateral reading.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./land-reading.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./land-reading.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./land-reading.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

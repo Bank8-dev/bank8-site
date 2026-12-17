@@ -1,0 +1,81 @@
+---
+id: register-lien
+title: "`POST /v1/loans/{id}/collateral/{collateral_id}/lien`"
+description: "The registry's state machine: `not_applicable -> pending -> registered"
+sidebar_label: "`POST /v1/loans/{id}/collateral/{collateral_id}/lien`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztV0tvGzcQ/isD9iAbWEmO4UOyBQo4QYAGcJHCcU6WIdHLkcSEO9yQXMuqoP9eDLnSrh6x3TTH+OI1PcN5fTPzcSWCnHmR3wqDpDTNxF0mFPrC6SpoSyIXN3MEhzPtg1v2PPggA0Ipi7kmzGFCNoxlVRldyHuD0P8DqnQTfyY9dKhGFP80KD2qSQYLHeYw2R5AQFdqkmYAl+CxqB0qKKRTMJWFNjosQXtfox+RJbMEOZOafOAbNhYm0IcwR5jVrKbsgnxwKEsoLPm6ROfZ/hIsDUY0ot/gvXPW+RH1YXJxdjGBxRwp3mCsJLAufhfWGBnQSQPOLkBZ9EA2AD5qHxrdNx3d4CR5zakDnSQNzqSBExzMBtt8cHokjQhAGodSLfttHGA0UtbkKgpuM2oJT5PN8/OuTelmGJrKaA81fSW7oGwTw6Z64HCKDqlgKTZeah8tTK3byeSwLQynSqoHyUoxNxppRM2NMsYZ7Q5EJmyF6eiDErnY3DdmFZGJSjpZYkDHcFsJkiWKXGglMqEZZ5UMc7EPvisuRZRx+K3WDpXIg6sxE76YYylFvhJhWfFNPnBaRSam1pUyiFzUtVZivc62xtpijp+x+64t+/+0fpeU0Ye3Vi1Zo7AUkAJ/No3DRodfPFteHV5t779gEQ5cvG7yy1VuyrWtEFhKCOXqtlEPdiK5FSw67taSu79yXMeg0bMPhyJHYj4cGF1I5tBrANyDk07EYKyaoTrNoNdirzeikx3MFpam2pWoTjnQ3gaYvYFYZzveLccOp613t617VBvz9FxrO+N32CQodkXXM5Ckdh1YZyLoYDgXVxrpupOm61RzsWahXfTEA19Z8inF52dn/GvXO5H9LJxcdqZwGq1xmgYs9+EQkc7DL3VHp1uihUw8SFMnELARsjyxmz/5X6jGMsQ7pw79fOxt7QrWewHO9o0doGy9Z/K4QCfw7wJhnXGkz7fuMb+fBT/jAA7HYw693UXZy9quyEa0g7NdnD+zEIH34Yg2C7F70U9pEXwM6IjXX9srhXWpPWQHW8ONy3ECJdsNll6S6z3QPJvoP+0iLejaOaQAW2yCdE4/oMqhV0qqpUkJneImIy2Kj2GoBfJTXisZcKf/24Vx3fQ2t/46ExdnF4fdfdUwjA67YKowtTXFZFycvTlU+mASlYgDvuUZUf78/FD+c6IBCYCRDGz2/eHYi7FshkPcz/eSvr7OG1aYt47mC6cDg+eOV1uJYW5521fWh7jkw1zkYvjwasjF98OVVuthqz1c7ezg9bAhBzzUrts1+f5RlpXB7yygth5HwN0ppaapjVVsahRD6m+I7j6gPiEFTa/hbQz8akNiExusnFV1EXwGD+i8toQKZGld0P8k0AUsK47Lc6L1rJlSGSjt72vnsUQKTOoquUyfsihcLU0GCo2mbzVSsWQBH1xdhNphXDcx2X07nQ5itAUysPItofnrww18vIbLShZz7J8PzpjUKA5kqtEdFWCIpxBELl4NztIRl6+U1Ll68vfHTzfw3wo52U9qh+z8ekf8eke88B3RTN2Aj2FYGanjiKudYTylAXMrHl41XMWLTOR7fIWP9rl+HDR3mZjzoMpvxWp1Lz1+dma95uNvNToefHe8AZxmDMYxqLTnbyXyqTQen8D3yXVDpU6hfbUcDaU5lLTcEKdE+L7iMr2I+MnyQ4b3ny0/YH43b2tmS3OUiqfJ7aqReZds929aWhhv3GepHEfSuCwKrMKTst1twrNHZOK+eTGVVrGOkwtml3KR/LUxF5E9xrOVMJJmtZyxbLqTf/4FAaDz1g==
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/loans/{id}/collateral/{collateral_id}/lien`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/loans/{id}/collateral/{collateral_id}/lien"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The registry's state machine: `not_applicable -&gt; pending -&gt; registered
+-&gt; released`, with `released` terminal. A secured card facility issues
+only against `registered` - the guard downstream consumers rely on.
+
+# Errors
+- `404` when the loan or the collateral row does not exist
+- `409` when the transition is not legal (e.g. registering an
+  already-registered lien, releasing a pending one)
+- `422` when the target state is unknown, or the registry reference is
+  missing for `registered`/`released`
+
+advance the lien
+registration state.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./register-lien.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./register-lien.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./register-lien.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

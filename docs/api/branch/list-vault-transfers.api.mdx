@@ -1,0 +1,64 @@
+---
+id: list-vault-transfers
+title: "`GET /v1/vault/transfers`"
+description: "The route was write-only (`POST /v1/vault/transfers`), so the Vault page"
+sidebar_label: "`GET /v1/vault/transfers`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVE2P20YM/SsETy0wa3vTHgLdkiIIcghSJG4vtrFLS7TF7IijzFB2DEP/vZixsR9e99JzfZHBr+Ej3+MRjbYJqwWuI2nd4sphw6mO0psExQrnLUMMgzHsKcE+ivFNUH+AX+7//PJtDtPd7XRHg7epRdK04Zjuf3WQAljL8Hf2QE9bXmpLDWiwVnQLFiAyNRP4g1ILolCSxUAS8E+qzR9Kfgx7IIXQcyQLEboh2VLrlhI7IG1gL9aGwYBKPRCDZHTgBkR3kmTtGQY18dlD22K3ALTUyHXQWrxQBgrryPQwWepSvSSDgggeETlQ3nMy2EhMNkGHp44k6KcGK8w5dyXn7jEHHUZOfdDECasjvpnN8ufldNFhHdRYLfuo773Upez0e8oBR0x1yx3lf3boGSukGOmADsW4S8/sYf2da8PL/b27wDIpff0YJHKT9y4NOnwQzR/qwqCnEho60dIJOkxGNqTMjT5m4CYnSOf4px6SRdEtjhcVrgVI89rscBNiR4YVDoM0JUzv+pBMdHv3PGPxlKKD97m1V6kF1LWnw2D/ueh5FK/Ljg5NzGdTIf38PO+vZw7gmH8Of5/99poGnyWlLIs16cPb6iTFquytKrROdei5vJG4HqLYAavFEf8lHKvFalw57NjakOm55bzUnqzFCq8INrNJN6GgOmMopW/OR+GSU99YTfQtvC/vvy9BcANhs5GaoRWOFOv24LIWNxsHxt4XFdWUshcSpyRBzxYg78OJ9kXTic08d6zmzuTtQ5JHd/3yZGRCe6k5z7g6olKX+//8aQ5fvsK7nuqWb95MZhljk/veCMerAaPDHcd0gng7mZ1MmSgd6bPS9x8/XD97l3M6Pmn7/zN6/YyeRWT806a9J9E88iH6PLwTXxe4u0WHpVJOeOTsymEbkuWI43FNif+Kfhyz+cfAMQtkldOi0DozerEaHbZMTd7+4ogPfMjXsa65t1LfD+W6Xp7gF0L6+GGO4/gPitODhw==
+sidebar_class_name: "get api-method"
+info_path: docs/api/branch/bank-8-branch
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/vault/transfers`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/vault/transfers"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The route was write-only (`POST /v1/vault/transfers`), so the Vault page
+had nothing to read. Cash in transit is exactly the row an operator must
+chase, and without a read it stayed invisible until it aged into a
+reconciliation break.
+
+list vault transfers, newest first.
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-vault-transfers.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-vault-transfers.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

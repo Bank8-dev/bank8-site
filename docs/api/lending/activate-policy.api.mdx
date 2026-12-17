@@ -1,0 +1,77 @@
+---
+id: activate-policy
+title: "`POST /v1/ltv-policies/{name}/activate`"
+description: "Activation is an operator's RECORDED act, never a shipped default or a"
+sidebar_label: "`POST /v1/ltv-policies/{name}/activate`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVE1v3DYQ/SuDuTgBtP4IcggE9ODELmAgjQPH7cW7qGfJ0WoQipTJoeztQv+9oFYbuImR3oueSI2Gw3mPb94OlTYJ6zvsgxMjnHBVoeVkovQqwWON50ZloPIBkoA8hJ4jaYhHCW4uP1zfXFxeABmtwPPAEQhSK33PFiw3lJ1CiEBLn8QycNOwUQgNPEZR8Zu6VBQ/sFe24MhajqAtKSRx7NVtYc2GOgZteemdDAxOOtHSjLYMvaOcZO14sc66eIzBb6AhcTnyMVw+kSklrj9dHmpLWnoqkBh6jsB+gFelTmQTuj5r2ZFNcJ+UNCf4BY726Ufw8eq3q1s4u39dQQpzFSogIHiGlHuOiS3PfUUeJOQEi+mT/UY8HyXw/KRgOKo0Ykh56S1HGThBE0M35Xp+hIFc5lQBebs/XxgCQzEKJ1gHbUFsOl76pe9j6IIyEFzcnP96+43EsPTnH26v/rg8xgr3jybBX1mscW6d/5yefYsV9hSpY+VY1LBDTx1jvV8qlKKDnrTF78XxeToPc17khyyRLdYaM1eYTMsdYb1D3falXtIofoPjuCrJqQ8+cSr/35yeluXF4odmLY4Vvj19+2PipwApmxZmNONYYWKTo+h2QrMm//Vd7djbojgT2YrWB8XXRYmM9d2qdNWxtqFQ1IekEy/aYo0nw9mJ02FxOHSyK5DHk0NvE0lNmKCKuoJ1unQxX/oDcV/Yq/h38H5q7eM+CxbgAnnoY7DZaKpg4JgkeLZAXYgqf+0HUbnrHWkRSIiyET+FK7CS1jkm7thrBZF72u63ZEzM5Cqw7MQ/ZPZmWxKSxmw0R56ENjGxCE1TFOPEsE9cIM1qKOq/voHznkzLizfHpwW1LUAa4fhiwljhDAFrPDs+3YcKtx35Z6XvP19/uYV/Y/n+exp3aIJX9vq/T/1HfGo2CuUnPekdiS96ydGVt97P4h0OZ0Wez3SCFdazBX0byFWFbRnh+g53uzUl/j26cSzhh8yx+MKqwoGi0LqM690OraSyt1g35BL/RGqvbmajew3/NMAXu5+D5IvPTnxhjVjhV94eLHZcjc+sp8wCjuPfYhypwg==
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/ltv-policies/{name}/activate`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/ltv-policies/{name}/activate"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Activation is an operator's RECORDED act, never a shipped default or a
+side effect of writing: an invented ladder that silently became the
+live limit is the plausible-but-wrong failure. Exactly ONE ladder is
+active per env (the recompute reads `status = 'active' LIMIT 1`), so
+activating one supersedes the previous - the engine's next certificate
+derives from the new values, and the event carries both ids.
+
+promote a DRAFT ladder to
+ACTIVE.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./activate-policy.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./activate-policy.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./activate-policy.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

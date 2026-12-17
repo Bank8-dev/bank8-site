@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"type":"object","description":"Open a credit line for a customer.","required":["customer_id","denomination"],"properties":{"card_id":{"type":["string","null"]},"customer_id":{"type":"string","format":"uuid"},"denomination":{"type":"string"}},"title":"OpenLineRequest"}}},"required":true}}

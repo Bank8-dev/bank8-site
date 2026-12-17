@@ -1,0 +1,73 @@
+---
+id: decide
+title: "`POST /v1/authorisations`"
+description: "Idempotent per (line, external_ref): a re-sent decision returns the"
+sidebar_label: "`POST /v1/authorisations`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztlm1v2zYQx7/K4d60BWTnsWmnvkq3AsvQIUWaoRiSIKGpk8WWItkjZdcz/N2Hk2RbidOHAcNeLW8ik8eHu//v7rjEpKYR8ytUTao8m6iS8S7iTYYFRc0myG/M8aygOvhELkEghqfWOMqAviRip+wtU/ksBwVMoyg2BWkTjXfAlBp2EVJF186zmRqn7BguK9ramAja16FJVICaKuNigsvzX07/fBJBEydTGq0SvQJ17eRcmJtUgfPDSdlN5iI8LZWxoK2PVMAIlAPjZuRkc2tqk8DEa5cqgjl7NwUVAvuZss+6SzFF4lkbBXgqVpaKKTFU3hbP5KatI1pZS/wkQmLlYvCcQHunid0rSJWJQK4I3rgETNpz0S7bODy+dt0Nfju73A5ihj4Qt0efFZijzBSEGTJ9biim175YYL5E7Z3oIJ8qBCvuG+/2PkYRaolRV1Qr+UqLQJijn3wknfChopf9BXrl/+p87s8aw91Q27veczBrDPTi2jGVxOQ0fU95WAufgaMZMSiIpL0rxr13hqkQCkXBW1NghsPTMUNV+8YlwTKwRCkZim0ArPXz26A4GWUHPk+8t6TcjtMfKkpVe4F+zUZ/8TAQ1yYJKaXnTsh70RnjanOV7VkxsXFTmbp36ccM1v7tzGVYeq5VwhybxhRiWxPrSg1Putpau8ba3SQVSdfLwKmaYNQDSEWXNEMMIfr2t25i8rXgfO0C8Sg0skMkmBmaQ6z8PMKHX99cvGmta+9oAXNyKQPnE3hnF1D5OdSNrsa4WmWYTLLi2+mwplx0YOFKLLaaJ26oHYjBu9iJeri/L//u+4bZvwX+uaMH0G8iojpcT9+dbfA16SGkLZ9fJdU3Sfta0rYji4rbnpgMB/WqW2tVm0q3dXwE7QfLH+PpwYY/glVfJ2+ZVB+3r8D1XZ4fo29TGAeFAjZ1os2fH7znIDRbc+MSTYmH9salo8N/mltrkR6LqZR0XdG3IvN1xjuKBfJVhsf7x7scv5UG5vle75I8Kn3jijZ9IumGTVpgfrXEiXKfXuaWXGHcNNdMhUn5mteYz9kkueLN6kYqRqq8dI7go+AWVKowx73Zwd6D9p6hJM3Ftq+8+aLqYOmRkioJui1621DcZ2M7vpEBj0r18nl5cjx6/uLgxej4+cnhaHJU6tGh/unkqDw5UaU6wWGdG4hgXOlbBfowt2EY9WHYIe89uWTcS3jdButtZwUjsF45COyLRqeYwYxYoiavjNpzWmd/ojoIbTFb9ykZzqAwcdJwpLqtdUxBLbpPpTU30swKssZ9boRTMYiJG50aJlCugFaakS/LcRsVTQJGvkSpy5jj72eXcH4Bp0HpikaH432U1BBHSkP8qMEqw94FzPFgvN8Nidi1coOt796dv7+EXdnvHgZu8Jb4/4H3Xzzw+mKT6EvaC1YZJwI23L5cumy9wtmB9I6d53glOZ1f4XI5UZH+YLtayfDnhlgqxU2GM8VGTWxXDjKsSBUC0tUSP9ECc/y503p0KZcQc9vIZXZa6SpbrzjVmkL6pu2w7Ah2mOGkf6fWvpA1rObSQNW8a+I+dC7ly25siVa5aaOmYtvtKX9/A44Kb3g=
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/authorisations`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/authorisations"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Idempotent per (line, external_ref): a re-sent decision returns the
+original. The decision is computed against TODAY's certificate; a
+line with no certificate declines (fail closed - an invented limit is
+the wrong approval). The reservation (the ledger hold) is the
+caller's transport concern; this endpoint records the decision.
+
+the JIT decision.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./decide.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./decide.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

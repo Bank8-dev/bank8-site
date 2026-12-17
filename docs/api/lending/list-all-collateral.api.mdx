@@ -1,0 +1,63 @@
+---
+id: list-all-collateral
+title: "`GET /v1/collateral`"
+description: "The existing read is per-loan (`/v1/loans/{id}/collateral`), which cannot"
+sidebar_label: "`GET /v1/collateral`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzdVUtvGzcQ/iuDuagFVpKd9hDspXCLIA3goEDqniRDHpMjLRMuuSZnpajC/vdidiXrYcPtubqIS87r++a1Q6FVxnKGnoN1YYX3BVrOJrlGXAxY4l3FwN9dFhdWkJgsuAwNp7GPFOCHh+n6eqrHPN05201N9J6EE/mHHwvYVM5UYCiEKPNAIW84wRw3FQlkNm1ysgUbYcNQRW9/mSOMQSqGp5azBtB//PZsExpa8Tz08WSQCIPJyTzMg3dZ4Ob29mg48cpl4cQWnFpyGTisJ1hgbDiR2v9ksUTVXJD3i2PwWGDi3MSQOWO5w3dXV/p3Tg0WaGIQDqJv1DTemd7q9GtWgR1mU3FNepJtw1gipURbLNAJ1/nkPj5+ZSN4Sf7NKYZnXKo86SN8al1iq/lzFgvUPCz60xHJovdQ4Jp82wfXOwmxduHwqU9sFyS9zWXiXC1ybJNRPe84LIYoBsq0RJqkDIobyLl0doSVJWlRdRcuXxc4AX54nx0ECgyt93jfFYr0hX6By5hqEiyxbZ1Vey/jfkXrnO1bxwFOVSALCZcwClEW+/w+eh4VMGqGfhkV8zA65mgEMcEosWfKbEcTuBmyxhYMJQtLMs73Kcy55Qwx+O080IpcyAKnhiaXGLaLxMs3mHm9b4VTIH8ApS1hosYRE9BJbU0PIYO6HHzva+m/cH1RNP9K9O9x0ze2aVPiIPBcm0ApuTXbEkY1hZb8QOiSD4wcq/i1GjoW8ltRWxLGritQnHgVOc6XL/uex05/Bf589dPLtv/sctZh+Ejh2/tyPzjLYxOU/ZTMJjaDm0PfYjnb4ZtKWM7uu/sCa5Yq6mRasfZkQ1JhiTppzyaUC8vYI93j6G2PD5P8kvQ/OYgL7+HXPoLbQQrG0M/xJkXbGskFrDllFwNboDomcX8PiRGuG/WcC4jJrfadXIB1+bFNmWsOUkDihrbDkYxJLfkCLHsXnloOZqsCWVJrpE0MFCxskhMex+Vy0o8aw0p+ucNAtSL6/OkO/vgCNw2ZisfvJleK2iqQpeP0qoCWwQABS7yeXA1XTcxSUzgx/fDxwx2cU/pwydnuON//n3tw3yPC32XaeHJBuWqTV+hD1c1wfX22T3TSVDGLPu12j5T5r+S7Tq+fWk5a5ffaicnpqOwrusCKyWq+Zjv8xltdbMZwI4fdo4vxcnue9cHHD3fYdf8AAIAMHA==
+sidebar_class_name: "get api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/collateral`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/collateral"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The existing read is per-loan (`/v1/loans/{id}/collateral`), which cannot
+answer "what security do we hold?" - the question the Collateral page
+exists to answer.
+
+list ALL security registered in this env.
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-all-collateral.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-all-collateral.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

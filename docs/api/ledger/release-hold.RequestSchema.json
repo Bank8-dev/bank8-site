@@ -1,0 +1,1 @@
+{"title":"Body","body":{"content":{"application/json":{"schema":{"type":"object","description":"A release request. The reason is mandatory: history without a reason\nis not auditable (`src/holds.rs` enforces the same rule).","required":["release_reason"],"properties":{"release_reason":{"type":"string"}},"title":"ReleaseHoldRequest"}}},"required":true}}

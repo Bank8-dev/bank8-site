@@ -1,0 +1,76 @@
+---
+id: admin-trial-balance
+title: "`GET /v1/admin/trial-balance`"
+description: "The public `/v1/trial-balance` route requires a `period` query parameter"
+sidebar_label: "`GET /v1/admin/trial-balance`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVMFuG0cM/RViTjYwkuWgh3RvTuMaBuKmsGW0hmVE1C6lnXiWs5nhShGE/feCs4ojOw7Qa4GeFuCSQ77Hx7czgqtkinuDVeN41DnzYE1FqYyuFRfYFGZaE7TdwrsS5ifr0xOJDv1ogR65pDnE0AlBpC+di5QAYd5SdKGaw5eO4hZajNiQUJwxcgXIaUNR85LjlScIi89UChzNd0Odhf3TlQXvmJIFCYI+9fNjC5valfWMpSa4eX97CZG4okgRNqHzFVQRN4AJAhM0hJxbpAQxbMagQDJMEFx4gg2ypOEtbQROqEkWUgCpXYKKlth5SSAaIPjt9vr6/I8pDGPC0aZGAWQILUWUEGccWuKUc1tckdYlomNQ2EuPIvp3njHNwbEEHUsbCjat49VQmV+fcWAgLOthGoIy+K5hcAk4CCw88uN4xsPweSHfWFP007N3H87h+uNfN2NjzTCfC3xZmWLY86dc8mlfYqx5WpJqYWcYGzKFGWYx1jjVQV6neamOPwc2PC7Iw93d3d3o6gqO9twVUHYxEsuxsWYvkcoUS/SJrEllTQ2aYmdk22q/JNHxyvT9g2anNnCipP/fTCb6eaHLQx1mKmEZ4gGJprfml8mvr1Q+pUAVaE/pnou+tyZR2UUn28zFAvnxbYFlGToWx6siCQo1xJKKSFiZ4v5BB25I6qAMr0gyo1KbwujBZMqfn03mdBkydidewec+o+99fmD6hjT+Ft7lgc6eEmGUMS9CeISwhP0LBZQ1RjmIJAttDFVXykjC6OIDNNiq7CxEaj1u8018Dl1k9JqpZ+kC2+f6ynLd47ffWCx9SGTh97+z1iOt0XdZcqo/70riRIp1r6uryyl8vIazFsuaRm/GE6WjUnhLR/HVhN6aNcU0MHE6ngyhNiRpkA+enl+cT+EnpM9fUrozZWAhlv9d7j/vcnsLEfoqJ61Hx6qPLnrd8nCL92Z9auxggFrw7B4frKlDEs3a7RaY6Db6vtfwYHvqBJVLyuh3A/upmP69Kb469iNtD91Xr0mTjNrMGqPTKbLtHLjOxfnU9P0/jaa5xg==
+sidebar_class_name: "get api-method"
+info_path: docs/api/accounting/bank-8-accounting
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/admin/trial-balance`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/admin/trial-balance"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The public `/v1/trial-balance` route requires a `period` query parameter
+and answers a single object (`{period, balanced, lines, totals}`), which
+the SDUI renderer would draw as one meaningless row. The admin table wants
+the line items, so this defaults to the CURRENT period (what an operator
+opens the page to see) and flattens `lines` into rows, stamping the period
+on each so the column is not blank.
+
+the trial balance as TABLE ROWS.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./admin-trial-balance.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./admin-trial-balance.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./admin-trial-balance.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

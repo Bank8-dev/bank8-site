@@ -1,0 +1,78 @@
+---
+id: get-account-availability
+title: "`GET /v1/accounts/{id}/availability`"
+description: "What the customer can actually spend: the committed balance at the"
+sidebar_label: "`GET /v1/accounts/{id}/availability`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVk1v20YQ/SuD6cE2QH049SFg0YNbq4GBuAFcBT1YQrjijsRNlrvM7lKKIvC/F7OkbH3ZcU+99CJB5Oy8N29m3mqDQSw8pg9YWC09ThOU5HOnqqCswRT/LkSAUBDktQ+2JAe5MCDyUAut1+ArMjJtA2xZqhBIwkxoYXKC9uTE3Iz+uP74fgxCSkfeg+YPWpJbcyK1JGDwBObaWkeSz30nZyfmPPMuH0RmfefTVCyF0mKmKbvow7hQHpSP2KYuZ+S6nBNkircg5nPr5MSEQvkJgqRceWUNlLUPUHv6BWqvzCImcGL1SFt5KOwKYpm5rU2ABQU/MVxrgLBSOfUnZmJ+gpFz1vmJya6GVxmsCjIx2faY8mBsqx7XELXTmtyZB7syMQe/ixpyVeDrshRu3ccEbUVOcA9uJaa4oPCpy/qpE0FpFdaYYCWcKCmQ4y5u0IiSMEUlMUHFDaxEKPCwq9dbhhzm6GutHElMg6spQZ8XVApMNxjWFSfzwSmzwATn1pUiYIp1rSQ2TfKIJ8nYUpnIeIv8tSa3PoK+obmodfAQ7K5YZx4OcjzRmgvtX+DVNFOO9pU1njy/fzMc8tdBzTu6bZXGBHNrApnA8aKqtMoj/uCz50ObY1A7+0x5OCprzKWcQEhh9YoN6uZ4YrYz+LQioeAZLUhLeGkd9gR7wO2wxAYfCNthYIKcFRN8zMPrXzkevaBaJXfy/HgedjOdiN4XLNuW2ovFZUfrDz0wrAAYWgh2iT4jbMn/MP/4OUvKtjb0K5x1znSWJZBVhfDED3//cHd3Ox6Pbs6yCLkn3/H0dTK+ipCvS7Dzbu6j852zQzjSJDzJJPoFfau4jRfQdpr3DIMKLOreEN93I49NwyFXw8vjof/TBhB1KMgEnmyKXboa/nwcead8dMOZMF/epprkglwaGaSORHfu6sRadVbCzOe2NhKsO7C91u9iHZ7y2rFxsVc9B5U+THmlSwqF7dwvGl0oMMXB8nLQTaUfbJRsBgeGqMzcxm50kkWUXoty1JS/WBjzFn6LVN7HIOhBbh3vIP9KoLI+sDJkFspQApWzss4DaDVznVtrlRN3In00xLvbMXy4h+tK5AX13vSHzEwy2lyROxnQJLgk51til/1h+4jRS2F2UmfvRmN4WYbssNDNk8/9f6X/R1d6Zw+BvoVBpYUy3N7aae5OO9wPuLxkP+76igmmaseg2wmfJlhYHzh6s5kJTx+dbhp+3F64vFlSeUZ/ujufHYZXX8cn2X+h9fHlvxS65lDkJV4Kp9oL4V/ROr/vLrML2PuvcpJF91CY9S76lh3fTNPo0kLy5j1suhfXeU5V2DlydP/vudC70Rib5h+hVuRw
+sidebar_class_name: "get api-method"
+info_path: docs/api/ledger/bank-8-ledger
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/accounts/{id}/availability`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/accounts/{id}/availability"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+What the customer can actually spend: the committed balance at the
+DEFAULT address less every active hold, floored at zero
+(`src/holds.rs::available`). This is the number every "can I afford
+this" decision must use; using the raw balance is how an account gets
+spent twice.
+
+# Errors
+`404` when the account is not the holder caller's own.
+
+the spendable summary.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./get-account-availability.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./get-account-availability.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./get-account-availability.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

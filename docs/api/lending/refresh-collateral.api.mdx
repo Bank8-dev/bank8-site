@@ -1,0 +1,82 @@
+---
+id: refresh-collateral
+title: "`POST /v1/loans/{id}/collateral/{collateral_id}/refresh`"
+description: "The previous valuation is superseded (a new reading is new truth; the"
+sidebar_label: "`POST /v1/loans/{id}/collateral/{collateral_id}/refresh`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztV9tu2zgQ/ZUB98EtQF9qBNiu+pQWBbZAdrtIs09xkNDiOGYrkSo5suM1/O+LIWVLvjRpu5en5iWyNJzhnDlzOFwLUvdBZNeiQKuNvRc3UmgMuTcVGWdFJq7mCJXHhXF1gIUqasUfwAQIdYU+oEYNzxRYXIJHxU74I/8kX9P8FdAcJ9YVGpzF9GmBHoIp0FKxArdAv/SGCC302Ri8Y1e58zrE34UiDDSxW/fKajAUILja5yjjb/a5gtYC3GxmcvTgPCiYIWoolNVhYk0AVWtDalogLIyKIXCBlp4P4DyZbv2Uin1Whcqx8bLbxStQUCpbq6KbdmPMuRYrmK54J/hQFSY3lMImF/0dkoOJndif4K33zoeJ7cPd2ejsDpZztCl5x8n4+Jy7grHwHNMtQTsMYB0BPhjGh9eOx521e+Viw8oFQ2aBMn5O+PG32n6ybmklOD+xsAXM48xjmIMiwrKiAOQ6aDTJ72JwHgwxRC5MbBt8i8/M+bRV/tHmMhBSuAp9NH6nRSaawLetjZCiUl6VSOiZr2thVYkiE0YLKQwTtVI0F4fsvWD0oo3Hz7XxqEVGvkYpQj7HUolsLWhVsadAnhtAipnzpSKRibo2Wmw2ches3c/tE3HftJX6h9Fv0mIM9NrpFa/InSW0xI+qYmpF4IYfA0deH7t204+Y09EWz6FboQh4Bvt9/KWCAYuCK3S3yHuCIJsm7/a2sZCo0zQ5hsrZgBObK+8Nplbn6IEUYWxqOq09vK3YS4M9ZK/FzkTI+Iz6VlG0SXxKhGeNqzwzjgwGBurg+4mq7EPX4/bowTNlQdXkSkWo4Yjvz7lte6lNtsYnBOC06kyx1ZLpqsHmgb6oQaytreY4mqNv5amjNmIjOzAdZbrpAvcYO7Ui5N4QZKhgk8uEYUv8y8RasWGrff7HF6n8Ef/xaMT/9kEW8t9jusd7Ewg9agiY197QCgxheUig2KusuKm/O/0eI8g9hmm0rjT2KwgnRWHQ3qZdJJ07JuFhsFO12Qt52qCT+Pb7dVs/WxeFuNlIzvRp8Tm17yeb48Kghe6S1NAZ9Kyj26aO0wJ7EnpVmjp6cmJ7bY16sXE8FqgC6h73R6waasiV1zBTuSliCUOoMUTeT6y6V8YGgq6jwWEOq1uPs0eQOTX94AOht7GRko9mOEk61OHWcLtl4JApdsOlr8H6W1XoV7dMU0HtPVrqCBAL6gJ11qoPAxpF678TgG7np97m1t9IcTY6O+7ui2as6Yw0PKDMXG0jGGfj8fGi353tb0eYNl25HV92A6HzUSf7fPz0EwRxq9vejwPEVNlPL7Nm7s3afWR8YDE3bvjsLZHmjmeSygWKUwjNRSaGixdDrm0Yro3eDNvVw/XekLAZNlUVUrBsXbZH+dsHVVYFnjp/Wrg7ldp/2RRIjEfjs/7o5/74F0bN2JmLVWtqEnPsb2f7QwJ9QEvGvoTXEYmLZAX9NHJW3uk6pyBhgT4YZ1GDKp0n81ciGc+EcTJnvM19o0oStAnT2gcs0ZLkQ0yt0qPKc1+rQoLGwtjPNdp8xQaBfJ1T7dOZH9Hvu9lsEGUzRyZSthvBfnt3Be8v4bxS+Rz748GIxzDNicwM+pMGTOmUgsjEi8EoveJ6lsp2XN/98f7DFXxzZe8Oce1MaD9uTz9uT//D7akRacIHGlaFMpYJXvuCuZgE61osXjSjTRBSZAfjDb86vNxshetGijlrX3Yt1uupCvinLzYbfv25Rs9aesOS5A1TIiqrNoGftchmqgj4SHs8u2yGr+fQ3tROZtO8VHa1FcA0In7CVboF8jXtuwIfXtW+I/w+dBuer+aoNOvR9bqxeZNi96/aQTJ6PJxrOY+04jzPsaJHbbsHFKuXkGLa3BJLp3mNV0uupVqm/bqIRbr08Lu1KJS9r9U92yaf/Pc3T6NjOA==
+sidebar_class_name: "post api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/loans/{id}/collateral/{collateral_id}/refresh`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/loans/{id}/collateral/{collateral_id}/refresh"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The previous valuation is superseded (a new reading is new truth; the
+old one is never silently overwritten - the row records the latest
+reading and its source, and every reading an officer or a feed lands
+is auditable via the event). A feed reading may replace a feed
+reading; a manual reading is replaced only by an explicit audited
+re-valuation.
+
+# Errors
+- `404` when the loan or the collateral row does not exist
+- `422` when the valuation is not positive, the source is unknown, or
+  a feed refresh attempts to replace a manual valuation
+
+land a new
+valuation reading for existing collateral.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./refresh-collateral.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./refresh-collateral.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./refresh-collateral.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

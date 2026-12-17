@@ -1,0 +1,64 @@
+---
+id: list-draws
+title: "`GET /v1/draws`"
+description: "The per-purchase funding attribution and cost rows. The cost rows are"
+sidebar_label: "`GET /v1/draws`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVduOGzcM/RWBL5uiY+9u0Idg+rRFg2CB9ILN5sk2ElqiPUo0kpai7LqG/72g7M3eiqAf0HkZDXVEkYeHnD0Irgv0M3CM2wKLDhwVyz6LTxF6uB3IZOJJrmwHLGRWNTof1wZF2C+rwgxGZ2wqYjhty9TomW+fBpnmMXP6QlbImRWn0chAxpH1RU//2D4tsfiVtyhkUB52xY/0syLm0WIZjE01CvEKrVQMxpd2muLaRzorpmQm1GjGXAU1us4w2cSO3DxuvQzHyxm303mcx3Y1hkB8Vpq1mFdDCo54UmzK5MxyZ27ef/hhCh2kTNx8XjvoIfgin460dcBUcoqFCvR7eH1xoa+nTEIHNkWhKLqHOQdN1qd4/qUoYA/FDjSirmSXCXpAZtxBB15oLI/saalkwvNaXbUEDB4pufrz2jBJ5ViMF/NKbcIYS0amaHdm42l7VrRILTmmu+qZnIrBO+gg+Eif2gpHJV0XogrJrESIPyZ72nyIrgj7uIZDg78wd7BKPOoOOBSaaH0V+ySV+0Ozh1OxhgCLQ6exfc9prd6pv/vo/wtWabEDfe9eRXkJ6udXxu3Nqdxw0KeDny4uX1b89yQGqwwUpenagUIL2cpedtDP9rDE+PVNH6j1VG+ZnJe+aapXHUM/WxwWHYwkQ1LNrUnLkFEG6OF8c3l+rz8fV6nFfwqyOZ6cHL9QygcNKb4xv7Tr3x9RZmJCwmgyJ1etlM5siLUHyRkcE4v/u+nVCI05oFDpTGK/9vHUZ86XZeVCI0XRrsu4Oy7RWq4YOuMo+HhXVX4KKMLVSmVqE2TLXmiSVqtpE58l5bffQ8RRM/rt+tb8cWOuMtqBJq+nF5q100RWnvhfAYcOTilAD5fTi6MppyIjxkeuP797e2u+sfn5OV37h8b9fx4+noenxhL6S85zQB+V3spBKTtqdAabS6Xz/ucypCJq3e+XWOgjh8NBzXeVWBti0cEG2eNSNTzTbh8InVZ3toevtNMhZy1lbYINhtqG5PNJ+qRh3r29hcPhH3juZpY=
+sidebar_class_name: "get api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/draws`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/draws"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+The per-purchase funding attribution and cost rows. The cost rows are
+projected from the decision + the certificate at decision time; the
+cash counterfactual is the engine's spread computation, recorded
+with the draw.
+
+the caller's draws (holder-scoped by RLS).
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-draws.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-draws.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

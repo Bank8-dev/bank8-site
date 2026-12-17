@@ -1,0 +1,76 @@
+---
+id: get-card-velocity-internal
+title: "`GET /v1/internal/cards/{id}/velocity`"
+description: "A composed credit-decision service calls this under its own workload"
+sidebar_label: "`GET /v1/internal/cards/{id}/velocity`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVk1v20YQ/SuDudRGKcl2cwiYk2ukQYD0A4nqi2TYq+VI3Hi5y+wO5agC/3sxS4qWLbkGeivQkyhyPt7MvDe7W2S1ipjPsFabihzHkXFMwSmLNxkWFHUwNRvvMMdL0L6qfaQCdKDC8KggbaLxDiKFtdEEWlkbgUsToXEFBTAcwT84ePDh3npVzJ0pyLHhDSxo6QOBxCiMW4FyoBoufTB/KcmYA5cExkUOjUCDqokMC5q7O6XZrOkOlCuS0Zqs1xJT+0bgR1CBeve64QjsByTWVIbjeO6mgpJcUXvjuINBEZznUtCMIJAqInhnN+9SqKFYIxXS3EmxFH6IUAdfNJrhpDOLZuXgnqiWaE9rgtpbozdQUqDT8dzNnbg8MRmaOnc9+KUP4J00NxRgXHoWcDlYsyS90ZYgsmKCH+HT9XRyOb0aGjHGDH1NIYX+WGCOK+JbiXS7a9rtMPEMaxVUReKI+WyLTlWEOZoCMzRCgVpxic95cZVwiU2gb40JVGDOoaEMoy6pUphvkTe1RIocjFthhksfKsWYY9OYAtv2Rpxj7V2kKPYXZ2fycyTRrtKDmWOG2jsmx+Kp6toancqefI3ivj2E4xdfSfNBQdMXZwJHRpI9nUmixvPB1LaJx5k6hpdlNXeDrkrS9xHou9JsN53AYqlqelVFMBIeDRpqoloYKwBOErLTpKEB1UnPn1MYQfSpqm8NhU2HhLoaSs8gREjaJFWAXwKXgWj8hAIzTDRLxJBcjUzIrvm2L73/p7RuqsYq9vJGsR6+32RYByEvm44U+x8fhyj0XaVwA6mM458uDsZ6+UgJmAbloqwR7+CqC5lD5Z1nqbmmMEpq4z2zlHmMbTbU9TqvD0s84vMU5Sf/MLpWtqEnGPdCdHsxNlVFBahKUEWIxmlhYKQO4n6f/0WrjoPQu0b1DIupl7vkgsqqyHso+rG/WrMI7rlkTu4u+y1fqc2Qkd6BcptuRZONlD46z6djbNsM2bClflNc96T+0oFoWzF4c3Z+uFd+85wSyMGkFVMa3JuzNy9sIOcZlr5xRUoZSTfB8Abz2U2GFXHp+zWb9imXmONkfT7ZbdmJsCdOtqZoJzvdpfW69KlRfQUL5e7fjnan8kHHvghW9xZ+FrP8j94MRtB7gA+6pMjd4s+gIEsrxZSOwt45/8X6B9GsNZpcJEnfb/xfP07h989wWStd0uhifCYI08G9NMKoIwZthmsKsYN3Pj7rXtU+cqXcXui7D++n8FpD7p4XvH3c7f/fQ/6j95B+BzB950ltlXFCkCZYmW4nlBmuz5MWhgtJ4gZmmKdjZNDLTYaljywe2+1CRfoz2LaV1+m46rS4VsGohahptsXCRHkuMF8qG+kf6HXyuT/CTuHxZnMUe/9SORHwWtYl5ogZ3tOmuzW1N22GJalCNDPb9h8utaaa91wO7irt/ib58H6Kbfs3z0UkjQ==
+sidebar_class_name: "get api-method"
+info_path: docs/api/payments/bank-8-payments
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/internal/cards/{id}/velocity`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/internal/cards/{id}/velocity"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+A composed credit-decision service calls this under its own workload
+identity before deciding an authorization: the instrument must be
+`active` and the velocity counters are the inputs to its own limits.
+This endpoint decides nothing - reads only; the decision is the
+caller's product (the design keeps no authorization policy here).
+
+the authorization-decision
+inputs for one card in one read: lifecycle state + LVT/ATC counters.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./get-card-velocity-internal.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./get-card-velocity-internal.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./get-card-velocity-internal.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

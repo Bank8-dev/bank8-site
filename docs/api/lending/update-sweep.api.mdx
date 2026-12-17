@@ -1,0 +1,73 @@
+---
+id: update-sweep
+title: "`PUT /v1/credit-lines/{id}/sweeps/{source}`"
+description: "Update sweep."
+sidebar_label: "`PUT /v1/credit-lines/{id}/sweeps/{source}`"
+hide_title: true
+hide_table_of_contents: true
+api: eJzVVcGOGzcM/RWBl6aAvPYGOQTTU5IGyAIpNvB60YPXaGQNPaNEI2kljh13MP9eUDOx1/Fm0Qbtob54QFEi+fj42AGpKkGxhLRDDAlWEnzAqMh4d1VCAW0oFeEf+RgkBBVVg4SRL3XgVINQgClBgnFQQFBUg4QSk44m8CtQwHvjUGSfiPetiVhCQbFFCUnX2CgoOqB94JcSReMqkLDxsVHECbSmhL6Xh2DJt1HjkwFvsov4jPt/ELPvV4MzJnrtyz17aO8IHfGnCsEanYGZfkocpjt/yq8/oaazfBa+qiwK71BkIMVQw8VJdktAp9YWS25CiNwGMphyGiocgyyPILnWWlj18nDzmMnae4vKMXJAhizbbjj2DRIZV93mvkLP56cIZUMK3qUh+PPZjP9OKwL5b2FzfQRlyOxbVA79tmqNFuR/A9PX589pIb9m8AhjHsd2PsLH6PYSXsxenAOYZ8LHkQnCeRIb37pMdUio22hon2dsrdznl4VFVxpXFTpiaagYxrXYRUNc64q5expgaPAA7cWdu3P0HRLeuUWNQreJfINR6Nr7hEn8/u7qzbvRJ4mgIhltgiL8RVCNYqcI40ZZK67nv76d3zmTsh1dZRz+lETw1ui9UK4UJuX6uL+Mv6gxZu43SLVnkQktZW2hGgqYbi+nQ5UTaxymaWfKfjoUPO2GhHqQwESbH8f17RfVBIsHHhzbf+j6yG7jNj43c2xdBngyAnyuJejIuJfidW7D+8FLTIT1yokQfdlqSlJsMSbjHZZCNT6S+TNPgyBsglWESQofTWVcNktRmrRuY8IGHUkRMaj98Km0jq2yUpRojbtv0ek9OySKraY2YkY0933iNxuG0RqNzLbiIJG/XS3E9Vy8CkrXOHl+MWO1LLmQjcH4qEMvYSwBCri8mA2m4BM1yj14+uOH24X4Wy36+C2UD+T0/8DOcdYJv9A0WGWySLQxS8RA1SVsL1kIHyABEoq86cZ9KqEY1WMlofaJ+FbXrVXC22j7ns33LUYe9ZWErYqGk8iDX5o0EnejbMIn0Hw2H/XyZ3HctY/mPxqV4824VbbFQcx5VeY9zov2hwKf7NwfiD3C1LNO16hK5umyGw/fDBEnC37iePls73D2w41XWmOgJ31XDxTow+0CJKzHtd/4kq9EteNdpHZDnj4DkDdNtnVglataVbHv8CT//gJJ2Tld
+sidebar_class_name: "put api-method"
+info_path: docs/api/lending/bank-8-lending
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`PUT /v1/credit-lines/{id}/sweeps/{source}`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"put"}
+  path={"/v1/credit-lines/{id}/sweeps/{source}"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Update sweep.
+
+toggle one sweep source.
+The customer chooses WHICH sources participate; the waterfall ORDER
+is the engine's policy and is not settable here.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./update-sweep.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./update-sweep.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./update-sweep.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

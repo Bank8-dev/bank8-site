@@ -1,0 +1,80 @@
+---
+id: place-hold
+title: "`POST /v1/holds`"
+description: "Runs the availability check from `src/holds.rs` inside the window of a"
+sidebar_label: "`POST /v1/holds`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztV9tu20YQ/ZXB9qE2QMmSfA375BQBaqC5wHZQoJZhjZZDa2Nyl5ldShYE/XsxS11o2QnSoEFf4hdTy53LzpxzdrhQAe+9Sm/UxBWZV7eJyshrNlUwzqpUXdbWQ5gQ4BRNgWNTmDAHPSH9ADm7Ekae9UE07rIfgbHeZBQtZsZmbgYuBxxadjMonH4AZxt3WrvahgS8AwTtrK6ZyQaoCtRUypNGa10ArCp2UwJnh7Z0lubRPjfsAzhLgAUTZnNg8sRTyrpwkVFZuRC9EQ/taG8V7c5kCTChdzYBegzEFos7pnx/lAICU8eLEdPnmrz8DzU3xx9aejQ+GHsPclbYG/R6+8AYJsQQJmgBwZN2NlvlgVK/7tAO7S/whtmxH9oOjI56RyOYTehJESBz5EHOGoOAkbfGA9kp7DkG07yMaUCMTwwai4L4Vw9uZteO9psYg0E7RhlDrHxUzptgpJoM9KiJsifdLWKEMRZoNcHeaP1UkPeAOlrGXo/2oRMNq5qpw3VBq7qC8eLC15yjpgymxGMMppRKxNYCRg/pul+baDMTJq4OULqplNmErkqUq4hjKS8ylaro4E7MVaJWXXrtsrlKF0o7Kx2XR6yqwuhodvDJC4wXyusJlShPYV6RSpUbfyId1C7ez1sAXEXowqiNlRGU+EBN2SIWzHfADTotvGEdJo6NjxlD7rhptceS2mhq4xE2cBRiGesDYSZU8wH1g6zj0K4A6Sx1V/UyTJmQfZtgLIB1pbExhkpUA5hoIJmLJFQsfQiGfCzv1nhbTh/Y2HuVqNxxiUGlqq5NppYbf8+2Lnciv7SBHivD5O+wZX+zjWXropD8NjEzDNQJpqTnfbU7ZQ4TbFhB08imKtRMGawidmH0zlkaQUlo/dAOlXXNu/lQdZvUtv38SnLLTR1fqNXTFP+SjLao8oKE3wAL76BCDtJdebuBm57DA827arlMVDChENcfBLx/uCK7bLCrlstlu/WBa4oLvnLWN/0c9Hry72ky4qOhQhY1qMEetdFezPdV8t/xLp5a0IwNws8/XGwQb0Ia11psSMAEv2FXJMxGEte9AaacmKymBNBm0aIwOem5LkioUlZ+lxqREv+GH4nSTBgoE5T+KLLsluttvAiNB4SMtCmxgGbn+n6dGSbYe/3x6uLdm6urbplBFOl+bz+it5Xy19La8unHsvXb+bRbiOsJba9Ck63U0/jVNY1gKcwcP+ywfwOM/e7Qio8KDcM3KbfxUFvzuaZmdhlapsCGsp0IdSXH809mhCjOPjbgG/HwJe2IrwpCT3e7W16WoLg3+57WtNSlEZZGOkRZlok66vWfi8c711xqZIPoAcWjHPUOn+98a7wX1I7RPpylBWX3xGmcMNIZm0CN4dFzw/PV6CRDTe5qIfd2aopWg8ELVuXGaD0JJe1RqD3kxpN70jXLj/Rmob6YZHpzu7xNVElh4uKc4rwIRIVholJ1MO03A7JKlMji5XZwefOIZSWlfSoU6jDHs+P85KhzfNo/7Rwdnww648Ncdwb61clhfnKCOZ5speiJSrQ5ul1vU1MNeoOjTu+0M3h13T9Oj/vp4KzbO+3/rXZZuLVfg6yFP2NzF8G0AkesTqepzjO9uhIo2DN4HUv4Z9wEHdCOZbiUX4l0JE40ZO+NpQQqdlmtAxRmzMhzEerCaBLspQtlsZSoby+u4f0lnFeoJ9QZdHtKuCXRckP84oZloqbEvkms3+01SxK9RNtyPfrw/uoaNt0b7R6qNXP+/Ez6+Zn0f34mrS6HQI/hoCrQWEF0zYWAtFGhGzXtq2T7lT8RiUpv1GIxRk8fuVguZflzTSxid5uoKbKRo0Z1S9SEMBNC3SzUA81Vqn5vwN+5ltiyvaglh2dD4DJZW5xrTVX46t62igr9VKLGqw+80mViwzgTPcKZSlX8QBTrOGrFtYUq0N7XeC97G5/y9w8UlOpG
+sidebar_class_name: "post api-method"
+info_path: docs/api/ledger/bank-8-ledger
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`POST /v1/holds`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"post"}
+  path={"/v1/holds"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+Runs the availability check from `src/holds.rs` inside the window of a
+row lock on the account, so a concurrent placement cannot approve on
+money the first one already reserved. Idempotent per
+`(account_id, reason, external_ref)`: a re-sent request returns the
+existing hold (200) rather than a second reservation.
+
+# Errors
+- `404` when the account does not exist in this env (or is not the
+  holder caller's own account)
+- `422` when the amount is not positive or exceeds the available
+  balance (`balance less active holds`) - the pure-rule reason is
+  surfaced verbatim
+
+place a hold: reserve balance without moving it.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./place-hold.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./place-hold.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      

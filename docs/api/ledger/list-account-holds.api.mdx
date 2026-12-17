@@ -1,0 +1,77 @@
+---
+id: list-account-holds
+title: "`GET /v1/accounts/{id}/holds`"
+description: "`?active_only=true` narrows the list to the set the availability"
+sidebar_label: "`GET /v1/accounts/{id}/holds`"
+hide_title: true
+hide_table_of_contents: true
+api: eJztVktv20YQ/iuD7aE2QMly6kPAoigcwEgN1EkROycrsFbckbnxcpeeHUoRBP73YJbUy1LStOixulBczuPbb54rxfoxqvxelcGZqD5lymAsyNZsg1e5mvyuC7ZzfAjeLX9janACXhOFRQQuEZyNDBzS/4icnnqurdNT6ywvx77QrmicFntQhMZzhBMfGAgd6ogmA3nDL7UlNKcwSCYKTWagGy4D2Zh0x35ucfFr+mpwphsnJrghH6G0kQMtgUPIYFHaogQbYVFqBg3GxrphHHvr5xjZPnZQPKKJw7Ef+5/giihQHPvJxehiAosSfXePIuEVWwJRjoQlJCi0c0g/RwgLn2ysv0UIHoLf6GbgcYGRYWYp8lBlKtRICcG1UbkS+h562YcuBJmqNekKGUkCs1JeV6hyZY3KlJWY1JpL9TJQl2uwIkb43AidKpeIZSoWJVZa5SvFy1qMRSbrH1WmZoEqzSpXTWONatts428n7mvHzw3S8sDze++WQtBgL6KDPqKwvtUW00y7eAzUNASH2qu2/STisQ4+YhSBV6ORPPb9/pH4ngXaDZbKVBE8o2dR0HXtbJHoPvscRWt16FYT6XRFxirunIfpZyz4kOh0I6CwAN3VwOVf15tUtJynM8KINE+eM7AcgVBH+c8lppro8ge/MJLXDghnSOgLzEB7kzScnWGxLBxCZF3VcbhH4n2XEOvcSS8GfaisT17lW9Uz0vkWagg1o3nQLJVekyQj247jHUt/nycb40dE9+m6CR6XUkIaDBa20g46SakUYWphCeHkzcfb63dXt7fDygA1DuF8dDoUPzuQvwfLaMYB2wpFZ4+HA602U11uxj2j91urvnFOCDpufR2zB8LZd9X3ibhLba2PuzV94trYpdOJBo+8CPQEe21vmxinw7EXG7W2BJOTbbiyTW7tIjudCOmNt88NZhAD6LEnZLJoXnhoarleBNJcomDSXjKueIopAD+YD32OHWO77wsPL0UOKNvKmn8TmjZTbNlh3xs+9B1EtfLL1MXo/LCJvAuc6EDP0igw3eVi9Muh5I2NUdJ2qv3T69yheUTKU3PLCXWvd3Got27M+yOkmx0Jc8SiIcvL1Oy/ZT2//yRdsUIugwyOR+Q0KbhUuTqbn5/1+RDPVta0Z+uma/0sJB57XpL5QWf+oFRvhQT/Gt4kDH8mIRhAEQihU8mgDpGFBfSP1mMGNQXTFAzOTknTUnqUswUK7flmlNxc38H7D3BZ66LEwavhSJAZ8TazSEcF2kzNkWIH7Hw46o7Ee6X9junJ26s7+Mb9Jy9vuNrOhv8Xm/96senLnvELn9VOWy8Ba8gJ7V2e3qv5+XZkSXrmaWxtVs8yRBax1WqqI34k17Zy3K0dUh3GRj11OzvEN8P7g0vJUdBPuDzYf+baNSKppArnmqzg+IeYTj700/sU9ra1oyDWy4nf874GJz1X2mWJ2kgF3a/6D5dFgTXvqBysQHtt5O3VnWrbrzXEMQE=
+sidebar_class_name: "get api-method"
+info_path: docs/api/ledger/bank-8-ledger
+custom_edit_url: null
+---
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+import Translate from "@docusaurus/Translate";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"`GET /v1/accounts/{id}/holds`"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"get"}
+  path={"/v1/accounts/{id}/holds"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+
+
+`?active_only=true` narrows the list to the set the availability
+calculation counts (not released, not expired) - the card-authorisation
+view; the default returns history too, which is what a dispute
+investigation needs.
+
+# Errors
+`404` when the account is not the holder caller's own.
+
+the holds on one account, newest first.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+>
+  <Translate id="theme.openapi.request.title">Request</Translate>
+</Heading>
+
+<ParamsDetails
+  {...require("./list-account-holds.ParamsDetails.json")}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  {...require("./list-account-holds.RequestSchema.json")}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  {...require("./list-account-holds.StatusCodes.json")}
+>
+  
+</StatusCodes>
+
+
+      
