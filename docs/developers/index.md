@@ -34,9 +34,10 @@ SQL and re-run `vertical init`.
 
 | Target | Role |
 |---|---|
-| `make build` | everything (release): the SDK facade, the shared policy harness, every service, and the apps |
+| `make build` | the SDK facade, the shared policy harness, and every service (release) |
 | `make build-sdk` | the `bank8-sdk` facade workspace + `bank8-policy-harness` |
 | `make build-services` | every bank8 service binary |
+| `make build-apps` | every Flutter web app (`build-flutter` is an alias) |
 | `make test` | SDK + harness suites, then every service suite - fails on any failure |
 | `make test-db` | the DB-backed suites against the live database (needs `.run` secrets) |
 | `make test-openapi` | the router-to-spec drift guard on every service |
