@@ -1317,7 +1317,7 @@
           "accounting"
         ],
         "summary": "`POST /v1/revaluation/run`",
-        "description": "This slice computes and reports the revaluation; posting it to the\nledger requires the ledger's public posting API and is wired once the\naccrual/address prerequisite lands (BACKLOG CAP-2). `dry_run` is the\ndefault so a caller always sees the numbers before money moves.\n\nrevalue foreign-currency positions at a\nperiod end.",
+        "description": "This slice computes and reports the revaluation; posting it to the\nledger requires the ledger's public posting API and is wired once the\naccrual/address prerequisite lands (BACKLOG). `dry_run` is the\ndefault so a caller always sees the numbers before money moves.\n\nrevalue foreign-currency positions at a\nperiod end.",
         "operationId": "run_revaluation",
         "requestBody": {
           "content": {

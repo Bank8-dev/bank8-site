@@ -8531,7 +8531,7 @@
           },
           "credit_address": {
             "type": "string",
-            "description": "Balance address for the credit leg (CAP-2)."
+            "description": "Balance address for the credit leg."
           },
           "debit_account": {
             "type": "string",
@@ -8539,7 +8539,7 @@
           },
           "debit_address": {
             "type": "string",
-            "description": "Balance address for the debit leg (CAP-2)."
+            "description": "Balance address for the debit leg."
           },
           "denomination": {
             "type": "string"

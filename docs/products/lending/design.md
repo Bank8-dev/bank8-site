@@ -112,7 +112,7 @@ the only correct one and must not be inverted:
 | Write-off | `WITHDRAWAL`: loan account → *Principal Write-off* / *Interest Write-off* | Debt down, loss recognised |
 
 Accrual and application require **address-scoped instructions**
-(`CAP-2`); until that lands, accrual is recorded in
+(``); until that lands, accrual is recorded in
 `loan_accruals` and applied at cycle end as a single interest repayment.
 
 ```mermaid

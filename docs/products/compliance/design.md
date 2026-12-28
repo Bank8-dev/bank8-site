@@ -238,7 +238,7 @@ ACK.
   rule, window); one live PEP determination per KYC record; idempotent
   beneficial-owner disclosure; at-most-once suspicious activity per
   (case, report kind) with distinct kinds as distinct filings.
-- **E2E** - UI-only through the BFF (E2E-REG-1). Watchlist-source
+- **E2E** - UI-only through the BFF. Watchlist-source
   integration is out of scope (snapshot ingestion is platform).
 
 ## 10. Open Questions
