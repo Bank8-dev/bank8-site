@@ -207,5 +207,13 @@
       "label": "Open banking is served by the OpenFin8 vertical",
       "url": "https://openfin8.dev/"
     }
-  ]
+  ],
+  "ogCard": {
+    "motif": "ledger",
+    "descriptor": [
+      "A ledger of record with provable",
+      "invariants, ISO 20022 on every rail."
+    ],
+    "footer": "Core banking  ·  Ledger of record  ·  Payments"
+  }
 }
